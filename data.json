@@ -6,5 +6,30 @@
       "role": "Модератор"
     }
   ],
-  "levels": []
+  "levels": [
+    {
+      "name": "Quasar",
+      "creator": "Wezzer",
+      "verifier": "Wezzer",
+      "id": "292",
+      "video": "",
+      "records": []
+    },
+    {
+      "name": "End of time",
+      "creator": "H3raije ",
+      "verifier": "H3raije ",
+      "id": "189",
+      "video": "",
+      "records": []
+    },
+    {
+      "name": "Versions machine ",
+      "creator": "ZelenskyGMD",
+      "verifier": "ZelenskyGMD",
+      "id": "187",
+      "video": "",
+      "records": []
+    }
+  ]
 }
