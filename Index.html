@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BIRD GDPS — Demon List</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+    body { background: #121214; color: #e1e1e6; padding: 20px; max-width: 900px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 30px; }
+    header h1 { font-size: 2.5rem; color: #fff; letter-spacing: 2px; }
+    .subtitle { color: #8d8d99; margin-bottom: 15px; }
+    .top-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .btn { background: #202024; color: #fff; border: 1px solid #323238; padding: 8px 14px; border-radius: 6px; cursor: pointer; text-decoration: none; font-size: 0.9rem; transition: 0.2s; }
+    .btn:hover { background: #29292e; }
+    .btn.green { background: #00875f; border-color: #00b37e; }
+    .btn.blue { background: #2563eb; border-color: #3b82f6; }
+    .btn.red { background: #cc2936; border-color: #e53e3e; }
+    .admin-panel { background: #1a1a1e; border: 1px dashed #00b37e; padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align: center; }
+    .admin-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 10px; }
+    .demon-list { display: flex; flex-direction: column; gap: 12px; }
+    .card { display: flex; align-items: center; background: #202024; border-radius: 8px; overflow: hidden; border: 1px solid #29292e; cursor: pointer; transition: transform 0.15s; }
+    .card:hover { transform: translateY(-2px); border-color: #505059; }
+    .card img { width: 160px; height: 90px; object-fit: cover; background: #000; }
+    .card-info { padding: 12px 16px; flex: 1; }
+    .card-title { font-size: 1.2rem; font-weight: bold; color: #fff; }
+    .card-sub { font-size: 0.85rem; color: #a8a8b3; margin-top: 4px; }
+    .card-pts { font-size: 0.85rem; color: #00b37e; font-weight: bold; margin-top: 6px; }
+    .admin-card-actions { padding: 10px; display: flex; gap: 5px; }
+    footer { text-align: center; margin-top: 40px; }
+    .link-btn { background: none; border: none; color: #505059; cursor: pointer; text-decoration: underline; }
+    .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); display: flex; align-items: center; justify-content: center; z-index: 100; }
+    .modal-content { background: #202024; padding: 25px; border-radius: 10px; width: 90%; max-width: 500px; position: relative; max-height: 85vh; overflow-y: auto; }
+    .close { position: absolute; top: 15px; right: 20px; font-size: 1.5rem; cursor: pointer; color: #8d8d99; }
+    .modal-content h2 { margin-bottom: 15px; }
+    .modal-content input { width: 100%; padding: 10px; margin-bottom: 10px; background: #121214; border: 1px solid #323238; color: #fff; border-radius: 5px; }
+    .modal-content ul { list-style: none; margin-top: 10px; }
+    .modal-content li { padding: 8px 0; border-bottom: 1px solid #29292e; }
+    pre { white-space: pre-wrap; font-family: inherit; line-height: 1.5; color: #c4c4cc; }
+    .hidden { display: none !important; }
+    @media (max-width: 600px) { .card { flex-direction: column; align-items: flex-start; } .card img { width: 100%; height: 150px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>BIRD GDPS</h1>
+    <p class="subtitle">Официальный Demon List сервера</p>
+    <nav class="top-nav">
+      <a href="#" target="_blank" class="btn">✈ Прислать прогресс</a>
+      <a href="#" target="_blank" class="btn">💬 Чат GDPS</a>
+      <button class="btn" onclick="openModal('rulesModal')">📜 Правила</button>
+      <button class="btn" onclick="openModal('modsModal')">🛡 Модераторы</button>
+      <button class="btn" onclick="openModal('statsModal')">🏆 Топ игроков</button>
+    </nav>
+  </header>
+
+  <section id="adminPanel" class="admin-panel hidden">
+    <h3>Панель администратора</h3>
+    <div class="admin-controls">
+      <button class="btn green" onclick="openAddLevel()">+ Добавить уровень</button>
+      <button class="btn" onclick="editRules()">✎ Изменить правила</button>
+      <button class="btn" onclick="editMods()">🛡 Изменить модераторов</button>
+      <button class="btn blue" onclick="copyJSON()">📋 Скопировать data.json</button>
+      <button class="btn red" onclick="logoutAdmin()">Выйти</button>
+    </div>
+  </section>
+
+  <main id="demonList" class="demon-list"></main>
+
+  <footer>
+    <button id="loginBtn" class="link-btn" onclick="loginAdmin()">войти в адм. аккаунт</button>
+  </footer>
+
+  <div id="rulesModal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('rulesModal')">&times;</span>
+      <h2>📜 Правила листа</h2>
+      <pre id="rulesText"></pre>
+    </div>
+  </div>
+
+  <div id="modsModal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modsModal')">&times;</span>
+      <h2>🛡 Модераторы</h2>
+      <ul id="modsList"></ul>
+    </div>
+  </div>
+
+  <div id="statsModal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('statsModal')">&times;</span>
+      <h2>🏆 Топ игроков (по очкам)</h2>
+      <ul id="statsList"></ul>
+    </div>
+  </div>
+
+  <div id="levelModal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('levelModal')">&times;</span>
+      <h2 id="lvlTitle"></h2>
+      <p id="lvlInfo"></p>
+      <a id="lvlVideo" href="#" target="_blank" class="btn red" style="display:inline-block; margin: 10px 0;">▶ Смотреть верификацию</a>
+      <h3>Рекорды (100%):</h3>
+      <ul id="lvlRecords"></ul>
+      <div id="adminRecordForm" class="hidden" style="margin-top: 15px;">
+        <input type="text" id="recPlayer" placeholder="Ник игрока">
+        <input type="text" id="recLink" placeholder="Ссылка на видео">
+        <button class="btn green" onclick="addRecord()">Добавить рекорд</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="editLevelModal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('editLevelModal')">&times;</span>
+      <h2>Добавить уровень</h2>
+      <input type="number" id="inPos" placeholder="Место в топе (1, 2, 3...)">
+      <input type="text" id="inName" placeholder="Название уровня">
+      <input type="text" id="inCreator" placeholder="Создатель (Creator)">
+      <input type="text" id="inVerifier" placeholder="Верификатор">
+      <input type="text" id="inId" placeholder="ID уровня в GDPS">
+      <input type="text" id="inVideo" placeholder="Ссылка на YouTube">
+      <button class="btn green" onclick="saveLevel()">Сохранить</button>
+    </div>
+  </div>
+  <script>
+    const ADMIN_PASS = "12345"; // <-- ЗАМЕНИ ПАРОЛЬ ЗДЕСЬ
+
+    let appData = { rules: "", moderators: [], levels: [] };
+    let isAdmin = false;
+    let currentLevelIndex = null;
+
+    async function init() {
+      try {
+        const res = await fetch('data.json?v=' + Date.now());
+        appData = await res.json();
+        renderAll();
+      } catch (e) {
+        alert("Ошибка загрузки data.json. Убедитесь, что файл создан в том же репозитории.");
+      }
+    }
+
+    function getPoints(rank) {
+      if (rank > 100) return 0;
+      return Math.round(100 * Math.pow(0.96, rank - 1) * 10) / 10;
+    }
+
+    function getThumb(url) {
+      const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:.*v=|.*\/))([^&?/\s]{11})/);
+      return match ? `https://youtube.com{match[1]}/mqdefault.jpg` : "";
+    }
+
+    function renderAll() {
+      const listEl = document.getElementById('demonList');
+      listEl.innerHTML = '';
+
+      appData.levels.forEach((lvl, idx) => {
+        const rank = idx + 1;
+        const pts = getPoints(rank);
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <img src="${getThumb(lvl.video)}" alt="preview">
+          <div class="card-info" onclick="openLevel(${idx})">
+            <div class="card-title">#${rank} — ${lvl.name}</div>
+            <div class="card-sub">by ${lvl.creator} • Верификатор: ${lvl.verifier} (ID: ${lvl.id})</div>
+            <div class="card-pts">${pts} очков за 100%</div>
+          </div>
+          ${isAdmin ? `
+            <div class="admin-card-actions">
+              <button class="btn" onclick="moveLevel(${idx}, -1)">↑</button>
+              <button class="btn" onclick="moveLevel(${idx}, 1)">↓</button>
+              <button class="btn red" onclick="deleteLevel(${idx})">✕</button>
+            </div>
+          ` : ''}
+        `;
+        listEl.appendChild(card);
+      });
+
+      document.getElementById('rulesText').textContent = appData.rules;
+      document.getElementById('modsList').innerHTML = appData.moderators
+        .map(m => `<li><b>${m.name}</b> — ${m.role}</li>`).join('');
+
+      renderStats();
+    }
+
+    function renderStats() {
+      const scores = {};
+      appData.levels.forEach((lvl, idx) => {
+        const pts = getPoints(idx + 1);
+        scores[lvl.verifier] = (scores[lvl.verifier] || 0) + pts;
+        (lvl.records || []).forEach(r => {
+          if (r.percent === 100) {
+            scores[r.player] = (scores[r.player] || 0) + pts;
+          }
+        });
+      });
+
+      const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+      document.getElementById('statsList').innerHTML = sorted
+        .map(([name, pts], i) => `<li><b>#${i + 1} ${name}</b> — ${pts.toFixed(1)} очк.</li>`).join('');
+    }
+
+    function openLevel(idx) {
+      currentLevelIndex = idx;
+      const lvl = appData.levels[idx];
+      document.getElementById('lvlTitle').textContent = `#${idx + 1} ${lvl.name}`;
+      document.getElementById('lvlInfo').textContent = `Создатель: ${lvl.creator} | Верификатор: ${lvl.verifier} | ID: ${lvl.id}`;
+      document.getElementById('lvlVideo').href = lvl.video;
+
+      const recList = document.getElementById('lvlRecords');
+      recList.innerHTML = (lvl.records || []).map(r => 
+        `<li><b>${r.player}</b> (${r.percent}%) — <a href="${r.link}" target="_blank" style="color:#3b82f6">Видео</a></li>`
+      ).join('') || '<li>Пока нет прохождений</li>';
+
+      document.getElementById('adminRecordForm').classList.toggle('hidden', !isAdmin);
+      openModal('levelModal');
+    }
+
+    function loginAdmin() {
+      const pass = prompt("Введите пароль администратора:");
+      if (pass === ADMIN_PASS) {
+        isAdmin = true;
+        document.getElementById('adminPanel').classList.remove('hidden');
+        document.getElementById('loginBtn').classList.add('hidden');
+        renderAll();
+      } else if (pass !== null) {
+        alert("Неверный пароль!");
+      }
+    }
+
+    function logoutAdmin() {
+      isAdmin = false;
+      document.getElementById('adminPanel').classList.add('hidden');
+      document.getElementById('loginBtn').classList.remove('hidden');
+      renderAll();
+    }
+
+    function openAddLevel() {
+      document.getElementById('inPos').value = appData.levels.length + 1;
+      openModal('editLevelModal');
+    }
+
+    function saveLevel() {
+      const pos = parseInt(document.getElementById('inPos').value) - 1;
+      const newLvl = {
+        name: document.getElementById('inName').value,
+        creator: document.getElementById('inCreator').value,
+        verifier: document.getElementById('inVerifier').value,
+        id: document.getElementById('inId').value,
+        video: document.getElementById('inVideo').value,
+        records: []
+      };
+      if (!newLvl.name) return alert("Введите название!");
+      appData.levels.splice(Math.max(0, pos), 0, newLvl);
+      closeModal('editLevelModal');
+      renderAll();
+    }
+
+    function addRecord() {
+      const player = document.getElementById('recPlayer').value;
+      const link = document.getElementById('recLink').value;
+      if (!player) return;
+      appData.levels[currentLevelIndex].records.push({ player, percent: 100, link });
+      document.getElementById('recPlayer').value = '';
+      document.getElementById('recLink').value = '';
+      openLevel(currentLevelIndex);
+      renderStats();
+    }
+
+    function moveLevel(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= appData.levels.length) return;
+      [appData.levels[idx], appData.levels[target]] = [appData.levels[target], appData.levels[idx]];
+      renderAll();
+    }
+
+    function deleteLevel(idx) {
+      if (confirm("Удалить уровень?")) {
+        appData.levels.splice(idx, 1);
+        renderAll();
+      }
+    }
+
+    function editRules() {
+      const text = prompt("Введите новый текст правил:", appData.rules);
+      if (text !== null) { appData.rules = text; renderAll(); }
+    }
+
+    function editMods() {
+      const raw = prompt("Формат: Ник - Роль (через запятую)", appData.moderators.map(m => `${m.name} - ${m.role}`).join(', '));
+      if (raw !== null) {
+        appData.moderators = raw.split(',').map(item => {
+          const [name, role] = item.split('-').map(s => s.trim());
+          return { name: name || "Модер", role: role || "Модератор" };
+        });
+        renderAll();
+      }
+    }
+
+    function copyJSON() {
+      navigator.clipboard.writeText(JSON.stringify(appData, null, 2));
+      alert("Код скопирован! Вставьте его в файл data.json на GitHub и сохраните.");
+    }
+
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    init();
+  </script>
+</body>
+</html>
