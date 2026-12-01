@@ -1,19 +1,10 @@
 {
   "rules": "1. Принимаются только видео с кликами.\n2. Запрещены читы (кроме разрешенных модов MegaHack/Prism).\n3. На видео должен быть виден экран окончания уровня.",
   "moderators": [
-    { "name": "Твой Ник", "role": "Главный администратор" },
-    { "name": "Ник Модера", "role": "Модератор листа" }
-  ],
-  "levels": [
     {
-      "id": "123456",
-      "name": "Tartarus",
-      "creator": "Riot & more",
-      "verifier": "Dolphy",
-      "video": "https://youtube.com",
-      "records": [
-        { "player": "Player1", "percent": 100, "link": "https://youtube.com" }
-      ]
+      "name": "на данный момент администратором является только muzlix444",
+      "role": "Модератор"
     }
-  ]
+  ],
+  "levels": []
 }
