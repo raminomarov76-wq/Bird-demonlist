@@ -26,7 +26,7 @@
     .card-title { font-size: 1.2rem; font-weight: bold; color: #fff; }
     .card-sub { font-size: 0.85rem; color: #a8a8b3; margin-top: 4px; }
     .card-pts { font-size: 0.85rem; color: #00b37e; font-weight: bold; margin-top: 6px; }
-    .admin-card-actions { padding: 10px; display: flex; gap: 5px; }
+    .admin-card-actions { padding: 10px; display: flex; gap: 5px; flex-wrap: wrap; }
     footer { text-align: center; margin-top: 40px; }
     .link-btn { background: none; border: none; color: #505059; cursor: pointer; text-decoration: underline; }
     .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); display: flex; align-items: center; justify-content: center; z-index: 100; }
@@ -114,22 +114,24 @@
   <div id="editLevelModal" class="modal hidden">
     <div class="modal-content">
       <span class="close" onclick="closeModal('editLevelModal')">&times;</span>
-      <h2>Добавить уровень</h2>
+      <h2 id="editModalTitle">Добавить уровень</h2>
       <input type="number" id="inPos" placeholder="Место в топе (1, 2, 3...)">
       <input type="text" id="inName" placeholder="Название уровня">
       <input type="text" id="inCreator" placeholder="Создатель (Creator)">
       <input type="text" id="inVerifier" placeholder="Верификатор">
       <input type="text" id="inId" placeholder="ID уровня в GDPS">
-      <input type="text" id="inVideo" placeholder="Ссылка на YouTube">
+      <input type="text" id="inVideo" placeholder="Ссылка на YouTube (для кнопки видео)">
+      <input type="text" id="inImage" placeholder="Файл превью (напр. 123.jpg) или пусто для YouTube">
       <button class="btn green" onclick="saveLevel()">Сохранить</button>
     </div>
   </div>
   <script>
-    const ADMIN_PASS = "Rtyrty166GFR$?.÷"; // <-- ЗАМЕНИ ПАРОЛЬ ЗДЕСЬ
+    const ADMIN_PASS = "12345"; // <-- ЗАМЕНИ ПАРОЛЬ ЗДЕСЬ
 
     let appData = { rules: "", moderators: [], levels: [] };
     let isAdmin = false;
     let currentLevelIndex = null;
+    let editingIndex = null;
 
     async function init() {
       try {
@@ -146,8 +148,11 @@
       return Math.round(100 * Math.pow(0.96, rank - 1) * 10) / 10;
     }
 
-    function getThumb(url) {
-      const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:.*v=|.*\/))([^&?/\s]{11})/);
+    function getThumb(lvl) {
+      if (lvl.image && lvl.image.trim() !== "") {
+        return lvl.image.trim();
+      }
+      const match = (lvl.video || "").match(/(?:youtu\.be\/|youtube\.com\/(?:.*v=|.*\/))([^&?/\s]{11})/);
       return match ? `https://youtube.com{match[1]}/mqdefault.jpg` : "";
     }
 
@@ -161,7 +166,7 @@
         const card = document.createElement('div');
         card.className = 'card';
         card.innerHTML = `
-          <img src="${getThumb(lvl.video)}" alt="preview">
+          <img src="${getThumb(lvl)}" alt="preview">
           <div class="card-info" onclick="openLevel(${idx})">
             <div class="card-title">#${rank} — ${lvl.name}</div>
             <div class="card-sub">by ${lvl.creator} • Верификатор: ${lvl.verifier} (ID: ${lvl.id})</div>
@@ -169,6 +174,7 @@
           </div>
           ${isAdmin ? `
             <div class="admin-card-actions">
+              <button class="btn blue" onclick="openEditLevel(${idx})">✎</button>
               <button class="btn" onclick="moveLevel(${idx}, -1)">↑</button>
               <button class="btn" onclick="moveLevel(${idx}, 1)">↓</button>
               <button class="btn red" onclick="deleteLevel(${idx})">✕</button>
@@ -207,7 +213,14 @@
       const lvl = appData.levels[idx];
       document.getElementById('lvlTitle').textContent = `#${idx + 1} ${lvl.name}`;
       document.getElementById('lvlInfo').textContent = `Создатель: ${lvl.creator} | Верификатор: ${lvl.verifier} | ID: ${lvl.id}`;
-      document.getElementById('lvlVideo').href = lvl.video;
+      
+      const vidBtn = document.getElementById('lvlVideo');
+      if (lvl.video && lvl.video.trim() !== "") {
+        vidBtn.href = lvl.video;
+        vidBtn.classList.remove('hidden');
+      } else {
+        vidBtn.classList.add('hidden');
+      }
 
       const recList = document.getElementById('lvlRecords');
       recList.innerHTML = (lvl.records || []).map(r => 
@@ -238,22 +251,54 @@
     }
 
     function openAddLevel() {
+      editingIndex = null;
+      document.getElementById('editModalTitle').textContent = "Добавить уровень";
       document.getElementById('inPos').value = appData.levels.length + 1;
+      document.getElementById('inName').value = '';
+      document.getElementById('inCreator').value = '';
+      document.getElementById('inVerifier').value = '';
+      document.getElementById('inId').value = '';
+      document.getElementById('inVideo').value = '';
+      document.getElementById('inImage').value = '';
+      openModal('editLevelModal');
+    }
+
+    function openEditLevel(idx) {
+      editingIndex = idx;
+      const lvl = appData.levels[idx];
+      document.getElementById('editModalTitle').textContent = "Изменить уровень";
+      document.getElementById('inPos').value = idx + 1;
+      document.getElementById('inName').value = lvl.name || '';
+      document.getElementById('inCreator').value = lvl.creator || '';
+      document.getElementById('inVerifier').value = lvl.verifier || '';
+      document.getElementById('inId').value = lvl.id || '';
+      document.getElementById('inVideo').value = lvl.video || '';
+      document.getElementById('inImage').value = lvl.image || '';
       openModal('editLevelModal');
     }
 
     function saveLevel() {
-      const pos = parseInt(document.getElementById('inPos').value) - 1;
-      const newLvl = {
+      const pos = Math.max(0, (parseInt(document.getElementById('inPos').value) || 1) - 1);
+      const existingRecords = editingIndex !== null ? (appData.levels[editingIndex].records || []) : [];
+      
+      const lvlData = {
         name: document.getElementById('inName').value,
         creator: document.getElementById('inCreator').value,
         verifier: document.getElementById('inVerifier').value,
         id: document.getElementById('inId').value,
         video: document.getElementById('inVideo').value,
-        records: []
+        image: document.getElementById('inImage').value,
+        records: existingRecords
       };
-      if (!newLvl.name) return alert("Введите название!");
-      appData.levels.splice(Math.max(0, pos), 0, newLvl);
+
+      if (!lvlData.name) return alert("Введите название!");
+
+      if (editingIndex !== null) {
+        appData.levels.splice(editingIndex, 1);
+      }
+      appData.levels.splice(pos, 0, lvlData);
+      
+      editingIndex = null;
       closeModal('editLevelModal');
       renderAll();
     }
