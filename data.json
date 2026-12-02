@@ -14,7 +14,13 @@
       "id": "292",
       "video": "",
       "image": "Qausar.jpg",
-      "records": []
+      "records": [
+        {
+          "player": "Muzlix444",
+          "percent": 2,
+          "link": ""
+        }
+      ]
     },
     {
       "name": "Versions machine ",
@@ -23,7 +29,13 @@
       "id": "187",
       "video": "",
       "image": "Masha.jpg",
-      "records": []
+      "records": [
+        {
+          "player": "Muzlix444",
+          "percent": 13,
+          "link": ""
+        }
+      ]
     },
     {
       "name": "End of time",
@@ -32,7 +44,13 @@
       "id": "189",
       "video": "",
       "image": "End.jpg",
-      "records": []
+      "records": [
+        {
+          "player": "Muzlix444",
+          "percent": 17,
+          "link": ""
+        }
+      ]
     },
     {
       "name": "Purplegeist",
