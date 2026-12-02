@@ -6,39 +6,82 @@
   <title>BIRD GDPS — Demon List</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
-    body { background: #121214; color: #e1e1e6; padding: 20px; max-width: 900px; margin: 0 auto; }
+    body { 
+      background: radial-gradient(circle at 50% 0%, #1e163b 0%, #0b0b12 60%, #050508 100%);
+      background-attachment: fixed;
+      color: #e1e1e6; padding: 20px; max-width: 900px; margin: 0 auto; min-height: 100vh;
+    }
     header { text-align: center; margin-bottom: 30px; }
-    header h1 { font-size: 2.5rem; color: #fff; letter-spacing: 2px; }
-    .subtitle { color: #8d8d99; margin-bottom: 15px; }
+    header h1 { 
+      font-size: 2.9rem; font-weight: 900; letter-spacing: 3px;
+      background: linear-gradient(90deg, #00f2fe, #a855f7, #ff007f, #00f2fe);
+      background-size: 200% auto;
+      animation: neonFlow 5s linear infinite;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 15px rgba(168, 85, 247, 0.6));
+    }
+    @keyframes neonFlow { to { background-position: 200% center; } }
+    .subtitle { color: #a5b4fc; margin-bottom: 18px; font-size: 0.95rem; letter-spacing: 1.5px; text-transform: uppercase; }
+
     .top-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-    .btn { background: #202024; color: #fff; border: 1px solid #323238; padding: 8px 14px; border-radius: 6px; cursor: pointer; text-decoration: none; font-size: 0.9rem; transition: 0.2s; }
-    .btn:hover { background: #29292e; }
-    .btn.green { background: #00875f; border-color: #00b37e; }
-    .btn.blue { background: #2563eb; border-color: #3b82f6; }
-    .btn.red { background: #cc2936; border-color: #e53e3e; }
-    .admin-panel { background: #1a1a1e; border: 1px dashed #00b37e; padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align: center; }
-    .admin-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 10px; }
-    .demon-list { display: flex; flex-direction: column; gap: 12px; }
-    .card { display: flex; align-items: center; background: #202024; border-radius: 8px; overflow: hidden; border: 1px solid #29292e; cursor: pointer; transition: transform 0.15s; }
-    .card:hover { transform: translateY(-2px); border-color: #505059; }
-    .card img { width: 160px; height: 90px; object-fit: cover; background: #000; }
+    .btn { 
+      background: rgba(20, 20, 35, 0.85); color: #fff; border: 1px solid rgba(168, 85, 247, 0.5);
+      padding: 9px 15px; border-radius: 8px; cursor: pointer; text-decoration: none; font-size: 0.9rem;
+      transition: 0.25s; box-shadow: 0 0 12px rgba(168, 85, 247, 0.2); backdrop-filter: blur(6px);
+    }
+    .btn:hover { border-color: #00f2fe; box-shadow: 0 0 18px rgba(0, 242, 254, 0.6); transform: translateY(-2px); }
+    .btn.green { background: rgba(0, 135, 95, 0.35); border-color: #00ffaa; box-shadow: 0 0 14px rgba(0, 255, 170, 0.35); }
+    .btn.green:hover { box-shadow: 0 0 22px rgba(0, 255, 170, 0.7); }
+    .btn.blue { background: rgba(37, 99, 235, 0.35); border-color: #00f2fe; box-shadow: 0 0 14px rgba(0, 242, 254, 0.35); }
+    .btn.red { background: rgba(225, 29, 72, 0.35); border-color: #ff2a6d; box-shadow: 0 0 14px rgba(255, 42, 109, 0.35); }
+    .btn.sm { padding: 5px 9px; font-size: 0.8rem; }
+
+    .admin-panel { 
+      background: rgba(14, 22, 38, 0.92); border: 1px solid #00ffaa; padding: 15px; border-radius: 12px;
+      margin-bottom: 25px; text-align: center; box-shadow: 0 0 25px rgba(0, 255, 170, 0.25);
+    }
+    .admin-panel h3 { color: #00ffaa; text-shadow: 0 0 10px rgba(0, 255, 170, 0.6); }
+    .admin-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+
+    .demon-list { display: flex; flex-direction: column; gap: 15px; }
+    .card { 
+      display: flex; align-items: center; background: rgba(20, 20, 32, 0.88); border-radius: 12px;
+      overflow: hidden; border: 1px solid rgba(168, 85, 247, 0.4); cursor: pointer; transition: 0.25s;
+      box-shadow: 0 5px 18px rgba(0, 0, 0, 0.6);
+    }
+    .card:hover { transform: translateY(-3px); border-color: #00f2fe; box-shadow: 0 0 22px rgba(0, 242, 254, 0.45); }
+    .card.top1 { border-color: #ffd700; box-shadow: 0 0 20px rgba(255, 215, 0, 0.35); }
+    .card.top2 { border-color: #e2e8f0; box-shadow: 0 0 18px rgba(226, 232, 240, 0.25); }
+    .card.top3 { border-color: #f59e0b; box-shadow: 0 0 18px rgba(245, 158, 11, 0.25); }
+
+    .thumb-box { width: 170px; height: 96px; background: #0c0c14; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border-right: 1px solid rgba(168, 85, 247, 0.25); }
+    .thumb-box img { width: 100%; height: 100%; object-fit: cover; }
+    .no-thumb { color: #6366f1; font-size: 0.75rem; font-weight: bold; letter-spacing: 1px; text-shadow: 0 0 8px rgba(99, 102, 241, 0.5); }
+
     .card-info { padding: 12px 16px; flex: 1; }
-    .card-title { font-size: 1.2rem; font-weight: bold; color: #fff; }
+    .card-title { font-size: 1.25rem; font-weight: bold; color: #fff; text-shadow: 0 0 10px rgba(255,255,255,0.25); }
     .card-sub { font-size: 0.85rem; color: #a8a8b3; margin-top: 4px; }
-    .card-pts { font-size: 0.85rem; color: #00b37e; font-weight: bold; margin-top: 6px; }
+    .card-pts { font-size: 0.9rem; color: #00ffaa; font-weight: bold; margin-top: 6px; text-shadow: 0 0 10px rgba(0, 255, 170, 0.5); }
+
     .admin-card-actions { padding: 10px; display: flex; gap: 5px; flex-wrap: wrap; }
-    footer { text-align: center; margin-top: 40px; }
-    .link-btn { background: none; border: none; color: #505059; cursor: pointer; text-decoration: underline; }
-    .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); display: flex; align-items: center; justify-content: center; z-index: 100; }
-    .modal-content { background: #202024; padding: 25px; border-radius: 10px; width: 90%; max-width: 500px; position: relative; max-height: 85vh; overflow-y: auto; }
-    .close { position: absolute; top: 15px; right: 20px; font-size: 1.5rem; cursor: pointer; color: #8d8d99; }
-    .modal-content h2 { margin-bottom: 15px; }
-    .modal-content input { width: 100%; padding: 10px; margin-bottom: 10px; background: #121214; border: 1px solid #323238; color: #fff; border-radius: 5px; }
+    footer { text-align: center; margin-top: 40px; padding-bottom: 20px; }
+    .link-btn { background: none; border: none; color: #6b7280; cursor: pointer; text-decoration: underline; }
+
+    .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(5, 5, 12, 0.88); backdrop-filter: blur(5px); display: flex; align-items: center; justify-content: center; z-index: 100; }
+    .modal-content { background: #141422; border: 1px solid #a855f7; box-shadow: 0 0 30px rgba(168, 85, 247, 0.5); padding: 25px; border-radius: 12px; width: 92%; max-width: 500px; position: relative; max-height: 85vh; overflow-y: auto; }
+    .close { position: absolute; top: 15px; right: 20px; font-size: 1.6rem; cursor: pointer; color: #ff007f; text-shadow: 0 0 8px rgba(255, 0, 127, 0.6); }
+    .modal-content h2 { margin-bottom: 12px; color: #fff; }
+    .modal-content h3 { margin-top: 15px; color: #00f2fe; font-size: 1.05rem; text-shadow: 0 0 8px rgba(0, 242, 254, 0.4); }
+    .modal-content input { width: 100%; padding: 10px; margin-bottom: 10px; background: #0b0b12; border: 1px solid #3b3b54; color: #fff; border-radius: 6px; outline: none; }
+    .modal-content input:focus { border-color: #00f2fe; box-shadow: 0 0 10px rgba(0, 242, 254, 0.4); }
     .modal-content ul { list-style: none; margin-top: 10px; }
-    .modal-content li { padding: 8px 0; border-bottom: 1px solid #29292e; }
+    .modal-content li { padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .pct-badge { background: rgba(0, 242, 254, 0.15); color: #00f2fe; border: 1px solid #00f2fe; padding: 2px 7px; border-radius: 5px; font-size: 0.8rem; font-weight: bold; box-shadow: 0 0 8px rgba(0, 242, 254, 0.3); }
+    .pct-badge.full { background: rgba(0, 255, 170, 0.15); color: #00ffaa; border-color: #00ffaa; box-shadow: 0 0 8px rgba(0, 255, 170, 0.3); }
     pre { white-space: pre-wrap; font-family: inherit; line-height: 1.5; color: #c4c4cc; }
+
     .hidden { display: none !important; }
-    @media (max-width: 600px) { .card { flex-direction: column; align-items: flex-start; } .card img { width: 100%; height: 150px; } }
+    @media (max-width: 600px) { .card { flex-direction: column; align-items: stretch; } .thumb-box { width: 100%; height: 165px; border-right: none; border-bottom: 1px solid rgba(168, 85, 247, 0.25); } }
   </style>
 </head>
 <body>
@@ -55,11 +98,12 @@
   </header>
 
   <section id="adminPanel" class="admin-panel hidden">
-    <h3>Панель администратора</h3>
+    <h3>⚡ Панель администратора</h3>
     <div class="admin-controls">
-      <button class="btn green" onclick="openAddLevel()">+ Добавить уровень</button>
-      <button class="btn" onclick="editRules()">✎ Изменить правила</button>
-      <button class="btn" onclick="editMods()">🛡 Изменить модераторов</button>
+      <button class="btn green" onclick="openAddLevel()">+ Уровень</button>
+      <button class="btn" onclick="editRules()">✎ Правила</button>
+      <button class="btn" onclick="editMods()">🛡 Модеры</button>
+      <button class="btn" onclick="changePass()">🔑 Пароль</button>
       <button class="btn blue" onclick="copyJSON()">📋 Скопировать data.json</button>
       <button class="btn red" onclick="logoutAdmin()">Выйти</button>
     </div>
@@ -90,7 +134,7 @@
   <div id="statsModal" class="modal hidden">
     <div class="modal-content">
       <span class="close" onclick="closeModal('statsModal')">&times;</span>
-      <h2>🏆 Топ игроков (по очкам)</h2>
+      <h2>🏆 Топ игроков (за 100%)</h2>
       <ul id="statsList"></ul>
     </div>
   </div>
@@ -99,14 +143,16 @@
     <div class="modal-content">
       <span class="close" onclick="closeModal('levelModal')">&times;</span>
       <h2 id="lvlTitle"></h2>
-      <p id="lvlInfo"></p>
-      <a id="lvlVideo" href="#" target="_blank" class="btn red" style="display:inline-block; margin: 10px 0;">▶ Смотреть верификацию</a>
-      <h3>Рекорды (100%):</h3>
+      <p id="lvlInfo" style="color:#a8a8b3; font-size:0.9rem;"></p>
+      <a id="lvlVideo" href="#" target="_blank" class="btn red" style="display:inline-block; margin: 12px 0;">▶ Смотреть верификацию</a>
+      <h3>Прогрессы и рекорды:</h3>
       <ul id="lvlRecords"></ul>
-      <div id="adminRecordForm" class="hidden" style="margin-top: 15px;">
+      <div id="adminRecordForm" class="hidden" style="margin-top: 15px; border-top: 1px dashed #3b3b54; padding-top: 12px;">
+        <p style="font-size:0.85rem; color:#00ffaa; margin-bottom:8px;" id="recFormTitle">Добавить прогресс игрока:</p>
         <input type="text" id="recPlayer" placeholder="Ник игрока">
-        <input type="text" id="recLink" placeholder="Ссылка на видео">
-        <button class="btn green" onclick="addRecord()">Добавить рекорд</button>
+        <input type="number" id="recPercent" placeholder="Процент (например: 100 или 67)" min="1" max="100">
+        <input type="text" id="recLink" placeholder="Ссылка на видео (YouTube / Telegram)">
+        <button class="btn green" onclick="saveRecord()" id="recSaveBtn">Добавить прогресс</button>
       </div>
     </div>
   </div>
@@ -122,51 +168,52 @@
       <input type="text" id="inId" placeholder="ID уровня в GDPS">
       <input type="text" id="inVideo" placeholder="Ссылка на YouTube (для кнопки видео)">
       <input type="text" id="inImage" placeholder="Файл превью (напр. 123.jpg) или пусто для YouTube">
-      <button class="btn green" onclick="saveLevel()">Сохранить</button>
+      <button class="btn green" onclick="saveLevel()">Сохранить уровень</button>
     </div>
   </div>
   <script>
-    const ADMIN_PASS = "Rtyrty166GFR$?.÷"; // <-- ЗАМЕНИ ПАРОЛЬ ЗДЕСЬ
-
-    let appData = { rules: "", moderators: [], levels: [] };
-    let isAdmin = false;
-    let currentLevelIndex = null;
-    let editingIndex = null;
+    const DEFAULT_PASS = "12345";
+    let appData = { adminPass: DEFAULT_PASS, rules: "", moderators: [], levels: [] };
+    let isAdmin = localStorage.getItem('bird_gdps_admin') === 'true';
+    let currentLevelIndex = null, editingIndex = null, editingRecordIndex = null;
 
     async function init() {
+      if (isAdmin) {
+        document.getElementById('adminPanel').classList.remove('hidden');
+        document.getElementById('loginBtn').classList.add('hidden');
+      }
       try {
         const res = await fetch('data.json?v=' + Date.now());
         appData = await res.json();
+        if (!appData.adminPass) appData.adminPass = DEFAULT_PASS;
         renderAll();
       } catch (e) {
-        alert("Ошибка загрузки data.json. Убедитесь, что файл создан в том же репозитории.");
+        alert("Ошибка загрузки data.json");
       }
     }
 
     function getPoints(rank) {
-      if (rank > 100) return 0;
-      return Math.round(100 * Math.pow(0.96, rank - 1) * 10) / 10;
+      return rank > 100 ? 0 : Math.round(100 * Math.pow(0.96, rank - 1) * 10) / 10;
     }
 
     function getThumb(lvl) {
-      if (lvl.image && lvl.image.trim() !== "") {
-        return lvl.image.trim();
-      }
-      const match = (lvl.video || "").match(/(?:youtu\.be\/|youtube\.com\/(?:.*v=|.*\/))([^&?/\s]{11})/);
-      return match ? `https://youtube.com{match[1]}/mqdefault.jpg` : "";
+      if (lvl.image && lvl.image.trim() !== "") return lvl.image.trim();
+      const m = (lvl.video || "").match(/(?:youtu\.be\/|youtube\.com\/(?:.*v=|.*\/))([^&?/\s]{11})/);
+      return m ? `https://youtube.com{m[1]}/mqdefault.jpg` : "";
     }
 
     function renderAll() {
       const listEl = document.getElementById('demonList');
       listEl.innerHTML = '';
-
       appData.levels.forEach((lvl, idx) => {
-        const rank = idx + 1;
-        const pts = getPoints(rank);
+        const rank = idx + 1, pts = getPoints(rank), thumbUrl = getThumb(lvl);
+        const topClass = rank === 1 ? 'top1' : rank === 2 ? 'top2' : rank === 3 ? 'top3' : '';
         const card = document.createElement('div');
-        card.className = 'card';
+        card.className = `card ${topClass}`;
         card.innerHTML = `
-          <img src="${getThumb(lvl)}" alt="preview">
+          <div class="thumb-box" onclick="openLevel(${idx})">
+            ${thumbUrl ? `<img src="${thumbUrl}" alt="">` : `<span class="no-thumb">NO PREVIEW</span>`}
+          </div>
           <div class="card-info" onclick="openLevel(${idx})">
             <div class="card-title">#${rank} — ${lvl.name}</div>
             <div class="card-sub">by ${lvl.creator} • Верификатор: ${lvl.verifier} (ID: ${lvl.id})</div>
@@ -174,20 +221,16 @@
           </div>
           ${isAdmin ? `
             <div class="admin-card-actions">
-              <button class="btn blue" onclick="openEditLevel(${idx})">✎</button>
-              <button class="btn" onclick="moveLevel(${idx}, -1)">↑</button>
-              <button class="btn" onclick="moveLevel(${idx}, 1)">↓</button>
-              <button class="btn red" onclick="deleteLevel(${idx})">✕</button>
-            </div>
-          ` : ''}
+              <button class="btn blue sm" onclick="openEditLevel(${idx})">✎</button>
+              <button class="btn sm" onclick="moveLevel(${idx}, -1)">↑</button>
+              <button class="btn sm" onclick="moveLevel(${idx}, 1)">↓</button>
+              <button class="btn red sm" onclick="deleteLevel(${idx})">✕</button>
+            </div>` : ''}
         `;
         listEl.appendChild(card);
       });
-
       document.getElementById('rulesText').textContent = appData.rules;
-      document.getElementById('modsList').innerHTML = appData.moderators
-        .map(m => `<li><b>${m.name}</b> — ${m.role}</li>`).join('');
-
+      document.getElementById('modsList').innerHTML = appData.moderators.map(m => `<li><span><b>${m.name}</b> — ${m.role}</span></li>`).join('');
       renderStats();
     }
 
@@ -195,160 +238,135 @@
       const scores = {};
       appData.levels.forEach((lvl, idx) => {
         const pts = getPoints(idx + 1);
-        scores[lvl.verifier] = (scores[lvl.verifier] || 0) + pts;
-        (lvl.records || []).forEach(r => {
-          if (r.percent === 100) {
-            scores[r.player] = (scores[r.player] || 0) + pts;
-          }
-        });
+        if (lvl.verifier) scores[lvl.verifier] = (scores[lvl.verifier] || 0) + pts;
+        (lvl.records || []).forEach(r => { if (Number(r.percent) === 100) scores[r.player] = (scores[r.player] || 0) + pts; });
       });
-
       const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
-      document.getElementById('statsList').innerHTML = sorted
-        .map(([name, pts], i) => `<li><b>#${i + 1} ${name}</b> — ${pts.toFixed(1)} очк.</li>`).join('');
+      document.getElementById('statsList').innerHTML = sorted.map(([n, p], i) => `<li><span><b>#${i + 1} ${n}</b></span><span style="color:#00ffaa;font-weight:bold;">${p.toFixed(1)} очк.</span></li>`).join('');
     }
-
     function openLevel(idx) {
       currentLevelIndex = idx;
+      resetRecordForm();
       const lvl = appData.levels[idx];
       document.getElementById('lvlTitle').textContent = `#${idx + 1} ${lvl.name}`;
       document.getElementById('lvlInfo').textContent = `Создатель: ${lvl.creator} | Верификатор: ${lvl.verifier} | ID: ${lvl.id}`;
-      
       const vidBtn = document.getElementById('lvlVideo');
-      if (lvl.video && lvl.video.trim() !== "") {
-        vidBtn.href = lvl.video;
-        vidBtn.classList.remove('hidden');
-      } else {
-        vidBtn.classList.add('hidden');
-      }
+      if (lvl.video && lvl.video.trim() !== "") { vidBtn.href = lvl.video; vidBtn.classList.remove('hidden'); }
+      else { vidBtn.classList.add('hidden'); }
 
-      const recList = document.getElementById('lvlRecords');
-      recList.innerHTML = (lvl.records || []).map(r => 
-        `<li><b>${r.player}</b> (${r.percent}%) — <a href="${r.link}" target="_blank" style="color:#3b82f6">Видео</a></li>`
-      ).join('') || '<li>Пока нет прохождений</li>';
+      const records = lvl.records || [];
+      records.sort((a, b) => Number(b.percent) - Number(a.percent));
+      document.getElementById('lvlRecords').innerHTML = records.map((r, rIdx) => `
+        <li>
+          <div>
+            <span class="pct-badge ${Number(r.percent) === 100 ? 'full' : ''}">${r.percent}%</span>
+            <b style="margin-left:6px;">${r.player}</b>
+            ${r.link ? `— <a href="${r.link}" target="_blank" style="color:#00f2fe">Видео</a>` : ''}
+          </div>
+          ${isAdmin ? `<div><button class="btn blue sm" onclick="editRecord(${rIdx})">✎</button> <button class="btn red sm" onclick="deleteRecord(${rIdx})">✕</button></div>` : ''}
+        </li>`).join('') || '<li><span style="color:#6b7280">Пока нет прогрессов</span></li>';
 
       document.getElementById('adminRecordForm').classList.toggle('hidden', !isAdmin);
       openModal('levelModal');
     }
 
+    function resetRecordForm() {
+      editingRecordIndex = null;
+      document.getElementById('recFormTitle').textContent = "Добавить прогресс игрока:";
+      document.getElementById('recSaveBtn').textContent = "Добавить прогресс";
+      document.getElementById('recPlayer').value = ''; document.getElementById('recPercent').value = '100'; document.getElementById('recLink').value = '';
+    }
+
+    function editRecord(rIdx) {
+      editingRecordIndex = rIdx;
+      const rec = appData.levels[currentLevelIndex].records[rIdx];
+      document.getElementById('recFormTitle').textContent = "Редактировать прогресс:";
+      document.getElementById('recSaveBtn').textContent = "Сохранить изменения";
+      document.getElementById('recPlayer').value = rec.player; document.getElementById('recPercent').value = rec.percent; document.getElementById('recLink').value = rec.link || '';
+    }
+
+    function saveRecord() {
+      const player = document.getElementById('recPlayer').value.trim();
+      const percent = Math.min(100, Math.max(1, parseInt(document.getElementById('recPercent').value) || 100));
+      const link = document.getElementById('recLink').value.trim();
+      if (!player) return alert("Введите ник игрока!");
+      if (!appData.levels[currentLevelIndex].records) appData.levels[currentLevelIndex].records = [];
+      if (editingRecordIndex !== null) appData.levels[currentLevelIndex].records[editingRecordIndex] = { player, percent, link };
+      else appData.levels[currentLevelIndex].records.push({ player, percent, link });
+      openLevel(currentLevelIndex); renderStats();
+    }
+
+    function deleteRecord(rIdx) {
+      if (confirm("Удалить этот прогресс?")) { appData.levels[currentLevelIndex].records.splice(rIdx, 1); openLevel(currentLevelIndex); renderStats(); }
+    }
+
     function loginAdmin() {
       const pass = prompt("Введите пароль администратора:");
-      if (pass === ADMIN_PASS) {
-        isAdmin = true;
-        document.getElementById('adminPanel').classList.remove('hidden');
-        document.getElementById('loginBtn').classList.add('hidden');
-        renderAll();
-      } else if (pass !== null) {
-        alert("Неверный пароль!");
-      }
+      if (pass === (appData.adminPass || DEFAULT_PASS)) {
+        isAdmin = true; localStorage.setItem('bird_gdps_admin', 'true');
+        document.getElementById('adminPanel').classList.remove('hidden'); document.getElementById('loginBtn').classList.add('hidden'); renderAll();
+      } else if (pass !== null) alert("Неверный пароль!");
     }
 
     function logoutAdmin() {
-      isAdmin = false;
-      document.getElementById('adminPanel').classList.add('hidden');
-      document.getElementById('loginBtn').classList.remove('hidden');
-      renderAll();
+      isAdmin = false; localStorage.removeItem('bird_gdps_admin');
+      document.getElementById('adminPanel').classList.add('hidden'); document.getElementById('loginBtn').classList.remove('hidden'); renderAll();
+    }
+
+    function changePass() {
+      const p = prompt("Новый пароль администратора:", appData.adminPass || DEFAULT_PASS);
+      if (p && p.trim() !== "") { appData.adminPass = p.trim(); alert("Пароль изменен! Скопируйте data.json и сохраните на GitHub."); }
     }
 
     function openAddLevel() {
-      editingIndex = null;
-      document.getElementById('editModalTitle').textContent = "Добавить уровень";
+      editingIndex = null; document.getElementById('editModalTitle').textContent = "Добавить уровень";
       document.getElementById('inPos').value = appData.levels.length + 1;
-      document.getElementById('inName').value = '';
-      document.getElementById('inCreator').value = '';
-      document.getElementById('inVerifier').value = '';
-      document.getElementById('inId').value = '';
-      document.getElementById('inVideo').value = '';
-      document.getElementById('inImage').value = '';
+      ['inName','inCreator','inVerifier','inId','inVideo','inImage'].forEach(id => document.getElementById(id).value = '');
       openModal('editLevelModal');
     }
 
     function openEditLevel(idx) {
-      editingIndex = idx;
-      const lvl = appData.levels[idx];
+      editingIndex = idx; const lvl = appData.levels[idx];
       document.getElementById('editModalTitle').textContent = "Изменить уровень";
       document.getElementById('inPos').value = idx + 1;
-      document.getElementById('inName').value = lvl.name || '';
-      document.getElementById('inCreator').value = lvl.creator || '';
-      document.getElementById('inVerifier').value = lvl.verifier || '';
-      document.getElementById('inId').value = lvl.id || '';
-      document.getElementById('inVideo').value = lvl.video || '';
-      document.getElementById('inImage').value = lvl.image || '';
+      document.getElementById('inName').value = lvl.name || ''; document.getElementById('inCreator').value = lvl.creator || '';
+      document.getElementById('inVerifier').value = lvl.verifier || ''; document.getElementById('inId').value = lvl.id || '';
+      document.getElementById('inVideo').value = lvl.video || ''; document.getElementById('inImage').value = lvl.image || '';
       openModal('editLevelModal');
     }
 
     function saveLevel() {
       const pos = Math.max(0, (parseInt(document.getElementById('inPos').value) || 1) - 1);
-      const existingRecords = editingIndex !== null ? (appData.levels[editingIndex].records || []) : [];
-      
+      const recs = editingIndex !== null ? (appData.levels[editingIndex].records || []) : [];
       const lvlData = {
-        name: document.getElementById('inName').value,
-        creator: document.getElementById('inCreator').value,
-        verifier: document.getElementById('inVerifier').value,
-        id: document.getElementById('inId').value,
-        video: document.getElementById('inVideo').value,
-        image: document.getElementById('inImage').value,
-        records: existingRecords
+        name: document.getElementById('inName').value, creator: document.getElementById('inCreator').value,
+        verifier: document.getElementById('inVerifier').value, id: document.getElementById('inId').value,
+        video: document.getElementById('inVideo').value, image: document.getElementById('inImage').value, records: recs
       };
-
       if (!lvlData.name) return alert("Введите название!");
-
-      if (editingIndex !== null) {
-        appData.levels.splice(editingIndex, 1);
-      }
+      if (editingIndex !== null) appData.levels.splice(editingIndex, 1);
       appData.levels.splice(pos, 0, lvlData);
-      
-      editingIndex = null;
-      closeModal('editLevelModal');
-      renderAll();
-    }
-
-    function addRecord() {
-      const player = document.getElementById('recPlayer').value;
-      const link = document.getElementById('recLink').value;
-      if (!player) return;
-      appData.levels[currentLevelIndex].records.push({ player, percent: 100, link });
-      document.getElementById('recPlayer').value = '';
-      document.getElementById('recLink').value = '';
-      openLevel(currentLevelIndex);
-      renderStats();
+      editingIndex = null; closeModal('editLevelModal'); renderAll();
     }
 
     function moveLevel(idx, dir) {
-      const target = idx + dir;
-      if (target < 0 || target >= appData.levels.length) return;
-      [appData.levels[idx], appData.levels[target]] = [appData.levels[target], appData.levels[idx]];
-      renderAll();
+      const t = idx + dir;
+      if (t >= 0 && t < appData.levels.length) { [appData.levels[idx], appData.levels[t]] = [appData.levels[t], appData.levels[idx]]; renderAll(); }
     }
 
-    function deleteLevel(idx) {
-      if (confirm("Удалить уровень?")) {
-        appData.levels.splice(idx, 1);
-        renderAll();
-      }
-    }
+    function deleteLevel(idx) { if (confirm("Удалить уровень?")) { appData.levels.splice(idx, 1); renderAll(); } }
 
-    function editRules() {
-      const text = prompt("Введите новый текст правил:", appData.rules);
-      if (text !== null) { appData.rules = text; renderAll(); }
-    }
+    function editRules() { const t = prompt("Текст правил:", appData.rules); if (t !== null) { appData.rules = t; renderAll(); } }
 
     function editMods() {
-      const raw = prompt("Формат: Ник - Роль (через запятую)", appData.moderators.map(m => `${m.name} - ${m.role}`).join(', '));
+      const raw = prompt("Ник - Роль (через запятую)", appData.moderators.map(m => `${m.name} - ${m.role}`).join(', '));
       if (raw !== null) {
-        appData.moderators = raw.split(',').map(item => {
-          const [name, role] = item.split('-').map(s => s.trim());
-          return { name: name || "Модер", role: role || "Модератор" };
-        });
+        appData.moderators = raw.split(',').map(i => { const [n, r] = i.split('-').map(s => s.trim()); return { name: n || "Модер", role: r || "Модератор" }; });
         renderAll();
       }
     }
 
-    function copyJSON() {
-      navigator.clipboard.writeText(JSON.stringify(appData, null, 2));
-      alert("Код скопирован! Вставьте его в файл data.json на GitHub и сохраните.");
-    }
-
+    function copyJSON() { navigator.clipboard.writeText(JSON.stringify(appData, null, 2)); alert("Скопировано! Вставьте в data.json на GitHub."); }
     function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
     function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
 
