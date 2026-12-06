@@ -7,27 +7,17 @@
   <style>
     :root {
       --bg: radial-gradient(circle at 50% 0%, #1e163b 0%, #0b0b12 60%, #050508 100%);
-      --text: #e1e1e6;
-      --title-color: #ffffff;
-      --sub-color: #a5b4fc;
-      --card-bg: rgba(20, 20, 32, 0.88);
-      --btn-bg: rgba(20, 20, 35, 0.85);
-      --modal-bg: #141422;
-      --input-bg: #0b0b12;
-      --border: rgba(168, 85, 247, 0.45);
-      --pts-color: #00ffaa;
+      --text: #e1e1e6; --title-color: #ffffff; --sub-color: #a5b4fc;
+      --card-bg: rgba(20, 20, 32, 0.88); --btn-bg: rgba(20, 20, 35, 0.85);
+      --modal-bg: #141422; --input-bg: #0b0b12;
+      --border: rgba(168, 85, 247, 0.45); --pts-color: #00ffaa;
     }
     body.light {
       --bg: linear-gradient(135deg, #f0f4ff 0%, #e0e7ff 50%, #f8fafc 100%);
-      --text: #1e293b;
-      --title-color: #0f172a;
-      --sub-color: #4f46e5;
-      --card-bg: rgba(255, 255, 255, 0.92);
-      --btn-bg: #ffffff;
-      --modal-bg: #ffffff;
-      --input-bg: #f1f5f9;
-      --border: rgba(99, 102, 241, 0.45);
-      --pts-color: #059669;
+      --text: #1e293b; --title-color: #0f172a; --sub-color: #4f46e5;
+      --card-bg: rgba(255, 255, 255, 0.92); --btn-bg: #ffffff;
+      --modal-bg: #ffffff; --input-bg: #f1f5f9;
+      --border: rgba(99, 102, 241, 0.45); --pts-color: #059669;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
     body { background: var(--bg); background-attachment: fixed; color: var(--text); padding: 20px; max-width: 900px; margin: 0 auto; min-height: 100vh; transition: 0.3s; }
@@ -42,13 +32,16 @@
     @keyframes neonFlow { to { background-position: 200% center; } }
     .subtitle { color: var(--sub-color); margin-bottom: 18px; font-size: 0.95rem; letter-spacing: 1.5px; text-transform: uppercase; font-weight: bold; }
 
-    .top-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-    .btn {
+    .top-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; align-items: center; }
+    .btn, .lang-select {
       background: var(--btn-bg); color: var(--text); border: 1px solid var(--border);
-      padding: 9px 15px; border-radius: 8px; cursor: pointer; text-decoration: none; font-size: 0.9rem;
+      padding: 9px 14px; border-radius: 8px; cursor: pointer; text-decoration: none; font-size: 0.9rem;
       transition: 0.25s; box-shadow: 0 0 12px rgba(168, 85, 247, 0.2); backdrop-filter: blur(6px);
     }
-    .btn:hover { border-color: #00f2fe; box-shadow: 0 0 18px rgba(0, 242, 254, 0.6); transform: translateY(-2px); }
+    .btn:hover, .lang-select:hover { border-color: #00f2fe; box-shadow: 0 0 18px rgba(0, 242, 254, 0.6); transform: translateY(-2px); }
+    .lang-select { outline: none; font-weight: bold; }
+    .lang-select option { background: #141422; color: #fff; }
+    body.light .lang-select option { background: #fff; color: #0f172a; }
     .theme-btn {
       background: linear-gradient(90deg, #a855f7, #00f2fe); color: #fff !important; font-weight: bold;
       border: none; box-shadow: 0 0 18px rgba(168, 85, 247, 0.65);
@@ -100,26 +93,34 @@
 <body>
   <header>
     <h1>BIRD GOOD</h1>
-    <p class="subtitle">Официальный Demon List сервера</p>
+    <p id="uiSubtitle" class="subtitle">Официальный Demon List сервера</p>
     <nav class="top-nav">
       <button id="themeToggle" class="btn theme-btn" onclick="toggleTheme()">☀️ Светлая тема</button>
-      <a href="#" target="_blank" class="btn">✈ Прислать прогресс</a>
-      <a href="#" target="_blank" class="btn">💬 Чат GDPS</a>
-      <button class="btn" onclick="openModal('rulesModal')">📜 Правила</button>
-      <button class="btn" onclick="openModal('modsModal')">🛡 Модераторы</button>
-      <button class="btn" onclick="openModal('statsModal')">🏆 Топ игроков</button>
+      <select id="langSelect" class="lang-select" onchange="changeLang(this.value)">
+        <option value="ru">🇷🇺 Русский</option>
+        <option value="en">🇬🇧 English</option>
+        <option value="uk">🇺🇦 Українська</option>
+        <option value="az">🇦🇿 Azərbaycan</option>
+        <option value="zh">🇨🇳 中文</option>
+        <option value="be">🇧🇾 Беларуская</option>
+      </select>
+      <a id="uiSubmitBtn" href="#" target="_blank" class="btn">✈ Прислать прогресс</a>
+      <a id="uiChatBtn" href="#" target="_blank" class="btn">💬 Чат GDPS</a>
+      <button id="uiRulesBtn" class="btn" onclick="openModal('rulesModal')">📜 Правила</button>
+      <button id="uiModsBtn" class="btn" onclick="openModal('modsModal')">🛡 Модераторы</button>
+      <button id="uiStatsBtn" class="btn" onclick="openModal('statsModal')">🏆 Топ игроков</button>
     </nav>
   </header>
 
   <section id="adminPanel" class="admin-panel hidden">
-    <h3>⚡ Панель администратора</h3>
+    <h3 id="uiAdminTitle">⚡ Панель администратора</h3>
     <div class="admin-controls">
-      <button class="btn green" onclick="openAddLevel()">+ Уровень</button>
-      <button class="btn" onclick="editRules()">✎ Правила</button>
-      <button class="btn" onclick="editMods()">🛡 Модеры</button>
-      <button class="btn" onclick="changePass()">🔑 Пароль</button>
-      <button class="btn blue" onclick="copyJSON()">📋 Скопировать data.json</button>
-      <button class="btn red" onclick="logoutAdmin()">Выйти</button>
+      <button id="uiAddLvlBtn" class="btn green" onclick="openAddLevel()">+ Уровень</button>
+      <button id="uiEditRulesBtn" class="btn" onclick="editRules()">✎ Правила</button>
+      <button id="uiEditModsBtn" class="btn" onclick="editMods()">🛡 Модеры</button>
+      <button id="uiPassBtn" class="btn" onclick="changePass()">🔑 Пароль</button>
+      <button id="uiCopyBtn" class="btn blue" onclick="copyJSON()">📋 Скопировать data.json</button>
+      <button id="uiLogoutBtn" class="btn red" onclick="logoutAdmin()">Выйти</button>
     </div>
   </section>
 
@@ -132,7 +133,7 @@
   <div id="rulesModal" class="modal hidden">
     <div class="modal-content">
       <span class="close" onclick="closeModal('rulesModal')">&times;</span>
-      <h2>📜 Правила листа</h2>
+      <h2 id="uiRulesModalTitle">📜 Правила листа</h2>
       <pre id="rulesText"></pre>
     </div>
   </div>
@@ -140,7 +141,7 @@
   <div id="modsModal" class="modal hidden">
     <div class="modal-content">
       <span class="close" onclick="closeModal('modsModal')">&times;</span>
-      <h2>🛡 Модераторы</h2>
+      <h2 id="uiModsModalTitle">🛡 Модераторы</h2>
       <ul id="modsList"></ul>
     </div>
   </div>
@@ -148,7 +149,7 @@
   <div id="statsModal" class="modal hidden">
     <div class="modal-content">
       <span class="close" onclick="closeModal('statsModal')">&times;</span>
-      <h2>🏆 Топ игроков (за 100%)</h2>
+      <h2 id="uiStatsModalTitle">🏆 Топ игроков (за 100%)</h2>
       <ul id="statsList"></ul>
     </div>
   </div>
@@ -159,14 +160,14 @@
       <h2 id="lvlTitle"></h2>
       <p id="lvlInfo" style="opacity:0.8; font-size:0.9rem;"></p>
       <a id="lvlVideo" href="#" target="_blank" class="btn red" style="display:inline-block; margin: 12px 0;">▶ Смотреть верификацию</a>
-      <h3>Прогрессы и рекорды:</h3>
+      <h3 id="uiProgTitle">Прогрессы и рекорды:</h3>
       <ul id="lvlRecords"></ul>
       <div id="adminRecordForm" class="hidden" style="margin-top: 15px; border-top: 1px dashed var(--border); padding-top: 12px;">
-        <p style="font-size:0.85rem; color:var(--pts-color); margin-bottom:8px; font-weight:bold;" id="recFormTitle">Добавить прогресс игрока:</p>
-        <input type="text" id="recPlayer" placeholder="Ник игрока">
-        <input type="number" id="recPercent" placeholder="Процент (например: 100 или 67)" min="1" max="100">
-        <input type="text" id="recLink" placeholder="Ссылка на видео (YouTube / Telegram)">
-        <button class="btn green" onclick="saveRecord()" id="recSaveBtn">Добавить прогресс</button>
+        <p style="font-size:0.85rem; color:var(--pts-color); margin-bottom:8px; font-weight:bold;" id="recFormTitle"></p>
+        <input type="text" id="recPlayer">
+        <input type="number" id="recPercent" min="1" max="100">
+        <input type="text" id="recLink">
+        <button class="btn green" onclick="saveRecord()" id="recSaveBtn"></button>
       </div>
     </div>
   </div>
@@ -174,27 +175,149 @@
   <div id="editLevelModal" class="modal hidden">
     <div class="modal-content">
       <span class="close" onclick="closeModal('editLevelModal')">&times;</span>
-      <h2 id="editModalTitle">Добавить уровень</h2>
-      <input type="number" id="inPos" placeholder="Место в топе (1, 2, 3...)">
-      <input type="text" id="inName" placeholder="Название уровня">
-      <input type="text" id="inCreator" placeholder="Создатель (Creator)">
-      <input type="text" id="inVerifier" placeholder="Верификатор">
-      <input type="text" id="inId" placeholder="ID уровня в GDPS">
-      <input type="text" id="inVideo" placeholder="Ссылка на YouTube (для кнопки видео)">
-      <input type="text" id="inImage" placeholder="Файл превью (напр. 123.jpg) или прямая ссылка">
-      <button class="btn green" onclick="saveLevel()">Сохранить уровень</button>
+      <h2 id="editModalTitle"></h2>
+      <input type="number" id="inPos">
+      <input type="text" id="inName">
+      <input type="text" id="inCreator">
+      <input type="text" id="inVerifier">
+      <input type="text" id="inId">
+      <input type="text" id="inVideo">
+      <input type="text" id="inImage">
+      <button id="uiSaveLvlBtn" class="btn green" onclick="saveLevel()">Сохранить уровень</button>
     </div>
   </div>
   <script>
     const DEFAULT_PASS = "Rtyrty166GFR$?.÷";
     let appData = { adminPass: DEFAULT_PASS, rules: "", moderators: [], levels: [] };
     let isAdmin = localStorage.getItem('bird_gdps_admin') === 'true';
+    let curLang = localStorage.getItem('bird_good_lang') || 'ru';
     let currentLevelIndex = null, editingIndex = null, editingRecordIndex = null;
+
+    const I18N = {
+      ru: {
+        sub: "Официальный Demon List сервера", light: "☀️ Светлая тема", dark: "🌙 Тёмная тема",
+        submit: "✈ Прислать прогресс", chat: "💬 Чат GDPS", rules: "📜 Правила", mods: "🛡 Модераторы", stats: "🏆 Топ игроков",
+        adm: "⚡ Панель администратора", addLvl: "+ Уровень", edRules: "✎ Правила", edMods: "🛡 Модеры", pass: "🔑 Пароль",
+        copy: "📋 Скопировать data.json", logout: "Выйти", login: "войти в адм. аккаунт",
+        rulesT: "📜 Правила листа", modsT: "🛡 Модераторы", statsT: "🏆 Топ игроков (за 100%)",
+        verif: "Верификатор", pts100: "очков за 100%", ptsShort: "очк.", creator: "Создатель",
+        watchVerif: "▶ Смотреть верификацию", progs: "Прогрессы и рекорды:", video: "Видео", noProgs: "Пока нет прогрессов",
+        addProgT: "Добавить прогресс игрока:", edProgT: "Редактировать прогресс:", addProgB: "Добавить прогресс", saveCh: "Сохранить изменения",
+        pNick: "Ник игрока", pPct: "Процент (1-100)", pLink: "Ссылка на видео",
+        addLvlT: "Добавить уровень", edLvlT: "Изменить уровень", saveLvl: "Сохранить уровень",
+        iPos: "Место в топе (1, 2, 3...)", iName: "Название уровня", iCre: "Создатель", iVer: "Верификатор", iId: "ID уровня", iVid: "Ссылка на YouTube", iImg: "Файл превью или ссылка"
+      },
+      en: {
+        sub: "Official Server Demon List", light: "☀️ Light Theme", dark: "🌙 Dark Theme",
+        submit: "✈ Submit Progress", chat: "💬 GDPS Chat", rules: "📜 Rules", mods: "🛡 Moderators", stats: "🏆 Leaderboard",
+        adm: "⚡ Admin Panel", addLvl: "+ Level", edRules: "✎ Rules", edMods: "🛡 Mods", pass: "🔑 Password",
+        copy: "📋 Copy data.json", logout: "Logout", login: "admin login",
+        rulesT: "📜 List Rules", modsT: "🛡 Moderators", statsT: "🏆 Top Players (100%)",
+        verif: "Verifier", pts100: "pts for 100%", ptsShort: "pts", creator: "Creator",
+        watchVerif: "▶ Watch Verification", progs: "Progress & Records:", video: "Video", noProgs: "No records yet",
+        addProgT: "Add player progress:", edProgT: "Edit progress:", addProgB: "Add Progress", saveCh: "Save Changes",
+        pNick: "Player nickname", pPct: "Percent (1-100)", pLink: "Video link",
+        addLvlT: "Add Level", edLvlT: "Edit Level", saveLvl: "Save Level",
+        iPos: "Rank (1, 2, 3...)", iName: "Level name", iCre: "Creator", iVer: "Verifier", iId: "Level ID", iVid: "YouTube link", iImg: "Preview file or URL"
+      },
+      uk: {
+        sub: "Офіційний Demon List сервера", light: "☀️ Світла тема", dark: "🌙 Темна тема",
+        submit: "✈ Надіслати прогрес", chat: "💬 Чат GDPS", rules: "📜 Правила", mods: "🛡 Модератори", stats: "🏆 Топ гравців",
+        adm: "⚡ Панель адміністратора", addLvl: "+ Рівень", edRules: "✎ Правила", edMods: "🛡 Модери", pass: "🔑 Пароль",
+        copy: "📋 Скопіювати data.json", logout: "Вийти", login: "увійти в адм. акаунт",
+        rulesT: "📜 Правила листа", modsT: "🛡 Модератори", statsT: "🏆 Топ гравців (за 100%)",
+        verif: "Верифікатор", pts100: "очок за 100%", ptsShort: "очк.", creator: "Автор",
+        watchVerif: "▶ Дивитись верифікацію", progs: "Прогреси та рекорди:", video: "Відео", noProgs: "Поки немає прогресів",
+        addProgT: "Додати прогрес гравця:", edProgT: "Редагувати прогрес:", addProgB: "Додати прогрес", saveCh: "Зберегти зміни",
+        pNick: "Нік гравця", pPct: "Відсоток (1-100)", pLink: "Посилання на відео",
+        addLvlT: "Додати рівень", edLvlT: "Змінити рівень", saveLvl: "Зберегти рівень",
+        iPos: "Місце в топі (1, 2, 3...)", iName: "Назва рівня", iCre: "Автор", iVer: "Верифікатор", iId: "ID рівня", iVid: "Посилання на YouTube", iImg: "Файл прев'ю або посилання"
+      },
+      az: {
+        sub: "Rəsmi Server Demon Listi", light: "☀️ İşıqlı tema", dark: "🌙 Qaranlıq tema",
+        submit: "✈ Proqres göndər", chat: "💬 GDPS Çatı", rules: "📜 Qaydalar", mods: "🛡 Moderatorlar", stats: "🏆 Top Oyunçular",
+        adm: "⚡ Admin Paneli", addLvl: "+ Səviyyə", edRules: "✎ Qaydalar", edMods: "🛡 Modlar", pass: "🔑 Şifrə",
+        copy: "📋 data.json kopyala", logout: "Çıxış", login: "admin girişi",
+        rulesT: "📜 List Qaydaları", modsT: "🛡 Moderatorlar", statsT: "🏆 Top Oyunçular (100%)",
+        verif: "Təsdiqləyən", pts100: "xal (100%)", ptsShort: "xal", creator: "Yaradıcı",
+        watchVerif: "▶ Təsdiq videosuna bax", progs: "Proqreslər və rekordlar:", video: "Video", noProgs: "Hələ proqres yoxdur",
+        addProgT: "Oyunçu proqresi əlavə et:", edProgT: "Proqresi redaktə et:", addProgB: "Əlavə et", saveCh: "Dəyişiklikləri saxla",
+        pNick: "Oyunçu adı", pPct: "Faiz (1-100)", pLink: "Video linki",
+        addLvlT: "Səviyyə əlavə et", edLvlT: "Səviyyəni dəyiş", saveLvl: "Səviyyəni saxla",
+        iPos: "Sıra (1, 2, 3...)", iName: "Səviyyə adı", iCre: "Yaradıcı", iVer: "Təsdiqləyən", iId: "Səviyyə ID", iVid: "YouTube linki", iImg: "Önizləmə faylı və ya link"
+      },
+      zh: {
+        sub: "服务器官方恶魔榜", light: "☀️ 浅色主题", dark: "🌙 深色主题",
+        submit: "✈ 提交进度", chat: "💬 GDPS 聊天群", rules: "📜 规则", mods: "🛡 管理员", stats: "🏆 排行榜",
+        adm: "⚡ 管理员面板", addLvl: "+ 添加关卡", edRules: "✎ 编辑规则", edMods: "🛡 编辑管理", pass: "🔑 密码",
+        copy: "📋 复制 data.json", logout: "退出", login: "管理员登录",
+        rulesT: "📜 榜单规则", modsT: "🛡 管理员名单", statsT: "🏆 玩家排行榜 (100%)",
+        verif: "验证者", pts100: "分 (100%)", ptsShort: "分", creator: "作者",
+        watchVerif: "▶ 观看验证视频", progs: "进度与记录:", video: "视频", noProgs: "暂无记录",
+        addProgT: "添加玩家进度:", edProgT: "编辑进度:", addProgB: "添加进度", saveCh: "保存更改",
+        pNick: "玩家昵称", pPct: "百分比 (1-100)", pLink: "视频链接",
+        addLvlT: "添加关卡", edLvlT: "编辑关卡", saveLvl: "保存关卡",
+        iPos: "排名 (1, 2, 3...)", iName: "关卡名称", iCre: "作者", iVer: "验证者", iId: "关卡 ID", iVid: "YouTube 链接", iImg: "封面文件名或链接"
+      },
+      be: {
+        sub: "Афіцыйны Demon List сервера", light: "☀️ Светлая тэма", dark: "🌙 Цёмная тэма",
+        submit: "✈ Даслаць прагрэс", chat: "💬 Чат GDPS", rules: "📜 Правілы", mods: "🛡 Мадэратары", stats: "🏆 Топ гульцоў",
+        adm: "⚡ Панэль адміністратара", addLvl: "+ Узровень", edRules: "✎ Правілы", edMods: "🛡 Мадэры", pass: "🔑 Пароль",
+        copy: "📋 Скапіяваць data.json", logout: "Выйсці", login: "увайсці ў адм. акаўнт",
+        rulesT: "📜 Правілы ліста", modsT: "🛡 Мадэратары", statsT: "🏆 Топ гульцоў (за 100%)",
+        verif: "Верыфікатар", pts100: "ачкоў за 100%", ptsShort: "ачк.", creator: "Стваральнік",
+        watchVerif: "▶ Глядзець верыфікацыю", progs: "Прагрэсы і рэкорды:", video: "Відэа", noProgs: "Пакуль няма прагрэсаў",
+        addProgT: "Дадаць прагрэс гульца:", edProgT: "Рэдагаваць прагрэс:", addProgB: "Дадаць прагрэс", saveCh: "Захаваць змены",
+        pNick: "Нік гульца", pPct: "Працэнт (1-100)", pLink: "Спасылка на відэа",
+        addLvlT: "Дадаць узровень", edLvlT: "Змяніць узровень", saveLvl: "Захаваць узровень",
+        iPos: "Месца ў топе (1, 2, 3...)", iName: "Назва ўзроўню", iCre: "Стваральнік", iVer: "Верыфікатар", iId: "ID узроўню", iVid: "Спасылка на YouTube", iImg: "Файл прэв'ю або спасылка"
+      }
+    };
+    const t = k => (I18N[curLang] || I18N.ru)[k];
+    function applyLang() {
+      document.getElementById('langSelect').value = curLang;
+      document.getElementById('uiSubtitle').textContent = t('sub');
+      document.getElementById('uiSubmitBtn').textContent = t('submit');
+      document.getElementById('uiChatBtn').textContent = t('chat');
+      document.getElementById('uiRulesBtn').textContent = t('rules');
+      document.getElementById('uiModsBtn').textContent = t('mods');
+      document.getElementById('uiStatsBtn').textContent = t('stats');
+      document.getElementById('uiAdminTitle').textContent = t('adm');
+      document.getElementById('uiAddLvlBtn').textContent = t('addLvl');
+      document.getElementById('uiEditRulesBtn').textContent = t('edRules');
+      document.getElementById('uiEditModsBtn').textContent = t('edMods');
+      document.getElementById('uiPassBtn').textContent = t('pass');
+      document.getElementById('uiCopyBtn').textContent = t('copy');
+      document.getElementById('uiLogoutBtn').textContent = t('logout');
+      document.getElementById('loginBtn').textContent = t('login');
+      document.getElementById('uiRulesModalTitle').textContent = t('rulesT');
+      document.getElementById('uiModsModalTitle').textContent = t('modsT');
+      document.getElementById('uiStatsModalTitle').textContent = t('statsT');
+      document.getElementById('lvlVideo').textContent = t('watchVerif');
+      document.getElementById('uiProgTitle').textContent = t('progs');
+      document.getElementById('recPlayer').placeholder = t('pNick');
+      document.getElementById('recPercent').placeholder = t('pPct');
+      document.getElementById('recLink').placeholder = t('pLink');
+      document.getElementById('inPos').placeholder = t('iPos');
+      document.getElementById('inName').placeholder = t('iName');
+      document.getElementById('inCreator').placeholder = t('iCre');
+      document.getElementById('inVerifier').placeholder = t('iVer');
+      document.getElementById('inId').placeholder = t('iId');
+      document.getElementById('inVideo').placeholder = t('iVid');
+      document.getElementById('inImage').placeholder = t('iImg');
+      document.getElementById('uiSaveLvlBtn').textContent = t('saveLvl');
+      applyTheme(document.body.classList.contains('light') ? 'light' : 'dark');
+    }
+
+    function changeLang(lang) {
+      curLang = lang; localStorage.setItem('bird_good_lang', lang);
+      applyLang(); renderAll();
+    }
 
     function applyTheme(theme) {
       const isLight = theme === 'light';
       document.body.classList.toggle('light', isLight);
-      document.getElementById('themeToggle').textContent = isLight ? '🌙 Тёмная тема' : '☀️ Светлая тема';
+      document.getElementById('themeToggle').textContent = isLight ? t('dark') : t('light');
     }
 
     function toggleTheme() {
@@ -205,6 +328,7 @@
 
     async function init() {
       applyTheme(localStorage.getItem('bird_good_theme') || 'dark');
+      applyLang();
       if (isAdmin) {
         document.getElementById('adminPanel').classList.remove('hidden');
         document.getElementById('loginBtn').classList.add('hidden');
@@ -214,15 +338,10 @@
         appData = await res.json();
         if (!appData.adminPass) appData.adminPass = DEFAULT_PASS;
         renderAll();
-      } catch (e) {
-        alert("Ошибка загрузки data.json");
-      }
+      } catch (e) { alert("Ошибка загрузки data.json"); }
     }
 
-    function getPoints(rank) {
-      return rank > 100 ? 0 : Math.round(100 * Math.pow(0.96, rank - 1) * 10) / 10;
-    }
-
+    function getPoints(rank) { return rank > 100 ? 0 : Math.round(100 * Math.pow(0.96, rank - 1) * 10) / 10; }
     function getThumb(lvl) {
       if (lvl.image && lvl.image.trim() !== "") return lvl.image.trim();
       const m = (lvl.video || "").match(/(?:youtu\.be\/|youtube\.com\/(?:.*v=|.*\/))([^&?/\s]{11})/);
@@ -238,21 +357,13 @@
         const card = document.createElement('div');
         card.className = `card ${topClass}`;
         card.innerHTML = `
-          <div class="thumb-box" onclick="openLevel(${idx})">
-            ${thumbUrl ? `<img src="${thumbUrl}" alt="">` : `<span class="no-thumb">NO PREVIEW</span>`}
-          </div>
+          <div class="thumb-box" onclick="openLevel(${idx})">${thumbUrl ? `<img src="${thumbUrl}" alt="">` : `<span class="no-thumb">NO PREVIEW</span>`}</div>
           <div class="card-info" onclick="openLevel(${idx})">
             <div class="card-title">#${rank} — ${lvl.name}</div>
-            <div class="card-sub">by ${lvl.creator} • Верификатор: ${lvl.verifier} (ID: ${lvl.id})</div>
-            <div class="card-pts">${pts} очков за 100%</div>
+            <div class="card-sub">by ${lvl.creator} • ${t('verif')}: ${lvl.verifier} (ID: ${lvl.id})</div>
+            <div class="card-pts">${pts} ${t('pts100')}</div>
           </div>
-          ${isAdmin ? `
-            <div class="admin-card-actions">
-              <button class="btn blue sm" onclick="openEditLevel(${idx})">✎</button>
-              <button class="btn sm" onclick="moveLevel(${idx}, -1)">↑</button>
-              <button class="btn sm" onclick="moveLevel(${idx}, 1)">↓</button>
-              <button class="btn red sm" onclick="deleteLevel(${idx})">✕</button>
-            </div>` : ''}
+          ${isAdmin ? `<div class="admin-card-actions"><button class="btn blue sm" onclick="openEditLevel(${idx})">✎</button><button class="btn sm" onclick="moveLevel(${idx}, -1)">↑</button><button class="btn sm" onclick="moveLevel(${idx}, 1)">↓</button><button class="btn red sm" onclick="deleteLevel(${idx})">✕</button></div>` : ''}
         `;
         listEl.appendChild(card);
       });
@@ -269,134 +380,56 @@
         (lvl.records || []).forEach(r => { if (Number(r.percent) === 100) scores[r.player] = (scores[r.player] || 0) + pts; });
       });
       const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
-      document.getElementById('statsList').innerHTML = sorted.map(([n, p], i) => `<li><span><b>#${i + 1} ${n}</b></span><span style="color:var(--pts-color);font-weight:bold;">${p.toFixed(1)} очк.</span></li>`).join('');
+      document.getElementById('statsList').innerHTML = sorted.map(([n, p], i) => `<li><span><b>#${i + 1} ${n}</b></span><span style="color:var(--pts-color);font-weight:bold;">${p.toFixed(1)} ${t('ptsShort')}</span></li>`).join('');
     }
     function openLevel(idx) {
-      currentLevelIndex = idx;
-      resetRecordForm();
+      currentLevelIndex = idx; resetRecordForm();
       const lvl = appData.levels[idx];
       document.getElementById('lvlTitle').textContent = `#${idx + 1} ${lvl.name}`;
-      document.getElementById('lvlInfo').textContent = `Создатель: ${lvl.creator} | Верификатор: ${lvl.verifier} | ID: ${lvl.id}`;
+      document.getElementById('lvlInfo').textContent = `${t('creator')}: ${lvl.creator} | ${t('verif')}: ${lvl.verifier} | ID: ${lvl.id}`;
       const vidBtn = document.getElementById('lvlVideo');
-      if (lvl.video && lvl.video.trim() !== "") { vidBtn.href = lvl.video; vidBtn.classList.remove('hidden'); }
-      else { vidBtn.classList.add('hidden'); }
-
+      if (lvl.video && lvl.video.trim() !== "") { vidBtn.href = lvl.video; vidBtn.classList.remove('hidden'); } else vidBtn.classList.add('hidden');
       const records = lvl.records || [];
       records.sort((a, b) => Number(b.percent) - Number(a.percent));
       document.getElementById('lvlRecords').innerHTML = records.map((r, rIdx) => `
         <li>
-          <div>
-            <span class="pct-badge ${Number(r.percent) === 100 ? 'full' : ''}">${r.percent}%</span>
-            <b style="margin-left:6px;">${r.player}</b>
-            ${r.link ? `— <a href="${r.link}" target="_blank" style="color:#0284c7">Видео</a>` : ''}
-          </div>
+          <div><span class="pct-badge ${Number(r.percent) === 100 ? 'full' : ''}">${r.percent}%</span> <b style="margin-left:6px;">${r.player}</b> ${r.link ? `— <a href="${r.link}" target="_blank" style="color:#0284c7">${t('video')}</a>` : ''}</div>
           ${isAdmin ? `<div><button class="btn blue sm" onclick="editRecord(${rIdx})">✎</button> <button class="btn red sm" onclick="deleteRecord(${rIdx})">✕</button></div>` : ''}
-        </li>`).join('') || '<li><span style="opacity:0.6">Пока нет прогрессов</span></li>';
-
+        </li>`).join('') || `<li><span style="opacity:0.6">${t('noProgs')}</span></li>`;
       document.getElementById('adminRecordForm').classList.toggle('hidden', !isAdmin);
       openModal('levelModal');
     }
 
-    function resetRecordForm() {
-      editingRecordIndex = null;
-      document.getElementById('recFormTitle').textContent = "Добавить прогресс игрока:";
-      document.getElementById('recSaveBtn').textContent = "Добавить прогресс";
-      document.getElementById('recPlayer').value = ''; document.getElementById('recPercent').value = '100'; document.getElementById('recLink').value = '';
-    }
-
-    function editRecord(rIdx) {
-      editingRecordIndex = rIdx;
-      const rec = appData.levels[currentLevelIndex].records[rIdx];
-      document.getElementById('recFormTitle').textContent = "Редактировать прогресс:";
-      document.getElementById('recSaveBtn').textContent = "Сохранить изменения";
-      document.getElementById('recPlayer').value = rec.player; document.getElementById('recPercent').value = rec.percent; document.getElementById('recLink').value = rec.link || '';
-    }
-
+    function resetRecordForm() { editingRecordIndex = null; document.getElementById('recFormTitle').textContent = t('addProgT'); document.getElementById('recSaveBtn').textContent = t('addProgB'); document.getElementById('recPlayer').value = ''; document.getElementById('recPercent').value = '100'; document.getElementById('recLink').value = ''; }
+    function editRecord(rIdx) { editingRecordIndex = rIdx; const rec = appData.levels[currentLevelIndex].records[rIdx]; document.getElementById('recFormTitle').textContent = t('edProgT'); document.getElementById('recSaveBtn').textContent = t('saveCh'); document.getElementById('recPlayer').value = rec.player; document.getElementById('recPercent').value = rec.percent; document.getElementById('recLink').value = rec.link || ''; }
     function saveRecord() {
-      const player = document.getElementById('recPlayer').value.trim();
-      const percent = Math.min(100, Math.max(1, parseInt(document.getElementById('recPercent').value) || 100));
-      const link = document.getElementById('recLink').value.trim();
-      if (!player) return alert("Введите ник игрока!");
+      const player = document.getElementById('recPlayer').value.trim(), percent = Math.min(100, Math.max(1, parseInt(document.getElementById('recPercent').value) || 100)), link = document.getElementById('recLink').value.trim();
+      if (!player) return alert(t('pNick'));
       if (!appData.levels[currentLevelIndex].records) appData.levels[currentLevelIndex].records = [];
       if (editingRecordIndex !== null) appData.levels[currentLevelIndex].records[editingRecordIndex] = { player, percent, link };
       else appData.levels[currentLevelIndex].records.push({ player, percent, link });
       openLevel(currentLevelIndex); renderStats();
     }
-
-    function deleteRecord(rIdx) {
-      if (confirm("Удалить этот прогресс?")) { appData.levels[currentLevelIndex].records.splice(rIdx, 1); openLevel(currentLevelIndex); renderStats(); }
-    }
-
-    function loginAdmin() {
-      const pass = prompt("Введите пароль администратора:");
-      if (pass === (appData.adminPass || DEFAULT_PASS)) {
-        isAdmin = true; localStorage.setItem('bird_gdps_admin', 'true');
-        document.getElementById('adminPanel').classList.remove('hidden'); document.getElementById('loginBtn').classList.add('hidden'); renderAll();
-      } else if (pass !== null) alert("Неверный пароль!");
-    }
-
-    function logoutAdmin() {
-      isAdmin = false; localStorage.removeItem('bird_gdps_admin');
-      document.getElementById('adminPanel').classList.add('hidden'); document.getElementById('loginBtn').classList.remove('hidden'); renderAll();
-    }
-
-    function changePass() {
-      const p = prompt("Новый пароль администратора:", appData.adminPass || DEFAULT_PASS);
-      if (p && p.trim() !== "") { appData.adminPass = p.trim(); alert("Пароль изменен! Скопируйте data.json и сохраните на GitHub."); }
-    }
-
-    function openAddLevel() {
-      editingIndex = null; document.getElementById('editModalTitle').textContent = "Добавить уровень";
-      document.getElementById('inPos').value = appData.levels.length + 1;
-      ['inName','inCreator','inVerifier','inId','inVideo','inImage'].forEach(id => document.getElementById(id).value = '');
-      openModal('editLevelModal');
-    }
-
-    function openEditLevel(idx) {
-      editingIndex = idx; const lvl = appData.levels[idx];
-      document.getElementById('editModalTitle').textContent = "Изменить уровень";
-      document.getElementById('inPos').value = idx + 1;
-      document.getElementById('inName').value = lvl.name || ''; document.getElementById('inCreator').value = lvl.creator || '';
-      document.getElementById('inVerifier').value = lvl.verifier || ''; document.getElementById('inId').value = lvl.id || '';
-      document.getElementById('inVideo').value = lvl.video || ''; document.getElementById('inImage').value = lvl.image || '';
-      openModal('editLevelModal');
-    }
-
+    function deleteRecord(rIdx) { if (confirm("Delete?")) { appData.levels[currentLevelIndex].records.splice(rIdx, 1); openLevel(currentLevelIndex); renderStats(); } }
+    function loginAdmin() { const p = prompt("Password:"); if (p === (appData.adminPass || DEFAULT_PASS)) { isAdmin = true; localStorage.setItem('bird_gdps_admin', 'true'); document.getElementById('adminPanel').classList.remove('hidden'); document.getElementById('loginBtn').classList.add('hidden'); renderAll(); } else if (p !== null) alert("Wrong password!"); }
+    function logoutAdmin() { isAdmin = false; localStorage.removeItem('bird_gdps_admin'); document.getElementById('adminPanel').classList.add('hidden'); document.getElementById('loginBtn').classList.remove('hidden'); renderAll(); }
+    function changePass() { const p = prompt("New password:", appData.adminPass || DEFAULT_PASS); if (p && p.trim() !== "") { appData.adminPass = p.trim(); alert("OK! Copy data.json -> GitHub."); } }
+    function openAddLevel() { editingIndex = null; document.getElementById('editModalTitle').textContent = t('addLvlT'); document.getElementById('inPos').value = appData.levels.length + 1; ['inName','inCreator','inVerifier','inId','inVideo','inImage'].forEach(id => document.getElementById(id).value = ''); openModal('editLevelModal'); }
+    function openEditLevel(idx) { editingIndex = idx; const lvl = appData.levels[idx]; document.getElementById('editModalTitle').textContent = t('edLvlT'); document.getElementById('inPos').value = idx + 1; document.getElementById('inName').value = lvl.name || ''; document.getElementById('inCreator').value = lvl.creator || ''; document.getElementById('inVerifier').value = lvl.verifier || ''; document.getElementById('inId').value = lvl.id || ''; document.getElementById('inVideo').value = lvl.video || ''; document.getElementById('inImage').value = lvl.image || ''; openModal('editLevelModal'); }
     function saveLevel() {
-      const pos = Math.max(0, (parseInt(document.getElementById('inPos').value) || 1) - 1);
-      const recs = editingIndex !== null ? (appData.levels[editingIndex].records || []) : [];
-      const lvlData = {
-        name: document.getElementById('inName').value, creator: document.getElementById('inCreator').value,
-        verifier: document.getElementById('inVerifier').value, id: document.getElementById('inId').value,
-        video: document.getElementById('inVideo').value, image: document.getElementById('inImage').value, records: recs
-      };
-      if (!lvlData.name) return alert("Введите название!");
+      const pos = Math.max(0, (parseInt(document.getElementById('inPos').value) || 1) - 1), recs = editingIndex !== null ? (appData.levels[editingIndex].records || []) : [];
+      const lvlData = { name: document.getElementById('inName').value, creator: document.getElementById('inCreator').value, verifier: document.getElementById('inVerifier').value, id: document.getElementById('inId').value, video: document.getElementById('inVideo').value, image: document.getElementById('inImage').value, records: recs };
+      if (!lvlData.name) return alert(t('iName'));
       if (editingIndex !== null) appData.levels.splice(editingIndex, 1);
-      appData.levels.splice(pos, 0, lvlData);
-      editingIndex = null; closeModal('editLevelModal'); renderAll();
+      appData.levels.splice(pos, 0, lvlData); editingIndex = null; closeModal('editLevelModal'); renderAll();
     }
-
-    function moveLevel(idx, dir) {
-      const t = idx + dir;
-      if (t >= 0 && t < appData.levels.length) { [appData.levels[idx], appData.levels[t]] = [appData.levels[t], appData.levels[idx]]; renderAll(); }
-    }
-
-    function deleteLevel(idx) { if (confirm("Удалить уровень?")) { appData.levels.splice(idx, 1); renderAll(); } }
-
-    function editRules() { const t = prompt("Текст правил:", appData.rules); if (t !== null) { appData.rules = t; renderAll(); } }
-
-    function editMods() {
-      const raw = prompt("Ник - Роль (через запятую)", appData.moderators.map(m => `${m.name} - ${m.role}`).join(', '));
-      if (raw !== null) {
-        appData.moderators = raw.split(',').map(i => { const [n, r] = i.split('-').map(s => s.trim()); return { name: n || "Модер", role: r || "Модератор" }; });
-        renderAll();
-      }
-    }
-
-    function copyJSON() { navigator.clipboard.writeText(JSON.stringify(appData, null, 2)); alert("Скопировано! Вставьте в data.json на GitHub."); }
+    function moveLevel(idx, dir) { const n = idx + dir; if (n >= 0 && n < appData.levels.length) { [appData.levels[idx], appData.levels[n]] = [appData.levels[n], appData.levels[idx]]; renderAll(); } }
+    function deleteLevel(idx) { if (confirm("Delete?")) { appData.levels.splice(idx, 1); renderAll(); } }
+    function editRules() { const r = prompt("Rules:", appData.rules); if (r !== null) { appData.rules = r; renderAll(); } }
+    function editMods() { const r = prompt("Nick - Role (,)", appData.moderators.map(m => `${m.name} - ${m.role}`).join(', ')); if (r !== null) { appData.moderators = r.split(',').map(i => { const [n, rl] = i.split('-').map(s => s.trim()); return { name: n || "Mod", role: rl || "Moderator" }; }); renderAll(); } }
+    function copyJSON() { navigator.clipboard.writeText(JSON.stringify(appData, null, 2)); alert("Copied! Paste into data.json on GitHub."); }
     function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
     function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
-
     init();
   </script>
 </body>
