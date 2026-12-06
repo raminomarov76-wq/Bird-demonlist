@@ -6,57 +6,55 @@
   <title>BIRD GOOD — Demon List</title>
   <style>
     :root {
-      --bg: radial-gradient(circle at 50% 0%, #1e163b 0%, #0b0b12 60%, #050508 100%);
-      --text: #e1e1e6; --title: #fff; --sub: #a5b4fc; --card: rgba(20, 20, 32, 0.88);
-      --btn: rgba(15, 15, 28, 0.82); --modal: #141422; --inp: #0b0b12;
-      --brd: rgba(168, 85, 247, 0.45); --pts: #00ffaa;
+      --bg: radial-gradient(circle at 50% 0%, #1d1538 0%, #090910 65%, #050508 100%);
+      --text: #e1e1e6; --title: #fff; --card: #141422; --btn: #181828;
+      --modal: #141422; --inp: #0b0b12; --brd: rgba(168, 85, 247, 0.45); --pts: #00ffaa;
     }
     body.light {
-      --bg: linear-gradient(135deg, #f0f4ff 0%, #e0e7ff 50%, #f8fafc 100%);
-      --text: #1e293b; --title: #0f172a; --sub: #4f46e5; --card: rgba(255, 255, 255, 0.92);
-      --btn: rgba(255, 255, 255, 0.9); --modal: #fff; --inp: #f1f5f9;
-      --brd: rgba(99, 102, 241, 0.45); --pts: #059669;
+      --bg: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 50%, #f8fafc 100%);
+      --text: #1e293b; --title: #0f172a; --card: #ffffff; --btn: #ffffff;
+      --modal: #ffffff; --inp: #f1f5f9; --brd: rgba(99, 102, 241, 0.45); --pts: #059669;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
-    body { background: var(--bg) fixed; color: var(--text); padding: 20px; max-width: 900px; margin: 0 auto; min-height: 100vh; transition: .3s; overflow-x: hidden; }
-    #bgParticles { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+    body { background: var(--bg) fixed; color: var(--text); padding: 18px; max-width: 900px; margin: 0 auto; min-height: 100vh; overflow-x: hidden; }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .55;
+      background-image: radial-gradient(#00f2fe 1.5px, transparent 1.5px), radial-gradient(#a855f7 1.5px, transparent 1.5px), radial-gradient(#ff007f 1px, transparent 1px);
+      background-size: 90px 90px, 130px 130px, 70px 70px; background-position: 0 0, 40px 60px, 20px 30px;
+      animation: bgDrift 25s linear infinite;
+    }
+    @keyframes bgDrift { to { transform: translateY(-130px); } }
     header, section, main, footer { position: relative; z-index: 1; }
-    header { text-align: center; margin-bottom: 28px; padding: 28px 15px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(0, 242, 254, 0.55); box-shadow: 0 10px 35px rgba(0,0,0,.6), inset 0 0 40px rgba(0,0,0,.65); background: #0d0d18; }
-    .header-bg { position: absolute; inset: -8px; background: center/cover; filter: blur(5px) brightness(.72) saturate(1.25); opacity: .95; z-index: -2; transition: .5s; }
-    body.light .header-bg { filter: blur(5px) brightness(.95) saturate(1.2); opacity: .65; }
-    #headerParticles { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+    header { text-align: center; margin-bottom: 24px; padding: 26px 14px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(0, 242, 254, 0.55); background: #0d0d18; box-shadow: 0 8px 25px rgba(0,0,0,.5); }
+    .header-bg { position: absolute; inset: -6px; background: center/cover; filter: blur(4px) brightness(.78) saturate(1.2); opacity: .95; z-index: -1; }
+    body.light .header-bg { filter: blur(4px) brightness(.95); opacity: .7; }
     header h1 {
-      font-size: 3rem; font-weight: 900; letter-spacing: 4px;
-      background: linear-gradient(90deg, #00f2fe, #ffffff, #a855f7, #ff007f, #00f2fe);
-      background-size: 200%; animation: flow 4s linear infinite, titleGlow 2.5s ease-in-out infinite alternate;
+      font-size: 2.9rem; font-weight: 900; letter-spacing: 3px;
+      background: linear-gradient(90deg, #00f2fe, #ffffff, #c084fc, #ff2a6d, #00f2fe);
+      background-size: 200%; animation: flow 5s linear infinite;
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      -webkit-text-stroke: 1.5px #06060c; filter: drop-shadow(0 0 12px rgba(0, 242, 254, .8));
     }
     @keyframes flow { to { background-position: 200%; } }
-    @keyframes titleGlow {
-      from { filter: drop-shadow(0 0 10px rgba(0,242,254,.85)) drop-shadow(0 0 24px rgba(168,85,247,.8)); }
-      to { filter: drop-shadow(0 0 18px rgba(255,255,255,.95)) drop-shadow(0 0 36px rgba(0,242,254,.95)); }
-    }
-    .subtitle { color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.9), 0 0 12px rgba(0,242,254,.7); margin-bottom: 16px; font-size: .95rem; letter-spacing: 1.5px; text-transform: uppercase; font-weight: bold; }
-    .top-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; align-items: center; }
-    .btn, .lang-select { background: var(--btn); color: var(--text); border: 1px solid var(--brd); padding: 8px 13px; border-radius: 8px; cursor: pointer; text-decoration: none; font-size: .88rem; transition: .2s; box-shadow: 0 0 12px rgba(168,85,247,.25); backdrop-filter: blur(6px); }
-    .btn:hover, .lang-select:hover { border-color: #00f2fe; box-shadow: 0 0 16px rgba(0,242,254,.6); transform: translateY(-2px); }
+    .subtitle { color: #fff; text-shadow: 0 1px 4px #000, 0 0 8px rgba(0,0,0,.9); margin-bottom: 16px; font-size: .92rem; letter-spacing: 1.5px; text-transform: uppercase; font-weight: bold; }
+    .top-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; align-items: center; }
+    .btn, .lang-select { background: var(--btn); color: var(--text); border: 1px solid var(--brd); padding: 8px 12px; border-radius: 8px; cursor: pointer; text-decoration: none; font-size: .86rem; transition: transform .15s, border-color .15s; }
+    .btn:hover, .lang-select:hover { border-color: #00f2fe; transform: translateY(-1px); }
     .lang-select { outline: none; font-weight: bold; }
-    .lang-select option { background: #141422; color: #fff; }
-    body.light .lang-select option { background: #fff; color: #0f172a; }
-    .theme-btn { background: linear-gradient(90deg, #a855f7, #00f2fe); color: #fff !important; font-weight: bold; border: none; box-shadow: 0 0 18px rgba(168,85,247,.65); }
-    .btn.green { background: rgba(0,135,95,.35); border-color: #00ffaa; }
-    .btn.blue { background: rgba(37,99,235,.35); border-color: #00f2fe; }
-    .btn.red { background: rgba(225,29,72,.35); border-color: #ff2a6d; }
+    .theme-btn { background: linear-gradient(90deg, #a855f7, #00f2fe); color: #fff !important; font-weight: bold; border: none; }
+    .btn.green { background: #064e3b; color: #fff; border-color: #00ffaa; }
+    .btn.blue { background: #1e3a8a; color: #fff; border-color: #00f2fe; }
+    .btn.red { background: #881337; color: #fff; border-color: #ff2a6d; }
     .btn.sm { padding: 5px 9px; font-size: .8rem; }
     .id-chip { display: inline-flex; align-items: center; gap: 4px; background: rgba(0,242,254,.14); border: 1px solid #00f2fe; color: #00f2fe; padding: 2px 8px; border-radius: 6px; font-size: .8rem; font-weight: bold; cursor: pointer; margin-left: 6px; }
     body.light .id-chip { color: #0284c7; background: rgba(2,132,199,.1); }
-    .admin-panel { background: var(--card); border: 2px solid #00ffaa; padding: 15px; border-radius: 12px; margin-bottom: 24px; text-align: center; box-shadow: 0 0 22px rgba(0,255,170,.25); }
+    .admin-panel { background: var(--card); border: 2px solid #00ffaa; padding: 14px; border-radius: 12px; margin-bottom: 22px; text-align: center; }
     .admin-panel h3 { color: var(--pts); }
-    .admin-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
-    .demon-list { display: flex; flex-direction: column; gap: 14px; }
-    .card { position: relative; display: flex; align-items: center; background: var(--card); border-radius: 12px; overflow: hidden; border: 1px solid var(--brd); cursor: pointer; transition: .2s; box-shadow: 0 5px 16px rgba(0,0,0,.25); }
-    .card:hover { transform: translateY(-2px); border-color: #00f2fe; box-shadow: 0 0 20px rgba(0,242,254,.45); }
-    .card.top1 { border: 2px solid #ffd700; box-shadow: 0 0 26px rgba(255,215,0,.55), inset 0 0 20px rgba(255,215,0,.15); background: linear-gradient(90deg, rgba(255,215,0,.12), var(--card) 55%); }
+    .admin-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 10px; }
+    .demon-list { display: flex; flex-direction: column; gap: 13px; }
+    .card { position: relative; display: flex; align-items: center; background: var(--card); border-radius: 12px; overflow: hidden; border: 1px solid var(--brd); cursor: pointer; transition: transform .15s, border-color .15s; content-visibility: auto; contain-intrinsic-size: 96px; }
+    .card:hover { transform: translateY(-2px); border-color: #00f2fe; }
+    .card.top1 { border: 2px solid #ffd700; box-shadow: 0 0 18px rgba(255,215,0,.35); background: linear-gradient(90deg, rgba(255,215,0,.12), var(--card) 55%); }
     .card.top2 { border: 2px solid #94a3b8; }
     .card.top3 { border: 2px solid #f59e0b; }
     .top1-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
@@ -64,14 +62,14 @@
     .thumb-box img { width: 100%; height: 100%; object-fit: cover; }
     .no-thumb { color: #6366f1; font-size: .75rem; font-weight: bold; }
     .card-info { position: relative; z-index: 1; padding: 12px 16px; flex: 1; }
-    .card-title { font-size: 1.2rem; font-weight: bold; color: var(--title); }
-    .card-sub { font-size: .85rem; opacity: .88; margin-top: 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
-    .card-pts { font-size: .9rem; color: var(--pts); font-weight: bold; margin-top: 6px; }
+    .card-title { font-size: 1.18rem; font-weight: bold; color: var(--title); }
+    .card-sub { font-size: .84rem; opacity: .88; margin-top: 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+    .card-pts { font-size: .88rem; color: var(--pts); font-weight: bold; margin-top: 5px; }
     .admin-card-actions { position: relative; z-index: 3; padding: 10px; display: flex; gap: 5px; flex-wrap: wrap; }
-    footer { text-align: center; margin-top: 36px; padding-bottom: 20px; }
+    footer { text-align: center; margin-top: 34px; padding-bottom: 20px; }
     .link-btn { background: none; border: none; color: #6b7280; cursor: pointer; text-decoration: underline; }
-    .modal { position: fixed; inset: 0; background: rgba(5,5,12,.85); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 100; }
-    .modal-content { background: var(--modal); color: var(--text); border: 1px solid #a855f7; box-shadow: 0 0 28px rgba(168,85,247,.5); padding: 22px; border-radius: 12px; width: 92%; max-width: 500px; position: relative; max-height: 85vh; overflow-y: auto; }
+    .modal { position: fixed; inset: 0; background: rgba(5,5,12,.85); display: flex; align-items: center; justify-content: center; z-index: 100; }
+    .modal-content { background: var(--modal); color: var(--text); border: 1px solid #a855f7; padding: 22px; border-radius: 12px; width: 92%; max-width: 500px; position: relative; max-height: 85vh; overflow-y: auto; }
     .close { position: absolute; top: 14px; right: 18px; font-size: 1.6rem; cursor: pointer; color: #ff007f; }
     .modal-content h2 { margin-bottom: 12px; color: var(--title); }
     .modal-content h3 { margin-top: 14px; color: #a855f7; font-size: 1.05rem; }
@@ -85,21 +83,19 @@
     .roul-goal { font-size: 1.35rem; font-weight: 900; color: var(--pts); margin: 6px 0; }
     pre { white-space: pre-wrap; font-family: inherit; line-height: 1.5; }
     .hidden { display: none !important; }
-    @media (max-width: 600px) { .card { flex-direction: column; align-items: stretch; } .thumb-box { width: 100%; height: 165px; border-right: none; border-bottom: 1px solid var(--brd); } }
+    @media (max-width: 600px) { .card { flex-direction: column; align-items: stretch; } .thumb-box { width: 100%; height: 165px; border-right: none; border-bottom: 1px solid var(--brd); } header h1 { font-size: 2.4rem; } }
   </style>
 </head>
 <body>
-  <canvas id="bgParticles"></canvas>
   <header>
     <div id="headerBg" class="header-bg"></div>
-    <canvas id="headerParticles"></canvas>
     <h1>BIRD GOOD</h1>
     <p class="subtitle" data-i18n="sub"></p>
     <nav class="top-nav">
       <button id="themeToggle" class="btn theme-btn" onclick="toggleTheme()"></button>
       <select id="langSelect" class="lang-select" onchange="changeLang(this.value)">
-        <option value="ru">🇷🇺 Русский</option><option value="en">🇬🇧 English</option><option value="uk">🇺🇦 Українська</option>
-        <option value="az">🇦🇿 Azərbaycan</option><option value="zh">🇨🇳 中文</option><option value="be">🇧🇾 Беларуская</option>
+        <option value="ru">🇷🇺 RU</option><option value="en">🇬🇧 EN</option><option value="uk">🇺🇦 UK</option>
+        <option value="az">🇦🇿 AZ</option><option value="zh">🇨🇳 ZH</option><option value="be">🇧🇾 BE</option>
       </select>
       <a href="#" target="_blank" class="btn" data-i18n="submit"></a>
       <a href="#" target="_blank" class="btn" data-i18n="chat"></a>
@@ -190,28 +186,7 @@
     let appData = { adminPass: DEFAULT_PASS, rules: "", moderators: [], levels: [] };
     let isAdmin = localStorage.getItem('bird_gdps_admin') === 'true', curLang = localStorage.getItem('bird_good_lang') || 'ru';
     let curLvl = null, editLvl = null, editRec = null, roulPool = [], roulMin = 1, roulCur = null, roulHist = [], roulScore = 0;
-    let hlA = null, hlB = null, hlStreak = 0, hlBest = +localStorage.getItem('bird_hl_best') || 0;
-
-    (() => {
-      const c = $('bgParticles'), ctx = c.getContext('2d'), cols = ['#00f2fe', '#a855f7', '#ff007f', '#00ffaa'];
-      let w, h, pts = [];
-      const resize = () => { w = c.width = innerWidth; h = c.height = innerHeight; };
-      addEventListener('resize', resize); resize();
-      for (let i = 0; i < (w < 600 ? 18 : 30); i++) pts.push({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2.2 + 1, vx: (Math.random() - .5) * .4, vy: -Math.random() * .45 - .15, c: cols[i % 4] });
-      const draw = () => {
-        if (!document.hidden) {
-          ctx.clearRect(0, 0, w, h);
-          for (const p of pts) {
-            p.x += p.vx; p.y += p.vy;
-            if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
-            if (p.x < -10) p.x = w + 10; else if (p.x > w + 10) p.x = -10;
-            ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.28); ctx.fillStyle = p.c; ctx.fill();
-          }
-        }
-        requestAnimationFrame(draw);
-      };
-      draw();
-    })();
+    let hlA = null, hlB = null, hlStreak = 0, hlBest = +localStorage.getItem('bird_hl_best') || 0, goldTimer = null;
 
     const I18N = {
       ru: { sub:"Официальный Demon List сервера",light:"☀️ Светлая тема",dark:"🌙 Тёмная тема",submit:"✈ Прислать прогресс",chat:"💬 Чат GDPS",roul:"🎰 Рулетка",hl:"⚔️ Выше / Ниже",rules:"📜 Правила",mods:"🛡 Модераторы",stats:"🏆 Топ игроков",adm:"⚡ Панель администратора",addLvl:"+ Уровень",edRules:"✎ Правила",edMods:"🛡 Модеры",pass:"🔑 Пароль",copy:"📋 Скопировать data.json",logout:"Выйти",login:"войти в адм. аккаунт",rulesT:"📜 Правила листа",modsT:"🛡 Модераторы",statsT:"🏆 Топ игроков (за 100%)",verif:"Верификатор",pts100:"очков за 100%",ptsShort:"очк.",creator:"Создатель",watchVerif:"▶ Смотреть верификацию",progs:"Прогрессы и рекорды:",video:"Видео",noProgs:"Пока нет прогрессов",addProgT:"Добавить прогресс:",edProgT:"Редактировать прогресс:",addProgB:"Добавить",saveCh:"Сохранить",pNick:"Ник игрока",pPct:"Процент (1-100)",pLink:"Ссылка на видео",addLvlT:"Добавить уровень",edLvlT:"Изменить уровень",saveLvl:"Сохранить уровень",iPos:"Место (1, 2...)",iName:"Название уровня",iCre:"Создатель",iVer:"Верификатор",iId:"ID уровня",iVid:"Ссылка на YouTube",iImg:"Превью (файл/ссылка)",rTitle:"🎰 Рулетка демонов",rDesc:"Проходи случайные уровни, повышая процент с 1% до 100%!",rStart:"▶ Начать рулетку",rGoal:"Цель: минимум",rInp:"Ваш % (мин.",rNext:"Дальше ➔",rGive:"Сдаться",rWin:"🏆 Победа! 100%!",rOver:"Игра окончена! Счет:",rShare:"📋 Результат",rAgain:"🔄 Заново",hlTitle:"⚔️ Выше или Ниже?",hlHigh:"⬆️ Сложнее (Выше)",hlLow:"⬇️ Легче (Ниже)",hlStreak:"Серия",hlBest:"Рекорд",hlFail:"Ошибка! Место было",hlAgain:"🔄 Играть снова" },
@@ -226,26 +201,26 @@
     const getPoints = r => r > 100 ? 0 : Math.round(100 * Math.pow(.96, r - 1) * 10) / 10;
     const getThumb = l => l.image?.trim() || ((l.video || "").match(/(?:youtu\.be\/|youtube\.com\/(?:.*v=|.*\/))([^&?/\s]{11})/) ? `https://youtube.com{RegExp.$1}/mqdefault.jpg` : "");
 
-    function spawnGoldParticles(canvas, count) {
+    function startTop1Gold(canvas) {
+      if (goldTimer) cancelAnimationFrame(goldTimer);
       if (!canvas) return;
-      const ctx = canvas.getContext('2d'), cols = ['#ffd700', '#ffea00', '#ffb700', '#ffffff'];
-      let w = canvas.width = canvas.offsetWidth || 300, h = canvas.height = canvas.offsetHeight || 100;
-      const pts = Array.from({ length: count }, (_, i) => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2.4 + 1, vx: (Math.random() - .5) * .35, vy: -Math.random() * .6 - .2, c: cols[i % 4] }));
-      const loop = () => {
+      const ctx = canvas.getContext('2d'), cols = ['#ffd700', '#ffea00', '#ffffff'];
+      let w = canvas.width = canvas.offsetWidth || 300, h = canvas.height = canvas.offsetHeight || 100, last = 0;
+      const pts = Array.from({ length: 16 }, (_, i) => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2.2 + 1.2, vx: (Math.random() - .5) * .4, vy: -Math.random() * .7 - .25, c: cols[i % 3] }));
+      const loop = now => {
         if (!canvas.isConnected) return;
-        if (!document.hidden) {
-          if (canvas.offsetWidth && canvas.width !== canvas.offsetWidth) { w = canvas.width = canvas.offsetWidth; h = canvas.height = canvas.offsetHeight; }
-          ctx.clearRect(0, 0, w, h);
-          for (const p of pts) {
-            p.x += p.vx; p.y += p.vy;
-            if (p.y < -5) { p.y = h + 5; p.x = Math.random() * w; }
-            if (p.x < -5) p.x = w + 5; else if (p.x > w + 5) p.x = -5;
-            ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.28); ctx.fillStyle = p.c; ctx.shadowBlur = 8; ctx.shadowColor = '#ffd700'; ctx.fill();
-          }
+        goldTimer = requestAnimationFrame(loop);
+        if (document.hidden || now - last < 33) return;
+        last = now;
+        ctx.clearRect(0, 0, w, h);
+        for (const p of pts) {
+          p.x += p.vx; p.y += p.vy;
+          if (p.y < -4) { p.y = h + 4; p.x = Math.random() * w; }
+          if (p.x < -4) p.x = w + 4; else if (p.x > w + 4) p.x = -4;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.28); ctx.fillStyle = p.c; ctx.fill();
         }
-        requestAnimationFrame(loop);
       };
-      loop();
+      goldTimer = requestAnimationFrame(loop);
     }
 
     function applyLang() {
@@ -258,17 +233,10 @@
     function applyTheme(th) { const l = th === 'light'; document.body.classList.toggle('light', l); $('themeToggle').textContent = t(l ? 'dark' : 'light'); }
     function toggleTheme() { const n = document.body.classList.contains('light') ? 'dark' : 'light'; localStorage.setItem('bird_good_theme', n); applyTheme(n); }
     function copyId(e, id, el) { e.stopPropagation(); navigator.clipboard.writeText(id); el.textContent = '✅ ' + id; setTimeout(() => el.textContent = '📋 ' + id, 1200); }
-
-    function setAdmin(state) {
-      isAdmin = state;
-      state ? localStorage.setItem('bird_gdps_admin', 'true') : localStorage.removeItem('bird_gdps_admin');
-      $('adminPanel').classList.toggle('hidden', !state); $('loginBtn').classList.toggle('hidden', state);
-      renderAll();
-    }
+    function setAdmin(s) { isAdmin = s; s ? localStorage.setItem('bird_gdps_admin', 'true') : localStorage.removeItem('bird_gdps_admin'); $('adminPanel').classList.toggle('hidden', !s); $('loginBtn').classList.toggle('hidden', s); renderAll(); }
 
     async function init() {
       applyTheme(localStorage.getItem('bird_good_theme') || 'dark'); applyLang();
-      spawnGoldParticles($('headerParticles'), 22);
       if (isAdmin) { $('adminPanel').classList.remove('hidden'); $('loginBtn').classList.add('hidden'); }
       try {
         appData = await (await fetch('data.json?v=' + Date.now())).json();
@@ -294,7 +262,7 @@
         frag.appendChild(div);
       });
       $('demonList').replaceChildren(frag);
-      spawnGoldParticles(document.querySelector('.top1-canvas'), 26);
+      startTop1Gold(document.querySelector('.top1-canvas'));
       $('rulesText').textContent = appData.rules;
       $('modsList').innerHTML = appData.moderators.map(m => `<li><span><b>${m.name}</b> — ${m.role}</span></li>`).join('');
       renderStats();
