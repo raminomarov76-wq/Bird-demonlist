@@ -42,14 +42,19 @@
     .lang-select { outline: none; font-weight: bold; }
     .lang-select option { background: #141422; color: #fff; }
     body.light .lang-select option { background: #fff; color: #0f172a; }
-    .theme-btn {
-      background: linear-gradient(90deg, #a855f7, #00f2fe); color: #fff !important; font-weight: bold;
-      border: none; box-shadow: 0 0 18px rgba(168, 85, 247, 0.65);
-    }
+    .theme-btn { background: linear-gradient(90deg, #a855f7, #00f2fe); color: #fff !important; font-weight: bold; border: none; box-shadow: 0 0 18px rgba(168, 85, 247, 0.65); }
     .btn.green { background: rgba(0, 135, 95, 0.25); border-color: #00ffaa; box-shadow: 0 0 14px rgba(0, 255, 170, 0.35); }
     .btn.blue { background: rgba(37, 99, 235, 0.25); border-color: #00f2fe; box-shadow: 0 0 14px rgba(0, 242, 254, 0.35); }
     .btn.red { background: rgba(225, 29, 72, 0.25); border-color: #ff2a6d; box-shadow: 0 0 14px rgba(255, 42, 109, 0.35); }
     .btn.sm { padding: 5px 9px; font-size: 0.8rem; }
+
+    .id-chip {
+      display: inline-flex; align-items: center; gap: 4px; background: rgba(0, 242, 254, 0.14);
+      border: 1px solid #00f2fe; color: #00f2fe; padding: 2px 8px; border-radius: 6px;
+      font-size: 0.8rem; font-weight: bold; cursor: pointer; margin-left: 6px; transition: 0.2s;
+    }
+    body.light .id-chip { color: #0284c7; background: rgba(2, 132, 199, 0.1); }
+    .id-chip:hover { box-shadow: 0 0 12px rgba(0, 242, 254, 0.65); transform: scale(1.04); }
 
     .admin-panel { background: var(--card-bg); border: 2px solid #00ffaa; padding: 15px; border-radius: 12px; margin-bottom: 25px; text-align: center; box-shadow: 0 0 25px rgba(0, 255, 170, 0.25); }
     .admin-panel h3 { color: var(--pts-color); }
@@ -68,7 +73,7 @@
 
     .card-info { padding: 12px 16px; flex: 1; }
     .card-title { font-size: 1.25rem; font-weight: bold; color: var(--title-color); }
-    .card-sub { font-size: 0.85rem; opacity: 0.8; margin-top: 4px; }
+    .card-sub { font-size: 0.85rem; opacity: 0.88; margin-top: 5px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
     .card-pts { font-size: 0.9rem; color: var(--pts-color); font-weight: bold; margin-top: 6px; }
 
     .admin-card-actions { padding: 10px; display: flex; gap: 5px; flex-wrap: wrap; }
@@ -85,6 +90,9 @@
     .modal-content li { padding: 8px 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .pct-badge { background: rgba(0, 242, 254, 0.15); color: #0284c7; border: 1px solid #00f2fe; padding: 2px 7px; border-radius: 5px; font-size: 0.8rem; font-weight: bold; }
     .pct-badge.full { background: rgba(0, 255, 170, 0.15); color: var(--pts-color); border-color: var(--pts-color); }
+
+    .roul-card { border: 1px solid #00f2fe; border-radius: 10px; padding: 15px; background: rgba(0, 242, 254, 0.06); margin: 12px 0; text-align: center; }
+    .roul-goal { font-size: 1.4rem; font-weight: 900; color: var(--pts-color); margin: 8px 0; }
     pre { white-space: pre-wrap; font-family: inherit; line-height: 1.5; }
     .hidden { display: none !important; }
     @media (max-width: 600px) { .card { flex-direction: column; align-items: stretch; } .thumb-box { width: 100%; height: 165px; border-right: none; border-bottom: 1px solid var(--border); } }
@@ -106,6 +114,7 @@
       </select>
       <a id="uiSubmitBtn" href="#" target="_blank" class="btn">✈ Прислать прогресс</a>
       <a id="uiChatBtn" href="#" target="_blank" class="btn">💬 Чат GDPS</a>
+      <button id="uiRoulBtn" class="btn" onclick="openRoulette()">🎰 Рулетка</button>
       <button id="uiRulesBtn" class="btn" onclick="openModal('rulesModal')">📜 Правила</button>
       <button id="uiModsBtn" class="btn" onclick="openModal('modsModal')">🛡 Модераторы</button>
       <button id="uiStatsBtn" class="btn" onclick="openModal('statsModal')">🏆 Топ игроков</button>
@@ -129,6 +138,32 @@
   <footer>
     <button id="loginBtn" class="link-btn" onclick="loginAdmin()">войти в адм. аккаунт</button>
   </footer>
+
+  <!-- Окно Рулетки -->
+  <div id="roulModal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('roulModal')">&times;</span>
+      <h2 id="uiRoulTitle">🎰 Рулетка демонов</h2>
+      <div id="roulStartBox" style="text-align:center; padding: 10px 0;">
+        <p id="uiRoulDesc" style="margin-bottom:15px; opacity:0.85;">Проходи случайные уровни листа, повышая процент с 1% до 100%!</p>
+        <button id="uiRoulStartBtn" class="btn green" onclick="startRoulette()">▶ Начать рулетку</button>
+      </div>
+      <div id="roulPlayBox" class="hidden">
+        <div id="roulCard" class="roul-card"></div>
+        <input type="number" id="roulInput" min="1" max="100">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="uiRoulNextBtn" class="btn green" style="flex:1;" onclick="submitRoulette()">Дальше ➔</button>
+          <button id="uiRoulGiveUpBtn" class="btn red" onclick="endRoulette(false)">Сдаться</button>
+        </div>
+      </div>
+      <div id="roulEndBox" class="hidden" style="text-align:center;">
+        <h3 id="roulResultTitle" style="margin-bottom:10px;"></h3>
+        <button id="uiRoulShareBtn" class="btn blue" onclick="copyRouletteResult()">📋 Скопировать результат</button>
+        <button id="uiRoulRestartBtn" class="btn green" onclick="startRoulette()">🔄 Заново</button>
+      </div>
+      <ul id="roulHistory"></ul>
+    </div>
+  </div>
 
   <div id="rulesModal" class="modal hidden">
     <div class="modal-content">
@@ -158,7 +193,7 @@
     <div class="modal-content">
       <span class="close" onclick="closeModal('levelModal')">&times;</span>
       <h2 id="lvlTitle"></h2>
-      <p id="lvlInfo" style="opacity:0.8; font-size:0.9rem;"></p>
+      <p id="lvlInfo" style="opacity:0.88; font-size:0.9rem; display:flex; flex-wrap:wrap; align-items:center; gap:5px;"></p>
       <a id="lvlVideo" href="#" target="_blank" class="btn red" style="display:inline-block; margin: 12px 0;">▶ Смотреть верификацию</a>
       <h3 id="uiProgTitle">Прогрессы и рекорды:</h3>
       <ul id="lvlRecords"></ul>
@@ -192,11 +227,12 @@
     let isAdmin = localStorage.getItem('bird_gdps_admin') === 'true';
     let curLang = localStorage.getItem('bird_good_lang') || 'ru';
     let currentLevelIndex = null, editingIndex = null, editingRecordIndex = null;
+    let roulPool = [], roulMin = 1, roulCurrent = null, roulHistory = [], roulScore = 0;
 
     const I18N = {
       ru: {
         sub: "Официальный Demon List сервера", light: "☀️ Светлая тема", dark: "🌙 Тёмная тема",
-        submit: "✈ Прислать прогресс", chat: "💬 Чат GDPS", rules: "📜 Правила", mods: "🛡 Модераторы", stats: "🏆 Топ игроков",
+        submit: "✈ Прислать прогресс", chat: "💬 Чат GDPS", roul: "🎰 Рулетка", rules: "📜 Правила", mods: "🛡 Модераторы", stats: "🏆 Топ игроков",
         adm: "⚡ Панель администратора", addLvl: "+ Уровень", edRules: "✎ Правила", edMods: "🛡 Модеры", pass: "🔑 Пароль",
         copy: "📋 Скопировать data.json", logout: "Выйти", login: "войти в адм. аккаунт",
         rulesT: "📜 Правила листа", modsT: "🛡 Модераторы", statsT: "🏆 Топ игроков (за 100%)",
@@ -205,11 +241,14 @@
         addProgT: "Добавить прогресс игрока:", edProgT: "Редактировать прогресс:", addProgB: "Добавить прогресс", saveCh: "Сохранить изменения",
         pNick: "Ник игрока", pPct: "Процент (1-100)", pLink: "Ссылка на видео",
         addLvlT: "Добавить уровень", edLvlT: "Изменить уровень", saveLvl: "Сохранить уровень",
-        iPos: "Место в топе (1, 2, 3...)", iName: "Название уровня", iCre: "Создатель", iVer: "Верификатор", iId: "ID уровня", iVid: "Ссылка на YouTube", iImg: "Файл превью или ссылка"
+        iPos: "Место в топе (1, 2, 3...)", iName: "Название уровня", iCre: "Создатель", iVer: "Верификатор", iId: "ID уровня", iVid: "Ссылка на YouTube", iImg: "Файл превью или ссылка",
+        rTitle: "🎰 Рулетка демонов", rDesc: "Проходи случайные уровни листа, повышая процент с 1% до 100%!", rStart: "▶ Начать рулетку",
+        rGoal: "Цель: минимум", rInp: "Ваш процент (минимум", rNext: "Дальше ➔", rGive: "Сдаться",
+        rWin: "🏆 Победа! Вы дошли до 100%!", rOver: "Игра окончена! Счет:", rShare: "📋 Скопировать результат", rAgain: "🔄 Заново"
       },
       en: {
         sub: "Official Server Demon List", light: "☀️ Light Theme", dark: "🌙 Dark Theme",
-        submit: "✈ Submit Progress", chat: "💬 GDPS Chat", rules: "📜 Rules", mods: "🛡 Moderators", stats: "🏆 Leaderboard",
+        submit: "✈ Submit Progress", chat: "💬 GDPS Chat", roul: "🎰 Roulette", rules: "📜 Rules", mods: "🛡 Moderators", stats: "🏆 Leaderboard",
         adm: "⚡ Admin Panel", addLvl: "+ Level", edRules: "✎ Rules", edMods: "🛡 Mods", pass: "🔑 Password",
         copy: "📋 Copy data.json", logout: "Logout", login: "admin login",
         rulesT: "📜 List Rules", modsT: "🛡 Moderators", statsT: "🏆 Top Players (100%)",
@@ -218,11 +257,14 @@
         addProgT: "Add player progress:", edProgT: "Edit progress:", addProgB: "Add Progress", saveCh: "Save Changes",
         pNick: "Player nickname", pPct: "Percent (1-100)", pLink: "Video link",
         addLvlT: "Add Level", edLvlT: "Edit Level", saveLvl: "Save Level",
-        iPos: "Rank (1, 2, 3...)", iName: "Level name", iCre: "Creator", iVer: "Verifier", iId: "Level ID", iVid: "YouTube link", iImg: "Preview file or URL"
+        iPos: "Rank (1, 2, 3...)", iName: "Level name", iCre: "Creator", iVer: "Verifier", iId: "Level ID", iVid: "YouTube link", iImg: "Preview file or URL",
+        rTitle: "🎰 Demon Roulette", rDesc: "Play random levels from the list, increasing percent from 1% to 100%!", rStart: "▶ Start Roulette",
+        rGoal: "Goal: at least", rInp: "Your percent (min", rNext: "Next ➔", rGive: "Give Up",
+        rWin: "🏆 Victory! You reached 100%!", rOver: "Game Over! Score:", rShare: "📋 Copy Result", rAgain: "🔄 Restart"
       },
       uk: {
         sub: "Офіційний Demon List сервера", light: "☀️ Світла тема", dark: "🌙 Темна тема",
-        submit: "✈ Надіслати прогрес", chat: "💬 Чат GDPS", rules: "📜 Правила", mods: "🛡 Модератори", stats: "🏆 Топ гравців",
+        submit: "✈ Надіслати прогрес", chat: "💬 Чат GDPS", roul: "🎰 Рулетка", rules: "📜 Правила", mods: "🛡 Модератори", stats: "🏆 Топ гравців",
         adm: "⚡ Панель адміністратора", addLvl: "+ Рівень", edRules: "✎ Правила", edMods: "🛡 Модери", pass: "🔑 Пароль",
         copy: "📋 Скопіювати data.json", logout: "Вийти", login: "увійти в адм. акаунт",
         rulesT: "📜 Правила листа", modsT: "🛡 Модератори", statsT: "🏆 Топ гравців (за 100%)",
@@ -231,11 +273,14 @@
         addProgT: "Додати прогрес гравця:", edProgT: "Редагувати прогрес:", addProgB: "Додати прогрес", saveCh: "Зберегти зміни",
         pNick: "Нік гравця", pPct: "Відсоток (1-100)", pLink: "Посилання на відео",
         addLvlT: "Додати рівень", edLvlT: "Змінити рівень", saveLvl: "Зберегти рівень",
-        iPos: "Місце в топі (1, 2, 3...)", iName: "Назва рівня", iCre: "Автор", iVer: "Верифікатор", iId: "ID рівня", iVid: "Посилання на YouTube", iImg: "Файл прев'ю або посилання"
+        iPos: "Місце в топі (1, 2, 3...)", iName: "Назва рівня", iCre: "Автор", iVer: "Верифікатор", iId: "ID рівня", iVid: "Посилання на YouTube", iImg: "Файл прев'ю або посилання",
+        rTitle: "🎰 Рулетка демонів", rDesc: "Проходь випадкові рівні листа, підвищуючи відсоток з 1% до 100%!", rStart: "▶ Почати рулетку",
+        rGoal: "Ціль: мінімум", rInp: "Ваш відсоток (мінімум", rNext: "Далі ➔", rGive: "Здатися",
+        rWin: "🏆 Перемога! Ви дійшли до 100%!", rOver: "Гру закінчено! Рахунок:", rShare: "📋 Скопіювати результат", rAgain: "🔄 Заново"
       },
       az: {
         sub: "Rəsmi Server Demon Listi", light: "☀️ İşıqlı tema", dark: "🌙 Qaranlıq tema",
-        submit: "✈ Proqres göndər", chat: "💬 GDPS Çatı", rules: "📜 Qaydalar", mods: "🛡 Moderatorlar", stats: "🏆 Top Oyunçular",
+        submit: "✈ Proqres göndər", chat: "💬 GDPS Çatı", roul: "🎰 Ruletka", rules: "📜 Qaydalar", mods: "🛡 Moderatorlar", stats: "🏆 Top Oyunçular",
         adm: "⚡ Admin Paneli", addLvl: "+ Səviyyə", edRules: "✎ Qaydalar", edMods: "🛡 Modlar", pass: "🔑 Şifrə",
         copy: "📋 data.json kopyala", logout: "Çıxış", login: "admin girişi",
         rulesT: "📜 List Qaydaları", modsT: "🛡 Moderatorlar", statsT: "🏆 Top Oyunçular (100%)",
@@ -244,11 +289,14 @@
         addProgT: "Oyunçu proqresi əlavə et:", edProgT: "Proqresi redaktə et:", addProgB: "Əlavə et", saveCh: "Dəyişiklikləri saxla",
         pNick: "Oyunçu adı", pPct: "Faiz (1-100)", pLink: "Video linki",
         addLvlT: "Səviyyə əlavə et", edLvlT: "Səviyyəni dəyiş", saveLvl: "Səviyyəni saxla",
-        iPos: "Sıra (1, 2, 3...)", iName: "Səviyyə adı", iCre: "Yaradıcı", iVer: "Təsdiqləyən", iId: "Səviyyə ID", iVid: "YouTube linki", iImg: "Önizləmə faylı və ya link"
+        iPos: "Sıra (1, 2, 3...)", iName: "Səviyyə adı", iCre: "Yaradıcı", iVer: "Təsdiqləyən", iId: "Səviyyə ID", iVid: "YouTube linki", iImg: "Önizləmə faylı və ya link",
+        rTitle: "🎰 Demon Ruletkası", rDesc: "Listdən təsadüfi səviyyələri 1%-dən 100%-ə qədər keç!", rStart: "▶ Ruletkaya başla",
+        rGoal: "Hədəf: minimum", rInp: "Sizin faiz (minimum", rNext: "Növbəti ➔", rGive: "Təslim ol",
+        rWin: "🏆 Qələbə! 100%-ə çatdınız!", rOver: "Oyun bitdi! Xal:", rShare: "📋 Nəticəni kopyala", rAgain: "🔄 Yenidən"
       },
       zh: {
         sub: "服务器官方恶魔榜", light: "☀️ 浅色主题", dark: "🌙 深色主题",
-        submit: "✈ 提交进度", chat: "💬 GDPS 聊天群", rules: "📜 规则", mods: "🛡 管理员", stats: "🏆 排行榜",
+        submit: "✈ 提交进度", chat: "💬 GDPS 聊天群", roul: "🎰 轮盘赌", rules: "📜 规则", mods: "🛡 管理员", stats: "🏆 排行榜",
         adm: "⚡ 管理员面板", addLvl: "+ 添加关卡", edRules: "✎ 编辑规则", edMods: "🛡 编辑管理", pass: "🔑 密码",
         copy: "📋 复制 data.json", logout: "退出", login: "管理员登录",
         rulesT: "📜 榜单规则", modsT: "🛡 管理员名单", statsT: "🏆 玩家排行榜 (100%)",
@@ -257,11 +305,14 @@
         addProgT: "添加玩家进度:", edProgT: "编辑进度:", addProgB: "添加进度", saveCh: "保存更改",
         pNick: "玩家昵称", pPct: "百分比 (1-100)", pLink: "视频链接",
         addLvlT: "添加关卡", edLvlT: "编辑关卡", saveLvl: "保存关卡",
-        iPos: "排名 (1, 2, 3...)", iName: "关卡名称", iCre: "作者", iVer: "验证者", iId: "关卡 ID", iVid: "YouTube 链接", iImg: "封面文件名或链接"
+        iPos: "排名 (1, 2, 3...)", iName: "关卡名称", iCre: "作者", iVer: "验证者", iId: "关卡 ID", iVid: "YouTube 链接", iImg: "封面文件名或链接",
+        rTitle: "🎰 恶魔轮盘赌", rDesc: "挑战随机榜单关卡，将进度从 1% 推进到 100%！", rStart: "▶ 开始轮盘",
+        rGoal: "目标: 至少", rInp: "你的进度 (至少", rNext: "下一关 ➔", rGive: "放弃",
+        rWin: "🏆 胜利！你达到了 100%！", rOver: "游戏结束！得分:", rShare: "📋 复制结果", rAgain: "🔄 重新开始"
       },
       be: {
         sub: "Афіцыйны Demon List сервера", light: "☀️ Светлая тэма", dark: "🌙 Цёмная тэма",
-        submit: "✈ Даслаць прагрэс", chat: "💬 Чат GDPS", rules: "📜 Правілы", mods: "🛡 Мадэратары", stats: "🏆 Топ гульцоў",
+        submit: "✈ Даслаць прагрэс", chat: "💬 Чат GDPS", roul: "🎰 Рулетка", rules: "📜 Правілы", mods: "🛡 Мадэратары", stats: "🏆 Топ гульцоў",
         adm: "⚡ Панэль адміністратара", addLvl: "+ Узровень", edRules: "✎ Правілы", edMods: "🛡 Мадэры", pass: "🔑 Пароль",
         copy: "📋 Скапіяваць data.json", logout: "Выйсці", login: "увайсці ў адм. акаўнт",
         rulesT: "📜 Правілы ліста", modsT: "🛡 Мадэратары", statsT: "🏆 Топ гульцоў (за 100%)",
@@ -270,7 +321,10 @@
         addProgT: "Дадаць прагрэс гульца:", edProgT: "Рэдагаваць прагрэс:", addProgB: "Дадаць прагрэс", saveCh: "Захаваць змены",
         pNick: "Нік гульца", pPct: "Працэнт (1-100)", pLink: "Спасылка на відэа",
         addLvlT: "Дадаць узровень", edLvlT: "Змяніць узровень", saveLvl: "Захаваць узровень",
-        iPos: "Месца ў топе (1, 2, 3...)", iName: "Назва ўзроўню", iCre: "Стваральнік", iVer: "Верыфікатар", iId: "ID узроўню", iVid: "Спасылка на YouTube", iImg: "Файл прэв'ю або спасылка"
+        iPos: "Месца ў топе (1, 2, 3...)", iName: "Назва ўзроўню", iCre: "Стваральнік", iVer: "Верыфікатар", iId: "ID узроўню", iVid: "Спасылка на YouTube", iImg: "Файл прэв'ю або спасылка",
+        rTitle: "🎰 Рулетка дэманаў", rDesc: "Праходзь выпадковыя ўзроўні ліста, павышаючы працэнт з 1% да 100%!", rStart: "▶ Пачаць рулетку",
+        rGoal: "Мэта: мінімум", rInp: "Ваш працэнт (мінімум", rNext: "Далей ➔", rGive: "Здацца",
+        rWin: "🏆 Перамога! Вы дайшлі да 100%!", rOver: "Гульня скончана! Лік:", rShare: "📋 Скапіяваць вынік", rAgain: "🔄 Спачатку"
       }
     };
     const t = k => (I18N[curLang] || I18N.ru)[k];
@@ -279,6 +333,7 @@
       document.getElementById('uiSubtitle').textContent = t('sub');
       document.getElementById('uiSubmitBtn').textContent = t('submit');
       document.getElementById('uiChatBtn').textContent = t('chat');
+      document.getElementById('uiRoulBtn').textContent = t('roul');
       document.getElementById('uiRulesBtn').textContent = t('rules');
       document.getElementById('uiModsBtn').textContent = t('mods');
       document.getElementById('uiStatsBtn').textContent = t('stats');
@@ -295,6 +350,13 @@
       document.getElementById('uiStatsModalTitle').textContent = t('statsT');
       document.getElementById('lvlVideo').textContent = t('watchVerif');
       document.getElementById('uiProgTitle').textContent = t('progs');
+      document.getElementById('uiRoulTitle').textContent = t('rTitle');
+      document.getElementById('uiRoulDesc').textContent = t('rDesc');
+      document.getElementById('uiRoulStartBtn').textContent = t('rStart');
+      document.getElementById('uiRoulNextBtn').textContent = t('rNext');
+      document.getElementById('uiRoulGiveUpBtn').textContent = t('rGive');
+      document.getElementById('uiRoulShareBtn').textContent = t('rShare');
+      document.getElementById('uiRoulRestartBtn').textContent = t('rAgain');
       document.getElementById('recPlayer').placeholder = t('pNick');
       document.getElementById('recPercent').placeholder = t('pPct');
       document.getElementById('recLink').placeholder = t('pLink');
@@ -309,30 +371,21 @@
       applyTheme(document.body.classList.contains('light') ? 'light' : 'dark');
     }
 
-    function changeLang(lang) {
-      curLang = lang; localStorage.setItem('bird_good_lang', lang);
-      applyLang(); renderAll();
-    }
+    function changeLang(lang) { curLang = lang; localStorage.setItem('bird_good_lang', lang); applyLang(); renderAll(); }
+    function applyTheme(theme) { const isL = theme === 'light'; document.body.classList.toggle('light', isL); document.getElementById('themeToggle').textContent = isL ? t('dark') : t('light'); }
+    function toggleTheme() { const n = document.body.classList.contains('light') ? 'dark' : 'light'; localStorage.setItem('bird_good_theme', n); applyTheme(n); }
 
-    function applyTheme(theme) {
-      const isLight = theme === 'light';
-      document.body.classList.toggle('light', isLight);
-      document.getElementById('themeToggle').textContent = isLight ? t('dark') : t('light');
-    }
-
-    function toggleTheme() {
-      const next = document.body.classList.contains('light') ? 'dark' : 'light';
-      localStorage.setItem('bird_good_theme', next);
-      applyTheme(next);
+    function copyId(e, id, el) {
+      e.stopPropagation();
+      navigator.clipboard.writeText(id);
+      const old = el.innerHTML;
+      el.innerHTML = '✅ ' + id;
+      setTimeout(() => el.innerHTML = old, 1200);
     }
 
     async function init() {
-      applyTheme(localStorage.getItem('bird_good_theme') || 'dark');
-      applyLang();
-      if (isAdmin) {
-        document.getElementById('adminPanel').classList.remove('hidden');
-        document.getElementById('loginBtn').classList.add('hidden');
-      }
+      applyTheme(localStorage.getItem('bird_good_theme') || 'dark'); applyLang();
+      if (isAdmin) { document.getElementById('adminPanel').classList.remove('hidden'); document.getElementById('loginBtn').classList.add('hidden'); }
       try {
         const res = await fetch('data.json?v=' + Date.now());
         appData = await res.json();
@@ -360,7 +413,7 @@
           <div class="thumb-box" onclick="openLevel(${idx})">${thumbUrl ? `<img src="${thumbUrl}" alt="">` : `<span class="no-thumb">NO PREVIEW</span>`}</div>
           <div class="card-info" onclick="openLevel(${idx})">
             <div class="card-title">#${rank} — ${lvl.name}</div>
-            <div class="card-sub">by ${lvl.creator} • ${t('verif')}: ${lvl.verifier} (ID: ${lvl.id})</div>
+            <div class="card-sub">by ${lvl.creator} • ${t('verif')}: ${lvl.verifier} <span class="id-chip" onclick="copyId(event, '${lvl.id}', this)">📋 ${lvl.id}</span></div>
             <div class="card-pts">${pts} ${t('pts100')}</div>
           </div>
           ${isAdmin ? `<div class="admin-card-actions"><button class="btn blue sm" onclick="openEditLevel(${idx})">✎</button><button class="btn sm" onclick="moveLevel(${idx}, -1)">↑</button><button class="btn sm" onclick="moveLevel(${idx}, 1)">↓</button><button class="btn red sm" onclick="deleteLevel(${idx})">✕</button></div>` : ''}
@@ -382,11 +435,69 @@
       const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
       document.getElementById('statsList').innerHTML = sorted.map(([n, p], i) => `<li><span><b>#${i + 1} ${n}</b></span><span style="color:var(--pts-color);font-weight:bold;">${p.toFixed(1)} ${t('ptsShort')}</span></li>`).join('');
     }
+    function openRoulette() {
+      document.getElementById('roulStartBox').classList.remove('hidden');
+      document.getElementById('roulPlayBox').classList.add('hidden');
+      document.getElementById('roulEndBox').classList.add('hidden');
+      document.getElementById('roulHistory').innerHTML = '';
+      openModal('roulModal');
+    }
+
+    function startRoulette() {
+      if (!appData.levels.length) return;
+      roulPool = appData.levels.map((l, i) => ({ ...l, rank: i + 1 })).sort(() => Math.random() - 0.5);
+      roulMin = 1; roulHistory = []; roulScore = 0;
+      document.getElementById('roulStartBox').classList.add('hidden');
+      document.getElementById('roulEndBox').classList.add('hidden');
+      document.getElementById('roulPlayBox').classList.remove('hidden');
+      nextRouletteStep();
+    }
+
+    function nextRouletteStep() {
+      if (roulMin > 100 || !roulPool.length) return endRoulette(true);
+      roulCurrent = roulPool.pop();
+      document.getElementById('roulCard').innerHTML = `
+        <div style="font-size:1.2rem; font-weight:bold;">#${roulCurrent.rank} — ${roulCurrent.name} <span class="id-chip" onclick="copyId(event, '${roulCurrent.id}', this)">📋 ${roulCurrent.id}</span></div>
+        <div style="font-size:0.85rem; opacity:0.8; margin-top:4px;">by ${roulCurrent.creator}</div>
+        <div class="roul-goal">${t('rGoal')} ${roulMin}%</div>
+      `;
+      const inp = document.getElementById('roulInput');
+      inp.value = roulMin; inp.min = roulMin; inp.placeholder = `${t('rInp')} ${roulMin}%)`;
+      renderRouletteHistory();
+    }
+
+    function submitRoulette() {
+      const val = parseInt(document.getElementById('roulInput').value);
+      if (isNaN(val) || val < roulMin || val > 100) return alert(`${t('rGoal')} ${roulMin}% (max 100%)`);
+      roulHistory.push({ name: roulCurrent.name, rank: roulCurrent.rank, pct: val });
+      roulScore++;
+      if (val === 100) return endRoulette(true);
+      roulMin = val + 1;
+      nextRouletteStep();
+    }
+
+    function endRoulette(isWin) {
+      document.getElementById('roulPlayBox').classList.add('hidden');
+      document.getElementById('roulEndBox').classList.remove('hidden');
+      document.getElementById('roulResultTitle').textContent = isWin ? `${t('rWin')} (${roulScore})` : `${t('rOver')} ${roulScore}`;
+      renderRouletteHistory();
+    }
+
+    function renderRouletteHistory() {
+      document.getElementById('roulHistory').innerHTML = roulHistory.map(h => `<li><span>#${h.rank} ${h.name}</span><span class="pct-badge full">${h.pct}%</span></li>`).join('');
+    }
+
+    function copyRouletteResult() {
+      const txt = `BIRD GOOD Roulette — ${roulScore} pts:\n` + roulHistory.map(h => `• #${h.rank} ${h.name} — ${h.pct}%`).join('\n');
+      navigator.clipboard.writeText(txt);
+      alert("Copied!");
+    }
+
     function openLevel(idx) {
       currentLevelIndex = idx; resetRecordForm();
       const lvl = appData.levels[idx];
       document.getElementById('lvlTitle').textContent = `#${idx + 1} ${lvl.name}`;
-      document.getElementById('lvlInfo').textContent = `${t('creator')}: ${lvl.creator} | ${t('verif')}: ${lvl.verifier} | ID: ${lvl.id}`;
+      document.getElementById('lvlInfo').innerHTML = `${t('creator')}: ${lvl.creator} | ${t('verif')}: ${lvl.verifier} <span class="id-chip" onclick="copyId(event, '${lvl.id}', this)">📋 ${lvl.id}</span>`;
       const vidBtn = document.getElementById('lvlVideo');
       if (lvl.video && lvl.video.trim() !== "") { vidBtn.href = lvl.video; vidBtn.classList.remove('hidden'); } else vidBtn.classList.add('hidden');
       const records = lvl.records || [];
