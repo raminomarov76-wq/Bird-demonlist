@@ -60,8 +60,11 @@
     .card-sub { font-size: .84rem; opacity: .88; margin-top: 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
     .card-pts { font-size: .88rem; color: var(--pts); font-weight: bold; margin-top: 5px; }
     .admin-card-actions { position: relative; z-index: 3; padding: 10px; display: flex; gap: 5px; flex-wrap: wrap; }
-    footer { text-align: center; margin-top: 34px; padding-bottom: 20px; }
+    footer { text-align: center; margin-top: 34px; padding-bottom: 20px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
     .link-btn { background: none; border: none; color: #6b7280; cursor: pointer; text-decoration: underline; }
+    .secret-btn { background: none; border: none; color: var(--text); opacity: 0.14; font-size: 0.72rem; cursor: pointer; transition: opacity 0.25s; }
+    .secret-btn:hover { opacity: 0.55; }
+    .secret-msg { color: #00f2fe; font-weight: bold; font-size: 0.95rem; text-shadow: 0 0 10px rgba(0, 242, 254, 0.7); }
     .modal { position: fixed; inset: 0; background: rgba(5,5,12,.85); display: flex; align-items: center; justify-content: center; z-index: 100; }
     .modal-content { background: var(--modal); color: var(--text); border: 1px solid #a855f7; padding: 22px; border-radius: 12px; width: 92%; max-width: 500px; position: relative; max-height: 85vh; overflow-y: auto; }
     .close { position: absolute; top: 14px; right: 18px; font-size: 1.6rem; cursor: pointer; color: #ff007f; }
@@ -115,7 +118,11 @@
   </section>
 
   <main id="demonList" class="demon-list"></main>
-  <footer><button id="loginBtn" class="link-btn" onclick="loginAdmin()" data-i18n="login"></button></footer>
+  <footer>
+    <button id="loginBtn" class="link-btn" onclick="loginAdmin()" data-i18n="login"></button>
+    <button class="secret-btn" onclick="showSecret()">секрет</button>
+    <div id="secretMsg" class="secret-msg hidden">Easter egg: Oppa Gangnam Style! 🕺</div>
+  </footer>
 
   <div id="hlModal" class="modal hidden"><div class="modal-content">
     <span class="close" onclick="toggleModal('hlModal',0)">&times;</span><h2 data-i18n="hlTitle"></h2>
@@ -188,7 +195,7 @@
       let w, h, last = 0, pts = [];
       const resize = () => { w = c.width = innerWidth; h = c.height = innerHeight; };
       addEventListener('resize', resize); resize();
-      for (let i = 0; i < (w < 600 ? 22 : 34); i++) pts.push({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2.2 + 1.1, vx: (Math.random() - .5) * .45, vy: -Math.random() * .55 - .2, c: cols[i % 4] });
+      for (let i = 0; i < (w < 600 ? 28 : 42); i++) pts.push({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.1 + 0.7, vx: (Math.random() - .5) * .4, vy: -Math.random() * .5 - .2, c: cols[i % 4] });
       const draw = now => {
         requestAnimationFrame(draw);
         if (document.hidden || now - last < 33) return;
@@ -197,8 +204,10 @@
           p.x += p.vx; p.y += p.vy;
           if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
           if (p.x < -10) p.x = w + 10; else if (p.x > w + 10) p.x = -10;
-          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.28); ctx.fillStyle = p.c; ctx.fill();
+          ctx.globalAlpha = 0.25; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 3.2, 0, 6.28); ctx.fillStyle = p.c; ctx.fill();
+          ctx.globalAlpha = 0.95; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.28); ctx.fillStyle = '#fff'; ctx.fill();
         }
+        ctx.globalAlpha = 1;
       };
       requestAnimationFrame(draw);
     })();
@@ -216,10 +225,15 @@
     const getPoints = r => r > 100 ? 0 : Math.round(100 * Math.pow(.96, r - 1) * 10) / 10;
     const getThumb = l => l.image?.trim() || ((l.video || "").match(/(?:youtu\.be\/|youtube\.com\/(?:.*v=|.*\/))([^&?/\s]{11})/) ? `https://youtube.com{RegExp.$1}/mqdefault.jpg` : "");
 
+    function showSecret() {
+      const el = $('secretMsg'); el.classList.toggle('hidden');
+      if (!el.classList.contains('hidden')) setTimeout(() => el.classList.add('hidden'), 4000);
+    }
+
     function startTop1Gold(canvas) {
       if (goldTimer) cancelAnimationFrame(goldTimer);
       if (!canvas) return;
-      const ctx = canvas.getContext('2d'), cols = ['#ffd700', '#ffea00', '#ffffff'], parent = canvas.parentElement;
+      const ctx = canvas.getContext('2d'), cols = ['#ffd700', '#ffea00', '#ffb700'], parent = canvas.parentElement;
       let w = 0, h = 0, last = 0, pts = [];
       const loop = now => {
         if (!canvas.isConnected) return;
@@ -228,15 +242,17 @@
         last = now;
         if (w !== parent.clientWidth || h !== parent.clientHeight) {
           w = canvas.width = parent.clientWidth; h = canvas.height = parent.clientHeight;
-          pts = Array.from({ length: 18 }, (_, i) => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2.2 + 1.1, vx: (Math.random() - .5) * .4, vy: -Math.random() * .65 - .2, c: cols[i % 3] }));
+          pts = Array.from({ length: 24 }, (_, i) => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.1 + 0.7, vx: (Math.random() - .5) * .4, vy: -Math.random() * .6 - .2, c: cols[i % 3] }));
         }
         ctx.clearRect(0, 0, w, h);
         for (const p of pts) {
           p.x += p.vx; p.y += p.vy;
           if (p.y < -4) { p.y = h + 4; p.x = Math.random() * w; }
           if (p.x < -4) p.x = w + 4; else if (p.x > w + 4) p.x = -4;
-          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.28); ctx.fillStyle = p.c; ctx.fill();
+          ctx.globalAlpha = 0.3; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 3.4, 0, 6.28); ctx.fillStyle = p.c; ctx.fill();
+          ctx.globalAlpha = 0.95; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.28); ctx.fillStyle = '#fff'; ctx.fill();
         }
+        ctx.globalAlpha = 1;
       };
       goldTimer = requestAnimationFrame(loop);
     }
@@ -262,7 +278,6 @@
         renderAll();
       } catch { alert("Ошибка загрузки data.json"); }
     }
-
     function renderAll() {
       const top1 = appData.levels[0] ? getThumb(appData.levels[0]) : "";
       $('headerBg').style.backgroundImage = top1 ? `url('${top1}')` : "none";
@@ -283,10 +298,6 @@
       startTop1Gold(document.querySelector('.top1-canvas'));
       $('rulesText').textContent = appData.rules;
       $('modsList').innerHTML = appData.moderators.map(m => `<li><span><b>${m.name}</b> — ${m.role}</span></li>`).join('');
-      renderStats();
-    }
-
-    function renderStats() {
       const sc = {};
       appData.levels.forEach((l, i) => {
         const p = getPoints(i + 1);
@@ -295,6 +306,7 @@
       });
       $('statsList').innerHTML = Object.entries(sc).sort((a, b) => b[1] - a[1]).map(([n, p], i) => `<li><span><b>${['👑 ','🥈 ','🥉 '][i] || ''}#${i + 1} ${n}</b></span><span style="color:var(--pts);font-weight:bold;">${p.toFixed(1)} ${t('ptsShort')}</span></li>`).join('');
     }
+
     function openHL() { toggleModal('hlModal', 1); startHL(); }
     const pickLvl = ex => { let i = Math.floor(Math.random() * appData.levels.length); if (appData.levels.length > 1 && i === ex) i = (i + 1) % appData.levels.length; return { ...appData.levels[i], idx: i, rank: i + 1 }; };
     function startHL() { if (appData.levels.length < 2) return; hlStreak = 0; hlA = pickLvl(-1); hlB = pickLvl(hlA.idx); $('hlPlayArea').classList.remove('hidden'); $('hlOverArea').classList.add('hidden'); renderHL(); }
@@ -343,9 +355,9 @@
       if (!player) return alert(t('pNick'));
       const recs = appData.levels[curLvl].records ||= [];
       editRec !== null ? (recs[editRec] = { player, percent, link }) : recs.push({ player, percent, link });
-      openLevel(curLvl); renderStats();
+      openLevel(curLvl); renderAll();
     }
-    function delRecord(i) { if (confirm("Delete?")) { appData.levels[curLvl].records.splice(i, 1); openLevel(curLvl); renderStats(); } }
+    function delRecord(i) { if (confirm("Delete?")) { appData.levels[curLvl].records.splice(i, 1); openLevel(curLvl); renderAll(); } }
 
     function loginAdmin() { const p = prompt("Password:"); if (p === (appData.adminPass || DEFAULT_PASS)) setAdmin(true); else if (p !== null) alert("Wrong password!"); }
     function changePass() { const p = prompt("New password:", appData.adminPass); if (p?.trim()) { appData.adminPass = p.trim(); alert("OK! Copy data.json -> GitHub."); } }
