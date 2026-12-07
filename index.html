@@ -23,13 +23,7 @@
     header { position: relative; text-align: center; margin-bottom: 22px; padding: 24px 14px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(0, 242, 254, 0.55); background: #0d0d18; box-shadow: 0 8px 25px rgba(0,0,0,.5); }
     .header-bg { position: absolute; inset: -6px; background: center/cover; filter: blur(4px) brightness(.75) saturate(1.2); opacity: .95; z-index: -1; }
     body.light .header-bg { filter: blur(4px) brightness(.95); opacity: .7; }
-    header h1 {
-      font-size: 2.8rem; font-weight: 900; letter-spacing: 3px;
-      background: linear-gradient(90deg, #00f2fe, #ffffff, #c084fc, #ff2a6d, #00f2fe);
-      background-size: 200%; animation: flow 5s linear infinite;
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 2px #000) drop-shadow(0 0 14px rgba(0, 242, 254, .85));
-    }
+    header h1 { font-size: 2.8rem; font-weight: 900; letter-spacing: 3px; background: linear-gradient(90deg, #00f2fe, #ffffff, #c084fc, #ff2a6d, #00f2fe); background-size: 200%; animation: flow 5s linear infinite; -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 2px 2px #000) drop-shadow(0 0 14px rgba(0, 242, 254, .85)); }
     @keyframes flow { to { background-position: 200%; } }
     .gd-cat { width: 54px; height: 54px; margin: 6px auto 8px; display: block; filter: drop-shadow(0 0 9px rgba(0, 242, 254, 0.85)); }
     body.side-layout .gd-cat { width: 38px; height: 38px; margin: 4px auto 6px; }
@@ -45,7 +39,6 @@
     .btn.sm { padding: 5px 9px; font-size: .8rem; }
     .id-chip { display: inline-flex; align-items: center; gap: 4px; background: rgba(0,242,254,.14); border: 1px solid #00f2fe; color: #00f2fe; padding: 2px 8px; border-radius: 6px; font-size: .78rem; font-weight: bold; cursor: pointer; margin-left: 5px; }
     body.light .id-chip { color: #0284c7; background: rgba(2,132,199,.1); }
-
     body.side-layout .app-wrap { display: grid; grid-template-columns: 148px 1fr; gap: 12px; align-items: start; }
     @media (min-width: 680px) { body.side-layout .app-wrap { grid-template-columns: 230px 1fr; gap: 18px; } }
     body.side-layout .side-panel { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; overscroll-behavior: contain; padding-right: 2px; scrollbar-width: none; }
@@ -57,7 +50,6 @@
     body.side-layout .top-nav .btn, body.side-layout .top-nav .lang-select { width: 100%; padding: 7px 6px; font-size: .76rem; text-align: center; }
     body.side-layout .card { flex-direction: column; align-items: stretch; }
     body.side-layout .thumb-box { width: 100%; height: 115px; border-right: none; border-bottom: 1px solid var(--brd); }
-
     .admin-panel { background: var(--card); border: 2px solid #00ffaa; padding: 12px; border-radius: 12px; margin-bottom: 18px; text-align: center; }
     .admin-panel h3 { color: var(--pts); font-size: .95rem; }
     .admin-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 10px; }
@@ -159,7 +151,6 @@
       </footer>
     </div>
   </div>
-
   <div id="hlModal" class="modal hidden"><div class="modal-content">
     <span class="close" onclick="toggleModal('hlModal',0)">&times;</span><h2 data-i18n="hlTitle"></h2>
     <p id="hlScoreBar" style="text-align:center;font-weight:bold;color:var(--pts);margin-bottom:8px;"></p>
@@ -265,7 +256,6 @@
     function toggleLayout() { const s = document.body.classList.toggle('side-layout'); localStorage.setItem('bird_side_layout', s ? '1' : '0'); }
     function applyParticles() { document.body.classList.toggle('no-particles', !partsOn); $('partToggle').textContent = t(partsOn ? 'pOn' : 'pOff'); }
     function toggleParticles() { partsOn = !partsOn; localStorage.setItem('bird_parts', partsOn ? '1' : '0'); applyParticles(); }
-
     function startTop1Gold(canvas) {
       if (goldTimer) cancelAnimationFrame(goldTimer);
       if (!canvas) return;
@@ -323,6 +313,104 @@
       });
       ctx.beginPath(); ctx.arc(250, 250, 30, 0, 6.28); ctx.fillStyle = '#141422'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = '#00f2fe'; ctx.stroke();
     }
+
+    function openRoulette() {
+      if (!appData.levels.length) return;
+      roulPool = appData.levels.map((l, i) => ({ ...l, rank: i + 1 }));
+      roulMin = 1; roulHist = []; roulScore = 0; wheelAng = 0; spinning = false;
+      $('roulWheelArea').classList.remove('hidden'); $('roulPlayBox').classList.add('hidden'); $('roulEndBox').classList.add('hidden');
+      $('spinBtn').disabled = false; $('roulHistory').innerHTML = '';
+      drawWheel(); toggleModal('roulModal', 1);
+    }
+
+    function spinWheel() {
+      if (spinning || !roulPool.length) return;
+      spinning = true; $('spinBtn').disabled = true;
+      const startAng = wheelAng, extra = (Math.PI * 2) * (5 + Math.random() * 3), dur = 2600, t0 = performance.now();
+      const anim = now => {
+        const p = Math.min(1, (now - t0) / dur), ease = 1 - Math.pow(1 - p, 3);
+        wheelAng = startAng + extra * ease; drawWheel();
+        if (p < 1) return requestAnimationFrame(anim);
+        spinning = false;
+        const n = roulPool.length, arc = (Math.PI * 2) / n;
+        const norm = ((-Math.PI / 2 - wheelAng) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+        roulCur = roulPool.splice(Math.floor(norm / arc) % n, 1)[0];
+        $('roulWheelArea').classList.add('hidden'); $('roulPlayBox').classList.remove('hidden');
+        $('roulCard').innerHTML = `<div style="font-size:1.15rem;font-weight:bold;">#${roulCur.rank} — ${roulCur.name} <span class="id-chip" onclick="copyId(event,'${roulCur.id}',this)">📋 ${roulCur.id}</span></div><div style="font-size:.82rem;opacity:.8;margin-top:4px;">by ${roulCur.creator}</div><div class="roul-goal">${t('rGoal')} ${roulMin}%</div>`;
+        Object.assign($('roulInput'), { value: roulMin, min: roulMin, placeholder: `${t('rInp')} ${roulMin}%)` });
+      };
+      requestAnimationFrame(anim);
+    }
+
+    function submitRoulette() {
+      const v = +$('roulInput').value;
+      if (!v || v < roulMin || v > 100) return alert(`${t('rGoal')} ${roulMin}%`);
+      roulHist.push({ name: roulCur.name, rank: roulCur.rank, pct: v }); roulScore++;
+      $('roulHistory').innerHTML = roulHist.map(h => `<li><span>#${h.rank} ${h.name}</span><span class="pct-badge full">${h.pct}%</span></li>`).join('');
+      if (v === 100 || roulMin >= 100 || !roulPool.length) return endRoulette(1);
+      roulMin = v + 1; $('roulPlayBox').classList.add('hidden'); $('roulWheelArea').classList.remove('hidden'); $('spinBtn').disabled = false; drawWheel();
+    }
+    function endRoulette(w) { $('roulWheelArea').classList.add('hidden'); $('roulPlayBox').classList.add('hidden'); $('roulEndBox').classList.remove('hidden'); $('roulResultTitle').textContent = w ? `${t('rWin')} (${roulScore})` : `${t('rOver')} ${roulScore}`; }
+    function copyRouletteResult() { navigator.clipboard.writeText(`BIRD GOOD Roulette — ${roulScore}:\n` + roulHist.map(h => `• #${h.rank} ${h.name} — ${h.pct}%`).join('\n')); alert("Copied!"); }
+    function applyLang() {
+      $('langSelect').value = curLang;
+      document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
+      document.querySelectorAll('[data-ph]').forEach(el => el.placeholder = t(el.dataset.ph));
+      applyTheme(document.body.classList.contains('light') ? 'light' : 'dark'); applyParticles();
+    }
+    function changeLang(l) { curLang = l; localStorage.setItem('bird_good_lang', l); applyLang(); renderAll(); }
+    function applyTheme(th) { const l = th === 'light'; document.body.classList.toggle('light', l); $('themeToggle').textContent = t(l ? 'dark' : 'light'); }
+    function toggleTheme() { const n = document.body.classList.contains('light') ? 'dark' : 'light'; localStorage.setItem('bird_good_theme', n); applyTheme(n); }
+    function copyId(e, id, el) { e.stopPropagation(); navigator.clipboard.writeText(id); el.textContent = '✅ ' + id; setTimeout(() => el.textContent = '📋 ' + id, 1200); }
+    function setAdmin(s) { isAdmin = s; s ? localStorage.setItem('bird_gdps_admin', 'true') : localStorage.removeItem('bird_gdps_admin'); $('adminPanel').classList.toggle('hidden', !s); $('loginBtn').classList.toggle('hidden', s); renderAll(); }
+
+    async function init() {
+      if (localStorage.getItem('bird_side_layout') === '1') document.body.classList.add('side-layout');
+      applyTheme(localStorage.getItem('bird_good_theme') || 'dark'); applyLang();
+      if (isAdmin) { $('adminPanel').classList.remove('hidden'); $('loginBtn').classList.add('hidden'); }
+      try { appData = await (await fetch('data.json?v=' + Date.now())).json(); if (!appData.adminPass) appData.adminPass = DEFAULT_PASS; renderAll(); } catch { alert("Ошибка загрузки data.json"); }
+    }
+
+    function renderAll() {
+      const top1 = appData.levels[0] ? getThumb(appData.levels[0]) : "";
+      $('headerBg').style.backgroundImage = top1 ? `url('${top1}')` : "none";
+      const frag = document.createDocumentFragment();
+      appData.levels.forEach((lvl, idx) => {
+        const rank = idx + 1, thumb = getThumb(lvl), div = document.createElement('div');
+        div.className = `card ${rank <= 3 ? 'top' + rank : ''}`;
+        div.innerHTML = `${rank === 1 ? '<canvas class="top1-canvas"></canvas>' : ''}
+          <div class="thumb-box" onclick="openLevel(${idx})">${thumb ? `<img src="${thumb}" loading="lazy">` : `<span class="no-thumb">NO PREVIEW</span>`}</div>
+          <div class="card-info" onclick="openLevel(${idx})">
+            <div class="card-title">${['👑 ','🥈 ','🥉 '][idx] || ''}#${rank} — ${lvl.name}</div>
+            <div class="card-sub">by ${lvl.creator} • ${t('verif')}: ${lvl.verifier} <span class="id-chip" onclick="copyId(event,'${lvl.id}',this)">📋 ${lvl.id}</span></div>
+            <div class="card-pts">${getPoints(rank)} ${t('pts100')}</div>
+          </div>${isAdmin ? `<div class="admin-card-actions"><button class="btn blue sm" onclick="openLvlForm(${idx})">✎</button><button class="btn sm" onclick="moveLevel(${idx},-1)">↑</button><button class="btn sm" onclick="moveLevel(${idx},1)">↓</button><button class="btn red sm" onclick="deleteLevel(${idx})">✕</button></div>` : ''}`;
+        frag.appendChild(div);
+      });
+      $('demonList').replaceChildren(frag);
+      startTop1Gold(document.querySelector('.top1-canvas'));
+      $('rulesText').textContent = appData.rules;
+      $('modsList').innerHTML = appData.moderators.map(m => `<li><span><b>${m.name}</b> — ${m.role}</span></li>`).join('');
+      const sc = {};
+      appData.levels.forEach((l, i) => { const p = getPoints(i + 1); if (l.verifier) sc[l.verifier] = (sc[l.verifier] || 0) + p; (l.records || []).forEach(r => { if (+r.percent === 100) sc[r.player] = (sc[r.player] || 0) + p; }); });
+      $('statsList').innerHTML = Object.entries(sc).sort((a, b) => b[1] - a[1]).map(([n, p], i) => `<li><span><b>${['👑 ','🥈 ','🥉 '][i] || ''}#${i + 1} ${n}</b></span><span style="color:var(--pts);font-weight:bold;">${p.toFixed(1)} ${t('ptsShort')}</span></li>`).join('');
+    }
+
+    function openHL() { toggleModal('hlModal', 1); startHL(); }
+    const pickLvl = ex => { let i = Math.floor(Math.random() * appData.levels.length); if (appData.levels.length > 1 && i === ex) i = (i + 1) % appData.levels.length; return { ...appData.levels[i], idx: i, rank: i + 1 }; };
+    function startHL() { if (appData.levels.length < 2) return; hlStreak = 0; hlA = pickLvl(-1); hlB = pickLvl(hlA.idx); $('hlPlayArea').classList.remove('hidden'); $('hlOverArea').classList.add('hidden'); renderHL(); }
+    function renderHL() {
+      $('hlScoreBar').textContent = `${t('hlStreak')}: ${hlStreak} | ${t('hlBest')}: ${hlBest}`;
+      const card = (l, r) => `${getThumb(l) ? `<img src="${getThumb(l)}">` : ''}<b>#${r} — ${l.name}</b><div style="font-size:.8rem;opacity:.8;">by ${l.creator}</div>`;
+      $('hlCardA').innerHTML = card(hlA, hlA.rank); $('hlCardB').innerHTML = card(hlB, '?');
+    }
+    function guessHL(hi) {
+      if (hi ? hlB.rank < hlA.rank : hlB.rank > hlA.rank) {
+        if (++hlStreak > hlBest) localStorage.setItem('bird_hl_best', hlBest = hlStreak);
+        hlA = hlB; hlB = pickLvl(hlA.idx); renderHL();
+      } else { $('hlPlayArea').classList.add('hidden'); $('hlOverArea').classList.remove('hidden'); $('hlOverMsg').textContent = `${t('hlFail')} #${hlB.rank} (${hlB.name})! ${t('hlStreak')}: ${hlStreak}`; }
+    }
+
     function openLevel(idx) {
       curLvl = idx; editRec = null; $('recFormTitle').textContent = t('addProgT'); $('recSaveBtn').textContent = t('addProgB'); $('recPlayer').value = ''; $('recPercent').value = 100; $('recLink').value = '';
       const l = appData.levels[idx], recs = (l.records || []).sort((a, b) => b.percent - a.percent);
