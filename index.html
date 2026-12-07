@@ -18,6 +18,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
     body { background: var(--bg) fixed; color: var(--text); padding: 16px; max-width: 960px; margin: 0 auto; min-height: 100vh; overflow-x: hidden; }
     #bgParticles { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+    body.no-particles #bgParticles, body.no-particles .top1-canvas { display: none !important; }
     .app-wrap { position: relative; z-index: 2; }
     header { position: relative; text-align: center; margin-bottom: 22px; padding: 24px 14px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(0, 242, 254, 0.55); background: #0d0d18; box-shadow: 0 8px 25px rgba(0,0,0,.5); }
     .header-bg { position: absolute; inset: -6px; background: center/cover; filter: blur(4px) brightness(.75) saturate(1.2); opacity: .95; z-index: -1; }
@@ -30,6 +31,9 @@
       filter: drop-shadow(0 2px 2px #000) drop-shadow(0 0 14px rgba(0, 242, 254, .85));
     }
     @keyframes flow { to { background-position: 200%; } }
+    @keyframes catHue { to { filter: hue-rotate(360deg) drop-shadow(0 0 10px #00f2fe); } }
+    .gd-cat { width: 54px; height: 54px; margin: 6px auto 8px; display: block; filter: drop-shadow(0 0 10px #00f2fe); animation: catHue 5s linear infinite; }
+    body.side-layout .gd-cat { width: 38px; height: 38px; margin: 4px auto 6px; }
     .subtitle { color: #fff; text-shadow: 0 1px 4px #000, 0 0 8px rgba(0,0,0,.9); margin-bottom: 14px; font-size: .9rem; letter-spacing: 1.5px; text-transform: uppercase; font-weight: bold; }
     .top-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; align-items: center; }
     .btn, .lang-select { background: var(--btn); color: var(--text); border: 1px solid var(--brd); padding: 8px 12px; border-radius: 8px; cursor: pointer; text-decoration: none; font-size: .85rem; transition: transform .15s, border-color .15s; }
@@ -103,9 +107,21 @@
       <header>
         <div id="headerBg" class="header-bg"></div>
         <h1>BIRD GOOD</h1>
+        <svg class="gd-cat" viewBox="0 0 100 100">
+          <defs>
+            <linearGradient id="catGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00f2fe"/><stop offset="50%" stop-color="#a855f7"/><stop offset="100%" stop-color="#ff2a6d"/>
+            </linearGradient>
+          </defs>
+          <path d="M12 34 L12 8 L34 24 L66 24 L88 8 L88 34 L92 34 L92 92 L8 92 L8 34 Z" fill="#06060d" stroke="url(#catGrad)" stroke-width="5" stroke-linejoin="round"/>
+          <rect x="23" y="43" width="17" height="17" rx="3" fill="url(#catGrad)"/>
+          <rect x="60" y="43" width="17" height="17" rx="3" fill="url(#catGrad)"/>
+          <path d="M35 71 L43 79 L50 72 L57 79 L65 71" fill="none" stroke="url(#catGrad)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
         <p class="subtitle" data-i18n="sub"></p>
         <nav class="top-nav">
           <button id="themeToggle" class="btn theme-btn" onclick="toggleTheme()"></button>
+          <button id="partToggle" class="btn" onclick="toggleParticles()"></button>
           <button class="btn" onclick="toggleLayout()" data-i18n="layoutBtn"></button>
           <select id="langSelect" class="lang-select" onchange="changeLang(this.value)">
             <option value="ru">🇷🇺 RU</option><option value="en">🇬🇧 EN</option><option value="uk">🇺🇦 UK</option>
@@ -204,6 +220,7 @@
     const $ = id => document.getElementById(id), DEFAULT_PASS = "Rtyrty166GFR$?.÷";
     let appData = { adminPass: DEFAULT_PASS, rules: "", moderators: [], levels: [] };
     let isAdmin = localStorage.getItem('bird_gdps_admin') === 'true', curLang = localStorage.getItem('bird_good_lang') || 'ru';
+    let partsOn = localStorage.getItem('bird_parts') !== '0';
     let curLvl = null, editLvl = null, editRec = null, roulPool = [], roulMin = 1, roulCur = null, roulHist = [], roulScore = 0, wheelAng = 0, spinning = false;
     let hlA = null, hlB = null, hlStreak = 0, hlBest = +localStorage.getItem('bird_hl_best') || 0, goldTimer = null;
 
@@ -215,7 +232,7 @@
       for (let i = 0; i < (w < 600 ? 26 : 40); i++) pts.push({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.1 + 0.7, vx: (Math.random() - .5) * .4, vy: -Math.random() * .5 - .2, c: cols[i % 4] });
       const draw = now => {
         requestAnimationFrame(draw);
-        if (document.hidden || now - last < 33) return;
+        if (!partsOn || document.hidden || now - last < 33) return;
         last = now; ctx.clearRect(0, 0, w, h);
         for (const p of pts) {
           p.x += p.vx; p.y += p.vy;
@@ -230,12 +247,12 @@
     })();
 
     const I18N = {
-      ru: { sub:"Официальный Demon List сервера",light:"☀️ Светлая тема",dark:"🌙 Тёмная тема",layoutBtn:"⇄ Пер. интерфейс",submit:"✈ Прислать прогресс",chat:"💬 Чат GDPS",roul:"🎰 Рулетка",hl:"⚔️ Выше / Ниже",rules:"📜 Правила",mods:"🛡 Модераторы",stats:"🏆 Топ игроков",adm:"⚡ Панель админа",addLvl:"+ Уровень",edRules:"✎ Правила",edMods:"🛡 Модеры",pass:"🔑 Пароль",copy:"📋 data.json",logout:"Выйти",login:"войти в адм. аккаунт",rulesT:"📜 Правила листа",modsT:"🛡 Модераторы",statsT:"🏆 Топ игроков (100%)",verif:"Верификатор",pts100:"очков за 100%",ptsShort:"очк.",creator:"Создатель",watchVerif:"▶ Смотреть верификацию",progs:"Прогрессы и рекорды:",video:"Видео",noProgs:"Пока нет прогрессов",addProgT:"Добавить прогресс:",edProgT:"Редактировать:",addProgB:"Добавить",saveCh:"Сохранить",pNick:"Ник игрока",pPct:"Процент (1-100)",pLink:"Ссылка на видео",addLvlT:"Добавить уровень",edLvlT:"Изменить уровень",saveLvl:"Сохранить",iPos:"Место (1, 2...)",iName:"Название уровня",iCre:"Создатель",iVer:"Верификатор",iId:"ID уровня",iVid:"Ссылка на YouTube",iImg:"Превью (файл/ссылка)",rTitle:"🎰 Колесо рулетки",rSpin:"🎡 Крутить колесо",rGoal:"Цель: минимум",rInp:"Ваш % (мин.",rNext:"Дальше ➔",rGive:"Сдаться",rWin:"🏆 Победа! 100%!",rOver:"Игра окончена! Счет:",rShare:"📋 Результат",rAgain:"🔄 Заново",hlTitle:"⚔️ Выше или Ниже?",hlHigh:"⬆️ Сложнее (Выше)",hlLow:"⬇️ Легче (Ниже)",hlStreak:"Серия",hlBest:"Рекорд",hlFail:"Ошибка! Место было",hlAgain:"🔄 Играть снова" },
-      en: { sub:"Official Server Demon List",light:"☀️ Light Theme",dark:"🌙 Dark Theme",layoutBtn:"⇄ Swap UI",submit:"✈ Submit Progress",chat:"💬 GDPS Chat",roul:"🎰 Roulette",hl:"⚔️ Higher / Lower",rules:"📜 Rules",mods:"🛡 Moderators",stats:"🏆 Leaderboard",adm:"⚡ Admin Panel",addLvl:"+ Level",edRules:"✎ Rules",edMods:"🛡 Mods",pass:"🔑 Password",copy:"📋 data.json",logout:"Logout",login:"admin login",rulesT:"📜 List Rules",modsT:"🛡 Moderators",statsT:"🏆 Top Players (100%)",verif:"Verifier",pts100:"pts for 100%",ptsShort:"pts",creator:"Creator",watchVerif:"▶ Watch Verification",progs:"Progress & Records:",video:"Video",noProgs:"No records yet",addProgT:"Add progress:",edProgT:"Edit progress:",addProgB:"Add",saveCh:"Save",pNick:"Player nickname",pPct:"Percent (1-100)",pLink:"Video link",addLvlT:"Add Level",edLvlT:"Edit Level",saveLvl:"Save",iPos:"Rank (1, 2...)",iName:"Level name",iCre:"Creator",iVer:"Verifier",iId:"Level ID",iVid:"YouTube link",iImg:"Preview (file/URL)",rTitle:"🎰 Roulette Wheel",rSpin:"🎡 Spin Wheel",rGoal:"Goal: at least",rInp:"Your % (min",rNext:"Next ➔",rGive:"Give Up",rWin:"🏆 Victory! 100%!",rOver:"Game Over! Score:",rShare:"📋 Copy Result",rAgain:"🔄 Restart",hlTitle:"⚔️ Higher or Lower?",hlHigh:"⬆️ Harder (Higher)",hlLow:"⬇️ Easier (Lower)",hlStreak:"Streak",hlBest:"Best",hlFail:"Wrong! Rank was",hlAgain:"🔄 Play Again" },
-      uk: { sub:"Офіційний Demon List сервера",light:"☀️ Світла тема",dark:"🌙 Темна тема",layoutBtn:"⇄ Пер. інтерфейс",submit:"✈ Надіслати прогрес",chat:"💬 Чат GDPS",roul:"🎰 Рулетка",hl:"⚔️ Вище / Нижче",rules:"📜 Правила",mods:"🛡 Модератори",stats:"🏆 Топ гравців",adm:"⚡ Панель адміна",addLvl:"+ Рівень",edRules:"✎ Правила",edMods:"🛡 Модери",pass:"🔑 Пароль",copy:"📋 data.json",logout:"Вийти",login:"увійти в адм. акаунт",rulesT:"📜 Правила листа",modsT:"🛡 Модератори",statsT:"🏆 Топ гравців (100%)",verif:"Верифікатор",pts100:"очок за 100%",ptsShort:"очк.",creator:"Автор",watchVerif:"▶ Дивитись верифікацію",progs:"Прогреси та рекорди:",video:"Відео",noProgs:"Поки немає прогресів",addProgT:"Додати прогрес:",edProgT:"Редагувати:",addProgB:"Додати",saveCh:"Зберегти",pNick:"Нік гравця",pPct:"Відсоток (1-100)",pLink:"Посилання на відео",addLvlT:"Додати рівень",edLvlT:"Змінити рівень",saveLvl:"Зберегти",iPos:"Місце (1, 2...)",iName:"Назва рівня",iCre:"Автор",iVer:"Верифікатор",iId:"ID рівня",iVid:"Посилання на YouTube",iImg:"Прев'ю (файл/посилання)",rTitle:"🎰 Колесо рулетки",rSpin:"🎡 Крутити колесо",rGoal:"Ціль: мінімум",rInp:"Ваш % (мін.",rNext:"Далі ➔",rGive:"Здатися",rWin:"🏆 Перемога! 100%!",rOver:"Гру закінчено! Рахунок:",rShare:"📋 Результат",rAgain:"🔄 Заново",hlTitle:"⚔️ Вище чи Нижче?",hlHigh:"⬆️ Складніше (Вище)",hlLow:"⬇️ Легше (Нижче)",hlStreak:"Серія",hlBest:"Рекорд",hlFail:"Помилка! Місце було",hlAgain:"🔄 Грати знову" },
-      az: { sub:"Rəsmi Server Demon Listi",light:"☀️ İşıqlı tema",dark:"🌙 Qaranlıq tema",layoutBtn:"⇄ İnterfeysi dəyiş",submit:"✈ Proqres göndər",chat:"💬 GDPS Çatı",roul:"🎰 Ruletka",hl:"⚔️ Yuxarı / Aşağı",rules:"📜 Qaydalar",mods:"🛡 Moderatorlar",stats:"🏆 Top Oyunçular",adm:"⚡ Admin Paneli",addLvl:"+ Səviyyə",edRules:"✎ Qaydalar",edMods:"🛡 Modlar",pass:"🔑 Şifrə",copy:"📋 data.json",logout:"Çıxış",login:"admin girişi",rulesT:"📜 List Qaydaları",modsT:"🛡 Moderatorlar",statsT:"🏆 Top Oyunçular (100%)",verif:"Təsdiqləyən",pts100:"xal (100%)",ptsShort:"xal",creator:"Yaradıcı",watchVerif:"▶ Təsdiq videosuna bax",progs:"Proqreslər və rekordlar:",video:"Video",noProgs:"Hələ proqres yoxdur",addProgT:"Proqres əlavə et:",edProgT:"Redaktə et:",addProgB:"Əlavə et",saveCh:"Saxla",pNick:"Oyunçu adı",pPct:"Faiz (1-100)",pLink:"Video linki",addLvlT:"Səviyyə əlavə et",edLvlT:"Səviyyəni dəyiş",saveLvl:"Saxla",iPos:"Sıra (1, 2...)",iName:"Səviyyə adı",iCre:"Yaradıcı",iVer:"Təsdiqləyən",iId:"Səviyyə ID",iVid:"YouTube linki",iImg:"Önizləmə (fayl/link)",rTitle:"🎰 Ruletka Çarxı",rSpin:"🎡 Çarxı fırlat",rGoal:"Hədəf: minimum",rInp:"Sizin % (min",rNext:"Növbəti ➔",rGive:"Təslim ol",rWin:"🏆 Qələbə! 100%!",rOver:"Oyun bitdi! Xal:",rShare:"📋 Nəticə",rAgain:"🔄 Yenidən",hlTitle:"⚔️ Yuxarı yoxsa Aşağı?",hlHigh:"⬆️ Daha çətin (Yuxarı)",hlLow:"⬇️ Daha asan (Aşağı)",hlStreak:"Seriya",hlBest:"Rekord",hlFail:"Səhv! Sıra idi",hlAgain:"🔄 Yenidən oyna" },
-      zh: { sub:"服务器官方恶魔榜",light:"☀️ 浅色主题",dark:"🌙 深色主题",layoutBtn:"⇄ 切换布局",submit:"✈ 提交进度",chat:"💬 GDPS 聊天群",roul:"🎰 轮盘赌",hl:"⚔️ 高低竞猜",rules:"📜 规则",mods:"🛡 管理员",stats:"🏆 排行榜",adm:"⚡ 管理员面板",addLvl:"+ 添加关卡",edRules:"✎ 编辑规则",edMods:"🛡 编辑管理",pass:"🔑 密码",copy:"📋 data.json",logout:"退出",login:"管理员登录",rulesT:"📜 榜单规则",modsT:"🛡 管理员名单",statsT:"🏆 玩家排行榜 (100%)",verif:"验证者",pts100:"分 (100%)",ptsShort:"分",creator:"作者",watchVerif:"▶ 观看验证视频",progs:"进度与记录:",video:"视频",noProgs:"暂无记录",addProgT:"添加进度:",edProgT:"编辑进度:",addProgB:"添加",saveCh:"保存",pNick:"玩家昵称",pPct:"百分比 (1-100)",pLink:"视频链接",addLvlT:"添加关卡",edLvlT:"编辑关卡",saveLvl:"保存",iPos:"排名 (1, 2...)",iName:"关卡名称",iCre:"作者",iVer:"验证者",iId:"关卡 ID",iVid:"YouTube 链接",iImg:"封面 (文件/链接)",rTitle:"🎰 幸运轮盘",rSpin:"🎡 转动轮盘",rGoal:"目标: 至少",rInp:"你的 % (至少",rNext:"下一关 ➔",rGive:"放弃",rWin:"🏆 胜利！100%！",rOver:"游戏结束！得分:",rShare:"📋 复制结果",rAgain:"🔄 重新开始",hlTitle:"⚔️ 哪个更难？",hlHigh:"⬆️ 更难 (排名更高)",hlLow:"⬇️ 更简单 (排名更低)",hlStreak:"连胜",hlBest:"最高记录",hlFail:"猜错了！实际排名",hlAgain:"🔄 再玩一次" },
-      be: { sub:"Афіцыйны Demon List сервера",light:"☀️ Светлая тэма",dark:"🌙 Цёмная тэма",layoutBtn:"⇄ Пер. інтэрфейс",submit:"✈ Даслаць прагрэс",chat:"💬 Чат GDPS",roul:"🎰 Рулетка",hl:"⚔️ Вышэй / Ніжэй",rules:"📜 Правілы",mods:"🛡 Мадэратары",stats:"🏆 Топ гульцоў",adm:"⚡ Панэль адміна",addLvl:"+ Узровень",edRules:"✎ Правілы",edMods:"🛡 Мадэры",pass:"🔑 Пароль",copy:"📋 data.json",logout:"Выйсці",login:"увайсці ў адм. акаўнт",rulesT:"📜 Правілы ліста",modsT:"🛡 Мадэратары",statsT:"🏆 Топ гульцоў (100%)",verif:"Верыфікатар",pts100:"ачкоў за 100%",ptsShort:"ачк.",creator:"Стваральнік",watchVerif:"▶ Глядзець верыфікацыю",progs:"Прагрэсы і рэкорды:",video:"Відэа",noProgs:"Пакуль няма прагрэсаў",addProgT:"Дадаць прагрэс:",edProgT:"Рэдагувати:",addProgB:"Дадаць",saveCh:"Захаваць",pNick:"Нік гульца",pPct:"Працэнт (1-100)",pLink:"Спасылка на відэа",addLvlT:"Дадаць узровень",edLvlT:"Змяніць узровень",saveLvl:"Захаваць",iPos:"Месца (1, 2...)",iName:"Назва ўзроўню",iCre:"Стваральнік",iVer:"Верыфікатар",iId:"ID узроўню",iVid:"Спасылка на YouTube",iImg:"Прэв'ю (файл/спасылка)",rTitle:"🎰 Кола рулеткі",rSpin:"🎡 Круціць кола",rGoal:"Мэта: мінімум",rInp:"Ваш % (мін.",rNext:"Далей ➔",rGive:"Здацца",rWin:"🏆 Перамога! 100%!",rOver:"Гульня скончана! Лік:",rShare:"📋 Вынік",rAgain:"🔄 Спачатку",hlTitle:"⚔️ Вышэй ці Ніжэй?",hlHigh:"⬆️ Складаней (Вышэй)",hlLow:"⬇️ Лягчэй (Ніжэй)",hlStreak:"Серыя",hlBest:"Рэкорд",hlFail:"Памылка! Месца было",hlAgain:"🔄 Гуляць зноў" }
+      ru: { sub:"Официальный Demon List сервера",light:"☀️ Светлая тема",dark:"🌙 Тёмная тема",pOn:"✨ Частицы: ВКЛ",pOff:"✨ Частицы: ВЫКЛ",layoutBtn:"⇄ Пер. интерфейс",submit:"✈ Прислать прогресс",chat:"💬 Чат GDPS",roul:"🎰 Рулетка",hl:"⚔️ Выше / Ниже",rules:"📜 Правила",mods:"🛡 Модераторы",stats:"🏆 Топ игроков",adm:"⚡ Панель админа",addLvl:"+ Уровень",edRules:"✎ Правила",edMods:"🛡 Модеры",pass:"🔑 Пароль",copy:"📋 data.json",logout:"Выйти",login:"войти в адм. аккаунт",rulesT:"📜 Правила листа",modsT:"🛡 Модераторы",statsT:"🏆 Топ игроков (100%)",verif:"Верификатор",pts100:"очков за 100%",ptsShort:"очк.",creator:"Создатель",watchVerif:"▶ Смотреть верификацию",progs:"Прогрессы и рекорды:",video:"Видео",noProgs:"Пока нет прогрессов",addProgT:"Добавить прогресс:",edProgT:"Редактировать:",addProgB:"Добавить",saveCh:"Сохранить",pNick:"Ник игрока",pPct:"Процент (1-100)",pLink:"Ссылка на видео",addLvlT:"Добавить уровень",edLvlT:"Изменить уровень",saveLvl:"Сохранить",iPos:"Место (1, 2...)",iName:"Название уровня",iCre:"Создатель",iVer:"Верификатор",iId:"ID уровня",iVid:"Ссылка на YouTube",iImg:"Превью (файл/ссылка)",rTitle:"🎰 Колесо рулетки",rSpin:"🎡 Крутить колесо",rGoal:"Цель: минимум",rInp:"Ваш % (мин.",rNext:"Дальше ➔",rGive:"Сдаться",rWin:"🏆 Победа! 100%!",rOver:"Игра окончена! Счет:",rShare:"📋 Результат",rAgain:"🔄 Заново",hlTitle:"⚔️ Выше или Ниже?",hlHigh:"⬆️ Сложнее (Выше)",hlLow:"⬇️ Легче (Ниже)",hlStreak:"Серия",hlBest:"Рекорд",hlFail:"Ошибка! Место было",hlAgain:"🔄 Играть снова" },
+      en: { sub:"Official Server Demon List",light:"☀️ Light Theme",dark:"🌙 Dark Theme",pOn:"✨ Particles: ON",pOff:"✨ Particles: OFF",layoutBtn:"⇄ Swap UI",submit:"✈ Submit Progress",chat:"💬 GDPS Chat",roul:"🎰 Roulette",hl:"⚔️ Higher / Lower",rules:"📜 Rules",mods:"🛡 Moderators",stats:"🏆 Leaderboard",adm:"⚡ Admin Panel",addLvl:"+ Level",edRules:"✎ Rules",edMods:"🛡 Mods",pass:"🔑 Password",copy:"📋 data.json",logout:"Logout",login:"admin login",rulesT:"📜 List Rules",modsT:"🛡 Moderators",statsT:"🏆 Top Players (100%)",verif:"Verifier",pts100:"pts for 100%",ptsShort:"pts",creator:"Creator",watchVerif:"▶ Watch Verification",progs:"Progress & Records:",video:"Video",noProgs:"No records yet",addProgT:"Add progress:",edProgT:"Edit progress:",addProgB:"Add",saveCh:"Save",pNick:"Player nickname",pPct:"Percent (1-100)",pLink:"Video link",addLvlT:"Add Level",edLvlT:"Edit Level",saveLvl:"Save",iPos:"Rank (1, 2...)",iName:"Level name",iCre:"Creator",iVer:"Verifier",iId:"Level ID",iVid:"YouTube link",iImg:"Preview (file/URL)",rTitle:"🎰 Roulette Wheel",rSpin:"🎡 Spin Wheel",rGoal:"Goal: at least",rInp:"Your % (min",rNext:"Next ➔",rGive:"Give Up",rWin:"🏆 Victory! 100%!",rOver:"Game Over! Score:",rShare:"📋 Copy Result",rAgain:"🔄 Restart",hlTitle:"⚔️ Higher or Lower?",hlHigh:"⬆️ Harder (Higher)",hlLow:"⬇️ Easier (Lower)",hlStreak:"Streak",hlBest:"Best",hlFail:"Wrong! Rank was",hlAgain:"🔄 Play Again" },
+      uk: { sub:"Офіційний Demon List сервера",light:"☀️ Світла тема",dark:"🌙 Темна тема",pOn:"✨ Частинки: УВІМК",pOff:"✨ Частинки: ВИМК",layoutBtn:"⇄ Пер. інтерфейс",submit:"✈ Надіслати прогрес",chat:"💬 Чат GDPS",roul:"🎰 Рулетка",hl:"⚔️ Вище / Нижче",rules:"📜 Правила",mods:"🛡 Модератори",stats:"🏆 Топ гравців",adm:"⚡ Панель адміна",addLvl:"+ Рівень",edRules:"✎ Правила",edMods:"🛡 Модери",pass:"🔑 Пароль",copy:"📋 data.json",logout:"Вийти",login:"увійти в адм. акаунт",rulesT:"📜 Правила листа",modsT:"🛡 Модератори",statsT:"🏆 Топ гравців (100%)",verif:"Верифікатор",pts100:"очок за 100%",ptsShort:"очк.",creator:"Автор",watchVerif:"▶ Дивитись верифікацію",progs:"Прогреси та рекорди:",video:"Відео",noProgs:"Поки немає прогресів",addProgT:"Додати прогрес:",edProgT:"Редагувати:",addProgB:"Додати",saveCh:"Зберегти",pNick:"Нік гравця",pPct:"Відсоток (1-100)",pLink:"Посилання на відео",addLvlT:"Додати рівень",edLvlT:"Змінити рівень",saveLvl:"Зберегти",iPos:"Місце (1, 2...)",iName:"Назва рівня",iCre:"Автор",iVer:"Верифікатор",iId:"ID рівня",iVid:"Посилання на YouTube",iImg:"Прев'ю (файл/посилання)",rTitle:"🎰 Колесо рулетки",rSpin:"🎡 Крутити колесо",rGoal:"Ціль: мінімум",rInp:"Ваш % (мін.",rNext:"Далі ➔",rGive:"Здатися",rWin:"🏆 Перемога! 100%!",rOver:"Гру закінчено! Рахунок:",rShare:"📋 Результат",rAgain:"🔄 Заново",hlTitle:"⚔️ Вище чи Нижче?",hlHigh:"⬆️ Складніше (Вище)",hlLow:"⬇️ Легше (Нижче)",hlStreak:"Серія",hlBest:"Рекорд",hlFail:"Помилка! Місце було",hlAgain:"🔄 Грати знову" },
+      az: { sub:"Rəsmi Server Demon Listi",light:"☀️ İşıqlı tema",dark:"🌙 Qaranlıq tema",pOn:"✨ Hissəciklər: AÇIQ",pOff:"✨ Hissəciklər: BAĞLI",layoutBtn:"⇄ İnterfeysi dəyiş",submit:"✈ Proqres göndər",chat:"💬 GDPS Çatı",roul:"🎰 Ruletka",hl:"⚔️ Yuxarı / Aşağı",rules:"📜 Qaydalar",mods:"🛡 Moderatorlar",stats:"🏆 Top Oyunçular",adm:"⚡ Admin Paneli",addLvl:"+ Səviyyə",edRules:"✎ Qaydalar",edMods:"🛡 Modlar",pass:"🔑 Şifrə",copy:"📋 data.json",logout:"Çıxış",login:"admin girişi",rulesT:"📜 List Qaydaları",modsT:"🛡 Moderatorlar",statsT:"🏆 Top Oyunçular (100%)",verif:"Təsdiqləyən",pts100:"xal (100%)",ptsShort:"xal",creator:"Yaradıcı",watchVerif:"▶ Təsdiq videosuna bax",progs:"Proqreslər və rekordlar:",video:"Video",noProgs:"Hələ proqres yoxdur",addProgT:"Proqres əlavə et:",edProgT:"Redaktə et:",addProgB:"Əlavə et",saveCh:"Saxla",pNick:"Oyunçu adı",pPct:"Faiz (1-100)",pLink:"Video linki",addLvlT:"Səviyyə əlavə et",edLvlT:"Səviyyəni dəyiş",saveLvl:"Saxla",iPos:"Sıra (1, 2...)",iName:"Səviyyə adı",iCre:"Yaradıcı",iVer:"Təsdiqləyən",iId:"Səviyyə ID",iVid:"YouTube linki",iImg:"Önizləmə (fayl/link)",rTitle:"🎰 Ruletka Çarxı",rSpin:"🎡 Çarxı fırlat",rGoal:"Hədəf: minimum",rInp:"Sizin % (min",rNext:"Növbəti ➔",rGive:"Təslim ol",rWin:"🏆 Qələbə! 100%!",rOver:"Oyun bitdi! Xal:",rShare:"📋 Nəticə",rAgain:"🔄 Yenidən",hlTitle:"⚔️ Yuxarı yoxsa Aşağı?",hlHigh:"⬆️ Daha çətin (Yuxarı)",hlLow:"⬇️ Daha asan (Aşağı)",hlStreak:"Seriya",hlBest:"Rekord",hlFail:"Səhv! Sıra idi",hlAgain:"🔄 Yenidən oyna" },
+      zh: { sub:"服务器官方恶魔榜",light:"☀️ 浅色主题",dark:"🌙 深色主题",pOn:"✨ 粒子效果: 开",pOff:"✨ 粒子效果: 关",layoutBtn:"⇄ 切换布局",submit:"✈ 提交进度",chat:"💬 GDPS 聊天群",roul:"🎰 轮盘赌",hl:"⚔️ 高低竞猜",rules:"📜 规则",mods:"🛡 管理员",stats:"🏆 排行榜",adm:"⚡ 管理员面板",addLvl:"+ 添加关卡",edRules:"✎ 编辑规则",edMods:"🛡 编辑管理",pass:"🔑 密码",copy:"📋 data.json",logout:"退出",login:"管理员登录",rulesT:"📜 榜单规则",modsT:"🛡 管理员名单",statsT:"🏆 玩家排行榜 (100%)",verif:"验证者",pts100:"分 (100%)",ptsShort:"分",creator:"作者",watchVerif:"▶ 观看验证视频",progs:"进度与记录:",video:"视频",noProgs:"暂无记录",addProgT:"添加进度:",edProgT:"编辑进度:",addProgB:"添加",saveCh:"保存",pNick:"玩家昵称",pPct:"百分比 (1-100)",pLink:"视频链接",addLvlT:"添加关卡",edLvlT:"编辑关卡",saveLvl:"保存",iPos:"排名 (1, 2...)",iName:"关卡名称",iCre:"作者",iVer:"验证者",iId:"关卡 ID",iVid:"YouTube 链接",iImg:"封面 (文件/链接)",rTitle:"🎰 幸运轮盘",rSpin:"🎡 转动轮盘",rGoal:"目标: 至少",rInp:"你的 % (至少",rNext:"下一关 ➔",rGive:"放弃",rWin:"🏆 胜利！100%！",rOver:"游戏结束！得分:",rShare:"📋 复制结果",rAgain:"🔄 重新开始",hlTitle:"⚔️ 哪个更难？",hlHigh:"⬆️ 更难 (排名更高)",hlLow:"⬇️ 更简单 (排名更低)",hlStreak:"连胜",hlBest:"最高记录",hlFail:"猜错了！实际排名",hlAgain:"🔄 再玩一次" },
+      be: { sub:"Афіцыйны Demon List сервера",light:"☀️ Светлая тэма",dark:"🌙 Цёмная тэма",pOn:"✨ Часцінкі: УКЛ",pOff:"✨ Часцінкі: ВЫКЛ",layoutBtn:"⇄ Пер. інтэрфейс",submit:"✈ Даслаць прагрэс",chat:"💬 Чат GDPS",roul:"🎰 Рулетка",hl:"⚔️ Вышэй / Ніжэй",rules:"📜 Правілы",mods:"🛡 Мадэратары",stats:"🏆 Топ гульцоў",adm:"⚡ Панэль адміна",addLvl:"+ Узровень",edRules:"✎ Правілы",edMods:"🛡 Мадэры",pass:"🔑 Пароль",copy:"📋 data.json",logout:"Выйсці",login:"увайсці ў адм. акаўнт",rulesT:"📜 Правілы ліста",modsT:"🛡 Мадэратары",statsT:"🏆 Топ гульцоў (100%)",verif:"Верыфікатар",pts100:"ачкоў за 100%",ptsShort:"ачк.",creator:"Стваральнік",watchVerif:"▶ Глядзець верыфікацыю",progs:"Прагрэсы і рэкорды:",video:"Відэа",noProgs:"Пакуль няма прагрэсаў",addProgT:"Дадаць прагрэс:",edProgT:"Рэдагувати:",addProgB:"Дадаць",saveCh:"Захаваць",pNick:"Нік гульца",pPct:"Працэнт (1-100)",pLink:"Спасылка на відэа",addLvlT:"Дадаць узровень",edLvlT:"Змяніць узровень",saveLvl:"Захаваць",iPos:"Месца (1, 2...)",iName:"Назва ўзроўню",iCre:"Стваральнік",iVer:"Верыфікатар",iId:"ID узроўню",iVid:"Спасылка на YouTube",iImg:"Прэв'ю (файл/спасылка)",rTitle:"🎰 Кола рулеткі",rSpin:"🎡 Круціць кола",rGoal:"Мэта: мінімум",rInp:"Ваш % (мін.",rNext:"Далей ➔",rGive:"Здацца",rWin:"🏆 Перамога! 100%!",rOver:"Гульня скончана! Лік:",rShare:"📋 Вынік",rAgain:"🔄 Спачатку",hlTitle:"⚔️ Вышэй ці Ніжэй?",hlHigh:"⬆️ Складаней (Вышэй)",hlLow:"⬇️ Лягчэй (Ніжэй)",hlStreak:"Серыя",hlBest:"Рэкорд",hlFail:"Памылка! Месца было",hlAgain:"🔄 Гуляць зноў" }
     };
     const t = k => (I18N[curLang] || I18N.ru)[k];
     const toggleModal = (id, show) => $(id).classList.toggle('hidden', !show);
@@ -244,6 +261,8 @@
 
     function showSecret() { const el = $('secretMsg'); el.classList.toggle('hidden'); if (!el.classList.contains('hidden')) setTimeout(() => el.classList.add('hidden'), 4000); }
     function toggleLayout() { const s = document.body.classList.toggle('side-layout'); localStorage.setItem('bird_side_layout', s ? '1' : '0'); }
+    function applyParticles() { document.body.classList.toggle('no-particles', !partsOn); $('partToggle').textContent = t(partsOn ? 'pOn' : 'pOff'); }
+    function toggleParticles() { partsOn = !partsOn; localStorage.setItem('bird_parts', partsOn ? '1' : '0'); applyParticles(); }
 
     function startTop1Gold(canvas) {
       if (goldTimer) cancelAnimationFrame(goldTimer);
@@ -253,7 +272,7 @@
       const loop = now => {
         if (!canvas.isConnected) return;
         goldTimer = requestAnimationFrame(loop);
-        if (document.hidden || now - last < 33) return;
+        if (!partsOn || document.hidden || now - last < 33) return;
         last = now;
         if (w !== parent.clientWidth || h !== parent.clientHeight) {
           w = canvas.width = parent.clientWidth; h = canvas.height = parent.clientHeight;
@@ -271,25 +290,35 @@
       };
       goldTimer = requestAnimationFrame(loop);
     }
-    const WHEEL_COLS = ['#7c3aed', '#0284c7', '#db2777', '#059669', '#d97706', '#4f46e5'];
+
+    const WHEEL_COLS = ['#7c3aed', '#0284c7', '#db2777', '#059669', '#d97706', '#4f46e5'], wheelImgs = {};
     function drawWheel() {
       const c = $('wheelCanvas'), ctx = c.getContext('2d'), n = roulPool.length, r = 122;
       ctx.clearRect(0, 0, 250, 250);
       if (!n) return;
       const arc = (Math.PI * 2) / n;
       roulPool.forEach((lvl, i) => {
-        const ang = wheelAng + i * arc;
-        ctx.beginPath(); ctx.moveTo(125, 125); ctx.arc(125, 125, r, ang, ang + arc); ctx.closePath();
+        const ang = wheelAng + i * arc, mid = ang + arc / 2, url = getThumb(lvl);
+        ctx.save(); ctx.beginPath(); ctx.moveTo(125, 125); ctx.arc(125, 125, r, ang, ang + arc); ctx.closePath();
         ctx.fillStyle = WHEEL_COLS[i % WHEEL_COLS.length]; ctx.fill();
-        ctx.strokeStyle = '#090910'; ctx.lineWidth = 2; ctx.stroke();
-        ctx.save(); ctx.translate(125, 125); ctx.rotate(ang + arc / 2);
-        ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'right';
-        ctx.fillText(`#${lvl.rank} ${lvl.name}`.slice(0, 14), r - 10, 4);
+        if (url) {
+          if (!wheelImgs[url]) { const im = new Image(); im.onload = () => { if (!spinning) drawWheel(); }; im.src = url; wheelImgs[url] = im; }
+          if (wheelImgs[url].complete && wheelImgs[url].naturalWidth) {
+            ctx.clip(); ctx.save(); ctx.translate(125, 125); ctx.rotate(mid);
+            ctx.drawImage(wheelImgs[url], 12, -r * 0.65, r, r * 1.3);
+            ctx.fillStyle = 'rgba(0,0,0,0.42)'; ctx.fillRect(0, -r, r + 10, r * 2); ctx.restore();
+          }
+        }
         ctx.restore();
+        ctx.beginPath(); ctx.moveTo(125, 125); ctx.arc(125, 125, r, ang, ang + arc); ctx.closePath();
+        ctx.strokeStyle = '#090910'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.save(); ctx.translate(125, 125); ctx.rotate(mid);
+        ctx.fillStyle = '#fff'; ctx.shadowColor = '#000'; ctx.shadowBlur = 4;
+        ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'right';
+        ctx.fillText(`#${lvl.rank} ${lvl.name}`.slice(0, 14), r - 10, 4); ctx.restore();
       });
       ctx.beginPath(); ctx.arc(125, 125, 16, 0, 6.28); ctx.fillStyle = '#141422'; ctx.fill(); ctx.strokeStyle = '#00f2fe'; ctx.stroke();
     }
-
     function openRoulette() {
       if (!appData.levels.length) return;
       roulPool = appData.levels.map((l, i) => ({ ...l, rank: i + 1 }));
@@ -310,8 +339,7 @@
         spinning = false;
         const n = roulPool.length, arc = (Math.PI * 2) / n;
         const norm = ((-Math.PI / 2 - wheelAng) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
-        const winIdx = Math.floor(norm / arc) % n;
-        roulCur = roulPool.splice(winIdx, 1)[0];
+        roulCur = roulPool.splice(Math.floor(norm / arc) % n, 1)[0];
         $('roulWheelArea').classList.add('hidden'); $('roulPlayBox').classList.remove('hidden');
         $('roulCard').innerHTML = `<div style="font-size:1.15rem;font-weight:bold;">#${roulCur.rank} — ${roulCur.name} <span class="id-chip" onclick="copyId(event,'${roulCur.id}',this)">📋 ${roulCur.id}</span></div><div style="font-size:.82rem;opacity:.8;margin-top:4px;">by ${roulCur.creator}</div><div class="roul-goal">${t('rGoal')} ${roulMin}%</div>`;
         Object.assign($('roulInput'), { value: roulMin, min: roulMin, placeholder: `${t('rInp')} ${roulMin}%)` });
@@ -325,17 +353,16 @@
       roulHist.push({ name: roulCur.name, rank: roulCur.rank, pct: v }); roulScore++;
       $('roulHistory').innerHTML = roulHist.map(h => `<li><span>#${h.rank} ${h.name}</span><span class="pct-badge full">${h.pct}%</span></li>`).join('');
       if (v === 100 || roulMin >= 100 || !roulPool.length) return endRoulette(1);
-      roulMin = v + 1;
-      $('roulPlayBox').classList.add('hidden'); $('roulWheelArea').classList.remove('hidden'); $('spinBtn').disabled = false;
-      drawWheel();
+      roulMin = v + 1; $('roulPlayBox').classList.add('hidden'); $('roulWheelArea').classList.remove('hidden'); $('spinBtn').disabled = false; drawWheel();
     }
     function endRoulette(w) { $('roulWheelArea').classList.add('hidden'); $('roulPlayBox').classList.add('hidden'); $('roulEndBox').classList.remove('hidden'); $('roulResultTitle').textContent = w ? `${t('rWin')} (${roulScore})` : `${t('rOver')} ${roulScore}`; }
     function copyRouletteResult() { navigator.clipboard.writeText(`BIRD GOOD Roulette — ${roulScore}:\n` + roulHist.map(h => `• #${h.rank} ${h.name} — ${h.pct}%`).join('\n')); alert("Copied!"); }
+
     function applyLang() {
       $('langSelect').value = curLang;
       document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
       document.querySelectorAll('[data-ph]').forEach(el => el.placeholder = t(el.dataset.ph));
-      applyTheme(document.body.classList.contains('light') ? 'light' : 'dark');
+      applyTheme(document.body.classList.contains('light') ? 'light' : 'dark'); applyParticles();
     }
     function changeLang(l) { curLang = l; localStorage.setItem('bird_good_lang', l); applyLang(); renderAll(); }
     function applyTheme(th) { const l = th === 'light'; document.body.classList.toggle('light', l); $('themeToggle').textContent = t(l ? 'dark' : 'light'); }
@@ -347,11 +374,7 @@
       if (localStorage.getItem('bird_side_layout') === '1') document.body.classList.add('side-layout');
       applyTheme(localStorage.getItem('bird_good_theme') || 'dark'); applyLang();
       if (isAdmin) { $('adminPanel').classList.remove('hidden'); $('loginBtn').classList.add('hidden'); }
-      try {
-        appData = await (await fetch('data.json?v=' + Date.now())).json();
-        if (!appData.adminPass) appData.adminPass = DEFAULT_PASS;
-        renderAll();
-      } catch { alert("Ошибка загрузки data.json"); }
+      try { appData = await (await fetch('data.json?v=' + Date.now())).json(); if (!appData.adminPass) appData.adminPass = DEFAULT_PASS; renderAll(); } catch { alert("Ошибка загрузки data.json"); }
     }
 
     function renderAll() {
@@ -375,11 +398,7 @@
       $('rulesText').textContent = appData.rules;
       $('modsList').innerHTML = appData.moderators.map(m => `<li><span><b>${m.name}</b> — ${m.role}</span></li>`).join('');
       const sc = {};
-      appData.levels.forEach((l, i) => {
-        const p = getPoints(i + 1);
-        if (l.verifier) sc[l.verifier] = (sc[l.verifier] || 0) + p;
-        (l.records || []).forEach(r => { if (+r.percent === 100) sc[r.player] = (sc[r.player] || 0) + p; });
-      });
+      appData.levels.forEach((l, i) => { const p = getPoints(i + 1); if (l.verifier) sc[l.verifier] = (sc[l.verifier] || 0) + p; (l.records || []).forEach(r => { if (+r.percent === 100) sc[r.player] = (sc[r.player] || 0) + p; }); });
       $('statsList').innerHTML = Object.entries(sc).sort((a, b) => b[1] - a[1]).map(([n, p], i) => `<li><span><b>${['👑 ','🥈 ','🥉 '][i] || ''}#${i + 1} ${n}</b></span><span style="color:var(--pts);font-weight:bold;">${p.toFixed(1)} ${t('ptsShort')}</span></li>`).join('');
     }
 
@@ -408,6 +427,27 @@
       $('adminRecordForm').classList.toggle('hidden', !isAdmin); toggleModal('levelModal', 1);
     }
     function editRecord(i) { editRec = i; const r = appData.levels[curLvl].records[i]; $('recFormTitle').textContent = t('edProgT'); $('recSaveBtn').textContent = t('saveCh'); $('recPlayer').value = r.player; $('recPercent').value = r.percent; $('recLink').value = r.link || ''; }
+    function saveRecord() {
+      const player = $('recPlayer').value.trim(), percent = Math.min(100, Math.max(1, +$('recPercent').value || 100)), link = $('recLink').value.trim();
+      if (!player) return alert(t('pNick'));
+      const recs = appData.levels[curLvl].records ||= [];
+      editRec !== null ? (recs[editRec] = { player, percent, link }) : recs.push({ player, percent, link });
+      openLevel(curLvl); renderAll();
+    }
+    function delRecord(i) { if (confirm("Delete?")) { appData.levels[curLvl].records.splice(i, 1); openLevel(curLvl); renderAll(); } }
+    function loginAdmin() { const p = prompt("Password:"); if (p === (appData.adminPass || DEFAULT_PASS)) setAdmin(true); else if (p !== null) alert("Wrong password!"); }
+    function changePass() { const p = prompt("New password:", appData.adminPass); if (p?.trim()) { appData.adminPass = p.trim(); alert("OK! Copy data.json -> GitHub."); } }
+    function openLvlForm(idx = null) { editLvl = idx; const l = idx !== null ? appData.levels[idx] : {}; $('editModalTitle').textContent = t(idx !== null ? 'edLvlT' : 'addLvlT'); $('inPos').value = idx !== null ? idx + 1 : appData.levels.length + 1; ['Name', 'Creator', 'Verifier', 'Id', 'Video', 'Image'].forEach(k => $('in' + k).value = l[k.toLowerCase()] || ''); toggleModal('editLevelModal', 1); }
+    function saveLevel() { const pos = Math.max(0, (+$('inPos').value || 1) - 1), recs = editLvl !== null ? (appData.levels[editLvl].records || []) : []; const data = { name: $('inName').value, creator: $('inCreator').value, verifier: $('inVerifier').value, id: $('inId').value, video: $('inVideo').value, image: $('inImage').value, records: recs }; if (!data.name) return alert(t('iName')); if (editLvl !== null) appData.levels.splice(editLvl, 1); appData.levels.splice(pos, 0, data); toggleModal('editLevelModal', 0); renderAll(); }
+    function moveLevel(i, d) { const n = i + d; if (n >= 0 && n < appData.levels.length) { [appData.levels[i], appData.levels[n]] = [appData.levels[n], appData.levels[i]]; renderAll(); } }
+    function deleteLevel(i) { if (confirm("Delete?")) { appData.levels.splice(i, 1); renderAll(); } }
+    function editRules() { const r = prompt("Rules:", appData.rules); if (r !== null) { appData.rules = r; renderAll(); } }
+    function editMods() { const r = prompt("Nick - Role (,)", appData.moderators.map(m => `${m.name} - ${m.role}`).join(', ')); if (r !== null) { appData.moderators = r.split(',').map(i => { const [n, rl] = i.split('-').map(s => s.trim()); return { name: n || "Mod", role: rl || "Moderator" }; }); renderAll(); } }
+    function copyJSON() { navigator.clipboard.writeText(JSON.stringify(appData, null, 2)); alert("Copied! Paste into data.json on GitHub."); }
+    init();
+  </script>
+</body>
+</html>
     function saveRecord() {
       const player = $('recPlayer').value.trim(), percent = Math.min(100, Math.max(1, +$('recPercent').value || 100)), link = $('recLink').value.trim();
       if (!player) return alert(t('pNick'));
