@@ -16,23 +16,23 @@
       --modal: #ffffff; --inp: #f1f5f9; --brd: rgba(99, 102, 241, 0.45); --pts: #059669;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
-    body { background: var(--bg) fixed; color: var(--text); padding: 18px; max-width: 900px; margin: 0 auto; min-height: 100vh; overflow-x: hidden; }
+    body { background: var(--bg) fixed; color: var(--text); padding: 16px; max-width: 960px; margin: 0 auto; min-height: 100vh; overflow-x: hidden; }
     #bgParticles { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
-    header, section, main, footer { position: relative; z-index: 1; }
-    header { text-align: center; margin-bottom: 24px; padding: 26px 14px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(0, 242, 254, 0.55); background: #0d0d18; box-shadow: 0 8px 25px rgba(0,0,0,.5); }
+    .app-wrap { position: relative; z-index: 2; }
+    header { position: relative; text-align: center; margin-bottom: 22px; padding: 24px 14px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(0, 242, 254, 0.55); background: #0d0d18; box-shadow: 0 8px 25px rgba(0,0,0,.5); }
     .header-bg { position: absolute; inset: -6px; background: center/cover; filter: blur(4px) brightness(.75) saturate(1.2); opacity: .95; z-index: -1; }
     body.light .header-bg { filter: blur(4px) brightness(.95); opacity: .7; }
     header h1 {
-      font-size: 2.9rem; font-weight: 900; letter-spacing: 3px;
+      font-size: 2.8rem; font-weight: 900; letter-spacing: 3px;
       background: linear-gradient(90deg, #00f2fe, #ffffff, #c084fc, #ff2a6d, #00f2fe);
       background-size: 200%; animation: flow 5s linear infinite;
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       filter: drop-shadow(0 2px 2px #000) drop-shadow(0 0 14px rgba(0, 242, 254, .85));
     }
     @keyframes flow { to { background-position: 200%; } }
-    .subtitle { color: #fff; text-shadow: 0 1px 4px #000, 0 0 8px rgba(0,0,0,.9); margin-bottom: 16px; font-size: .92rem; letter-spacing: 1.5px; text-transform: uppercase; font-weight: bold; }
+    .subtitle { color: #fff; text-shadow: 0 1px 4px #000, 0 0 8px rgba(0,0,0,.9); margin-bottom: 14px; font-size: .9rem; letter-spacing: 1.5px; text-transform: uppercase; font-weight: bold; }
     .top-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; align-items: center; }
-    .btn, .lang-select { background: var(--btn); color: var(--text); border: 1px solid var(--brd); padding: 8px 12px; border-radius: 8px; cursor: pointer; text-decoration: none; font-size: .86rem; transition: transform .15s, border-color .15s; }
+    .btn, .lang-select { background: var(--btn); color: var(--text); border: 1px solid var(--brd); padding: 8px 12px; border-radius: 8px; cursor: pointer; text-decoration: none; font-size: .85rem; transition: transform .15s, border-color .15s; }
     .btn:hover, .lang-select:hover { border-color: #00f2fe; transform: translateY(-1px); }
     .lang-select { outline: none; font-weight: bold; }
     .theme-btn { background: linear-gradient(90deg, #a855f7, #00f2fe); color: #fff !important; font-weight: bold; border: none; }
@@ -40,111 +40,128 @@
     .btn.blue { background: #1e3a8a; color: #fff; border-color: #00f2fe; }
     .btn.red { background: #881337; color: #fff; border-color: #ff2a6d; }
     .btn.sm { padding: 5px 9px; font-size: .8rem; }
-    .id-chip { display: inline-flex; align-items: center; gap: 4px; background: rgba(0,242,254,.14); border: 1px solid #00f2fe; color: #00f2fe; padding: 2px 8px; border-radius: 6px; font-size: .8rem; font-weight: bold; cursor: pointer; margin-left: 6px; }
+    .id-chip { display: inline-flex; align-items: center; gap: 4px; background: rgba(0,242,254,.14); border: 1px solid #00f2fe; color: #00f2fe; padding: 2px 8px; border-radius: 6px; font-size: .78rem; font-weight: bold; cursor: pointer; margin-left: 5px; }
     body.light .id-chip { color: #0284c7; background: rgba(2,132,199,.1); }
-    .admin-panel { background: var(--card); border: 2px solid #00ffaa; padding: 14px; border-radius: 12px; margin-bottom: 22px; text-align: center; }
-    .admin-panel h3 { color: var(--pts); }
-    .admin-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 10px; }
+
+    body.side-layout .app-wrap { display: grid; grid-template-columns: 145px 1fr; gap: 12px; align-items: start; }
+    @media (min-width: 680px) { body.side-layout .app-wrap { grid-template-columns: 230px 1fr; gap: 18px; } }
+    body.side-layout .side-panel { position: sticky; top: 12px; }
+    body.side-layout header { padding: 14px 8px; margin-bottom: 12px; }
+    body.side-layout header h1 { font-size: 1.45rem; letter-spacing: 1px; }
+    body.side-layout .subtitle { font-size: .68rem; margin-bottom: 10px; }
+    body.side-layout .top-nav { flex-direction: column; gap: 6px; }
+    body.side-layout .top-nav .btn, body.side-layout .top-nav .lang-select { width: 100%; padding: 7px 6px; font-size: .76rem; text-align: center; }
+    body.side-layout .card { flex-direction: column; align-items: stretch; }
+    body.side-layout .thumb-box { width: 100%; height: 115px; border-right: none; border-bottom: 1px solid var(--brd); }
+
+    .admin-panel { background: var(--card); border: 2px solid #00ffaa; padding: 12px; border-radius: 12px; margin-bottom: 18px; text-align: center; }
+    .admin-panel h3 { color: var(--pts); font-size: .95rem; }
+    .admin-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 10px; }
     .demon-list { display: flex; flex-direction: column; gap: 13px; }
-    .card { position: relative; display: flex; align-items: center; background: var(--card); border-radius: 12px; overflow: hidden; border: 1px solid var(--brd); cursor: pointer; transition: transform .15s, border-color .15s; }
+    .card { position: relative; z-index: 2; display: flex; align-items: center; background: var(--card); border-radius: 12px; overflow: hidden; border: 1px solid var(--brd); cursor: pointer; transition: transform .15s, border-color .15s; }
     .card:hover { transform: translateY(-2px); border-color: #00f2fe; }
-    .card.top1 { border: 2px solid #ffd700; box-shadow: 0 0 18px rgba(255,215,0,.35); background: linear-gradient(90deg, rgba(255,215,0,.12), var(--card) 55%); }
-    .card.top2 { border: 2px solid #94a3b8; }
-    .card.top3 { border: 2px solid #f59e0b; }
+    .card.top1 { border: 2px solid #ffd700; box-shadow: 0 0 18px rgba(255,215,0,.35); background: linear-gradient(90deg, #2b2312, var(--card) 58%); }
+    body.light .card.top1 { background: linear-gradient(90deg, #fef9c3, #ffffff 58%); }
+    .card.top2 { border: 2px solid #94a3b8; } .card.top3 { border: 2px solid #f59e0b; }
     .top1-canvas { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
     .thumb-box { position: relative; z-index: 1; width: 170px; height: 96px; background: #0c0c14; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border-right: 1px solid var(--brd); }
     .thumb-box img { width: 100%; height: 100%; object-fit: cover; }
     .no-thumb { color: #6366f1; font-size: .75rem; font-weight: bold; }
-    .card-info { position: relative; z-index: 1; padding: 12px 16px; flex: 1; }
-    .card-title { font-size: 1.18rem; font-weight: bold; color: var(--title); }
-    .card-sub { font-size: .84rem; opacity: .88; margin-top: 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
-    .card-pts { font-size: .88rem; color: var(--pts); font-weight: bold; margin-top: 5px; }
-    .admin-card-actions { position: relative; z-index: 3; padding: 10px; display: flex; gap: 5px; flex-wrap: wrap; }
-    footer { text-align: center; margin-top: 34px; padding-bottom: 20px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .card-info { position: relative; z-index: 1; padding: 12px 14px; flex: 1; }
+    .card-title { font-size: 1.12rem; font-weight: bold; color: var(--title); }
+    .card-sub { font-size: .82rem; opacity: .88; margin-top: 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+    .card-pts { font-size: .86rem; color: var(--pts); font-weight: bold; margin-top: 5px; }
+    .admin-card-actions { position: relative; z-index: 3; padding: 8px; display: flex; gap: 5px; flex-wrap: wrap; }
+    footer { text-align: center; margin-top: 30px; padding-bottom: 20px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
     .link-btn { background: none; border: none; color: #6b7280; cursor: pointer; text-decoration: underline; }
-    .secret-btn { background: none; border: none; color: var(--text); opacity: 0.14; font-size: 0.72rem; cursor: pointer; transition: opacity 0.25s; }
-    .secret-btn:hover { opacity: 0.55; }
+    .secret-btn { background: none; border: none; color: var(--text); opacity: 0.14; font-size: 0.72rem; cursor: pointer; }
     .secret-msg { color: #00f2fe; font-weight: bold; font-size: 0.95rem; text-shadow: 0 0 10px rgba(0, 242, 254, 0.7); }
     .modal { position: fixed; inset: 0; background: rgba(5,5,12,.85); display: flex; align-items: center; justify-content: center; z-index: 100; }
-    .modal-content { background: var(--modal); color: var(--text); border: 1px solid #a855f7; padding: 22px; border-radius: 12px; width: 92%; max-width: 500px; position: relative; max-height: 85vh; overflow-y: auto; }
-    .close { position: absolute; top: 14px; right: 18px; font-size: 1.6rem; cursor: pointer; color: #ff007f; }
-    .modal-content h2 { margin-bottom: 12px; color: var(--title); }
-    .modal-content h3 { margin-top: 14px; color: #a855f7; font-size: 1.05rem; }
-    .modal-content input { width: 100%; padding: 10px; margin-bottom: 10px; background: var(--inp); border: 1px solid var(--brd); color: var(--text); border-radius: 6px; outline: none; }
-    .modal-content ul { list-style: none; margin-top: 10px; }
-    .modal-content li { padding: 8px 0; border-bottom: 1px solid var(--brd); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .modal-content { background: var(--modal); color: var(--text); border: 1px solid #a855f7; padding: 20px; border-radius: 12px; width: 92%; max-width: 480px; position: relative; max-height: 88vh; overflow-y: auto; }
+    .close { position: absolute; top: 12px; right: 16px; font-size: 1.6rem; cursor: pointer; color: #ff007f; }
+    .modal-content h2 { margin-bottom: 10px; color: var(--title); font-size: 1.3rem; }
+    .modal-content h3 { margin-top: 12px; color: #a855f7; font-size: 1.02rem; }
+    .modal-content input { width: 100%; padding: 9px; margin-bottom: 9px; background: var(--inp); border: 1px solid var(--brd); color: var(--text); border-radius: 6px; outline: none; }
+    .modal-content ul { list-style: none; margin-top: 8px; }
+    .modal-content li { padding: 7px 0; border-bottom: 1px solid var(--brd); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .pct-badge { background: rgba(0,242,254,.15); color: #0284c7; border: 1px solid #00f2fe; padding: 2px 7px; border-radius: 5px; font-size: .8rem; font-weight: bold; }
     .pct-badge.full { background: rgba(0,255,170,.15); color: var(--pts); border-color: var(--pts); }
-    .roul-card, .hl-card { border: 1px solid #00f2fe; border-radius: 10px; padding: 12px; background: rgba(0,242,254,.06); margin: 8px 0; text-align: center; }
-    .hl-card img { width: 100%; max-height: 115px; object-fit: cover; border-radius: 7px; margin-bottom: 6px; }
-    .roul-goal { font-size: 1.35rem; font-weight: 900; color: var(--pts); margin: 6px 0; }
+    .roul-card, .hl-card { border: 1px solid #00f2fe; border-radius: 10px; padding: 10px; background: rgba(0,242,254,.06); margin: 8px 0; text-align: center; }
+    .hl-card img { width: 100%; max-height: 110px; object-fit: cover; border-radius: 7px; margin-bottom: 5px; }
+    .roul-goal { font-size: 1.25rem; font-weight: 900; color: var(--pts); margin: 5px 0; }
+    .wheel-wrap { position: relative; width: 250px; height: 250px; margin: 8px auto; }
+    .wheel-ptr { position: absolute; top: -8px; left: 50%; transform: translateX(-50%); font-size: 1.5rem; color: #ffd700; text-shadow: 0 0 8px #000; z-index: 5; }
     pre { white-space: pre-wrap; font-family: inherit; line-height: 1.5; }
     .hidden { display: none !important; }
-    @media (max-width: 600px) { .card { flex-direction: column; align-items: stretch; } .thumb-box { width: 100%; height: 165px; border-right: none; border-bottom: 1px solid var(--brd); } header h1 { font-size: 2.4rem; } }
+    @media (max-width: 600px) { body:not(.side-layout) .card { flex-direction: column; align-items: stretch; } body:not(.side-layout) .thumb-box { width: 100%; height: 165px; border-right: none; border-bottom: 1px solid var(--brd); } }
   </style>
 </head>
 <body>
   <canvas id="bgParticles"></canvas>
-  <header>
-    <div id="headerBg" class="header-bg"></div>
-    <h1>BIRD GOOD</h1>
-    <p class="subtitle" data-i18n="sub"></p>
-    <nav class="top-nav">
-      <button id="themeToggle" class="btn theme-btn" onclick="toggleTheme()"></button>
-      <select id="langSelect" class="lang-select" onchange="changeLang(this.value)">
-        <option value="ru">🇷🇺 RU</option><option value="en">🇬🇧 EN</option><option value="uk">🇺🇦 UK</option>
-        <option value="az">🇦🇿 AZ</option><option value="zh">🇨🇳 ZH</option><option value="be">🇧🇾 BE</option>
-      </select>
-      <a href="#" target="_blank" class="btn" data-i18n="submit"></a>
-      <a href="#" target="_blank" class="btn" data-i18n="chat"></a>
-      <button class="btn" onclick="openRoulette()" data-i18n="roul"></button>
-      <button class="btn" onclick="openHL()" data-i18n="hl"></button>
-      <button class="btn" onclick="toggleModal('rulesModal',1)" data-i18n="rules"></button>
-      <button class="btn" onclick="toggleModal('modsModal',1)" data-i18n="mods"></button>
-      <button class="btn" onclick="toggleModal('statsModal',1)" data-i18n="stats"></button>
-    </nav>
-  </header>
-
-  <section id="adminPanel" class="admin-panel hidden">
-    <h3 data-i18n="adm"></h3>
-    <div class="admin-controls">
-      <button class="btn green" onclick="openLvlForm()" data-i18n="addLvl"></button>
-      <button class="btn" onclick="editRules()" data-i18n="edRules"></button>
-      <button class="btn" onclick="editMods()" data-i18n="edMods"></button>
-      <button class="btn" onclick="changePass()" data-i18n="pass"></button>
-      <button class="btn blue" onclick="copyJSON()" data-i18n="copy"></button>
-      <button class="btn red" onclick="setAdmin(false)" data-i18n="logout"></button>
+  <div class="app-wrap">
+    <div class="side-panel">
+      <header>
+        <div id="headerBg" class="header-bg"></div>
+        <h1>BIRD GOOD</h1>
+        <p class="subtitle" data-i18n="sub"></p>
+        <nav class="top-nav">
+          <button id="themeToggle" class="btn theme-btn" onclick="toggleTheme()"></button>
+          <button class="btn" onclick="toggleLayout()" data-i18n="layoutBtn"></button>
+          <select id="langSelect" class="lang-select" onchange="changeLang(this.value)">
+            <option value="ru">🇷🇺 RU</option><option value="en">🇬🇧 EN</option><option value="uk">🇺🇦 UK</option>
+            <option value="az">🇦🇿 AZ</option><option value="zh">🇨🇳 ZH</option><option value="be">🇧🇾 BE</option>
+          </select>
+          <a href="#" target="_blank" class="btn" data-i18n="submit"></a>
+          <a href="#" target="_blank" class="btn" data-i18n="chat"></a>
+          <button class="btn" onclick="openRoulette()" data-i18n="roul"></button>
+          <button class="btn" onclick="openHL()" data-i18n="hl"></button>
+          <button class="btn" onclick="toggleModal('rulesModal',1)" data-i18n="rules"></button>
+          <button class="btn" onclick="toggleModal('modsModal',1)" data-i18n="mods"></button>
+          <button class="btn" onclick="toggleModal('statsModal',1)" data-i18n="stats"></button>
+        </nav>
+      </header>
+      <section id="adminPanel" class="admin-panel hidden">
+        <h3 data-i18n="adm"></h3>
+        <div class="admin-controls">
+          <button class="btn green" onclick="openLvlForm()" data-i18n="addLvl"></button>
+          <button class="btn" onclick="editRules()" data-i18n="edRules"></button>
+          <button class="btn" onclick="editMods()" data-i18n="edMods"></button>
+          <button class="btn" onclick="changePass()" data-i18n="pass"></button>
+          <button class="btn blue" onclick="copyJSON()" data-i18n="copy"></button>
+          <button class="btn red" onclick="setAdmin(false)" data-i18n="logout"></button>
+        </div>
+      </section>
     </div>
-  </section>
-
-  <main id="demonList" class="demon-list"></main>
-  <footer>
-    <button id="loginBtn" class="link-btn" onclick="loginAdmin()" data-i18n="login"></button>
-    <button class="secret-btn" onclick="showSecret()">секрет</button>
-    <div id="secretMsg" class="secret-msg hidden">Easter egg: Oppa Gangnam Style! 🕺</div>
-  </footer>
+    <div class="main-panel">
+      <main id="demonList" class="demon-list"></main>
+      <footer>
+        <button id="loginBtn" class="link-btn" onclick="loginAdmin()" data-i18n="login"></button>
+        <button class="secret-btn" onclick="showSecret()">секрет</button>
+        <div id="secretMsg" class="secret-msg hidden">Easter egg: Oppa Gangnam Style! 🕺</div>
+      </footer>
+    </div>
+  </div>
 
   <div id="hlModal" class="modal hidden"><div class="modal-content">
     <span class="close" onclick="toggleModal('hlModal',0)">&times;</span><h2 data-i18n="hlTitle"></h2>
     <p id="hlScoreBar" style="text-align:center;font-weight:bold;color:var(--pts);margin-bottom:8px;"></p>
     <div id="hlPlayArea">
       <div id="hlCardA" class="hl-card"></div><div style="text-align:center;font-weight:900;color:#a855f7;">VS</div><div id="hlCardB" class="hl-card"></div>
-      <div style="display:flex;gap:10px;margin-top:12px;">
+      <div style="display:flex;gap:10px;margin-top:10px;">
         <button class="btn green" style="flex:1;" onclick="guessHL(1)" data-i18n="hlHigh"></button>
         <button class="btn red" style="flex:1;" onclick="guessHL(0)" data-i18n="hlLow"></button>
       </div>
     </div>
-    <div id="hlOverArea" class="hidden" style="text-align:center;padding:15px 0;">
-      <h3 id="hlOverMsg" style="margin-bottom:12px;"></h3>
-      <button class="btn green" onclick="startHL()" data-i18n="hlAgain"></button>
+    <div id="hlOverArea" class="hidden" style="text-align:center;padding:12px 0;">
+      <h3 id="hlOverMsg" style="margin-bottom:12px;"></h3><button class="btn green" onclick="startHL()" data-i18n="hlAgain"></button>
     </div>
   </div></div>
 
   <div id="roulModal" class="modal hidden"><div class="modal-content">
     <span class="close" onclick="toggleModal('roulModal',0)">&times;</span><h2 data-i18n="rTitle"></h2>
-    <div id="roulStartBox" style="text-align:center;padding:10px 0;">
-      <p style="margin-bottom:15px;opacity:.85;" data-i18n="rDesc"></p>
-      <button class="btn green" onclick="startRoulette()" data-i18n="rStart"></button>
+    <div id="roulWheelArea" style="text-align:center;">
+      <div class="wheel-wrap"><div class="wheel-ptr">▼</div><canvas id="wheelCanvas" width="250" height="250"></canvas></div>
+      <button id="spinBtn" class="btn green" onclick="spinWheel()" data-i18n="rSpin"></button>
     </div>
     <div id="roulPlayBox" class="hidden">
       <div id="roulCard" class="roul-card"></div><input type="number" id="roulInput" min="1" max="100">
@@ -153,10 +170,10 @@
         <button class="btn red" onclick="endRoulette(0)" data-i18n="rGive"></button>
       </div>
     </div>
-    <div id="roulEndBox" class="hidden" style="text-align:center;">
+    <div id="roulEndBox" class="hidden" style="text-align:center;margin-top:8px;">
       <h3 id="roulResultTitle" style="margin-bottom:10px;"></h3>
       <button class="btn blue" onclick="copyRouletteResult()" data-i18n="rShare"></button>
-      <button class="btn green" onclick="startRoulette()" data-i18n="rAgain"></button>
+      <button class="btn green" onclick="openRoulette()" data-i18n="rAgain"></button>
     </div>
     <ul id="roulHistory"></ul>
   </div></div>
@@ -168,9 +185,9 @@
   <div id="levelModal" class="modal hidden"><div class="modal-content">
     <span class="close" onclick="toggleModal('levelModal',0)">&times;</span><h2 id="lvlTitle"></h2>
     <p id="lvlInfo" style="opacity:.88;font-size:.9rem;display:flex;flex-wrap:wrap;align-items:center;gap:5px;"></p>
-    <a id="lvlVideo" href="#" target="_blank" class="btn red" style="display:inline-block;margin:12px 0;" data-i18n="watchVerif"></a>
+    <a id="lvlVideo" href="#" target="_blank" class="btn red" style="display:inline-block;margin:10px 0;" data-i18n="watchVerif"></a>
     <h3 data-i18n="progs"></h3><ul id="lvlRecords"></ul>
-    <div id="adminRecordForm" class="hidden" style="margin-top:15px;border-top:1px dashed var(--brd);padding-top:12px;">
+    <div id="adminRecordForm" class="hidden" style="margin-top:12px;border-top:1px dashed var(--brd);padding-top:10px;">
       <p style="font-size:.85rem;color:var(--pts);margin-bottom:8px;font-weight:bold;" id="recFormTitle"></p>
       <input type="text" id="recPlayer" data-ph="pNick"><input type="number" id="recPercent" min="1" max="100" data-ph="pPct"><input type="text" id="recLink" data-ph="pLink">
       <button class="btn green" onclick="saveRecord()" id="recSaveBtn"></button>
@@ -187,7 +204,7 @@
     const $ = id => document.getElementById(id), DEFAULT_PASS = "Rtyrty166GFR$?.÷";
     let appData = { adminPass: DEFAULT_PASS, rules: "", moderators: [], levels: [] };
     let isAdmin = localStorage.getItem('bird_gdps_admin') === 'true', curLang = localStorage.getItem('bird_good_lang') || 'ru';
-    let curLvl = null, editLvl = null, editRec = null, roulPool = [], roulMin = 1, roulCur = null, roulHist = [], roulScore = 0;
+    let curLvl = null, editLvl = null, editRec = null, roulPool = [], roulMin = 1, roulCur = null, roulHist = [], roulScore = 0, wheelAng = 0, spinning = false;
     let hlA = null, hlB = null, hlStreak = 0, hlBest = +localStorage.getItem('bird_hl_best') || 0, goldTimer = null;
 
     (() => {
@@ -195,7 +212,7 @@
       let w, h, last = 0, pts = [];
       const resize = () => { w = c.width = innerWidth; h = c.height = innerHeight; };
       addEventListener('resize', resize); resize();
-      for (let i = 0; i < (w < 600 ? 28 : 42); i++) pts.push({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.1 + 0.7, vx: (Math.random() - .5) * .4, vy: -Math.random() * .5 - .2, c: cols[i % 4] });
+      for (let i = 0; i < (w < 600 ? 26 : 40); i++) pts.push({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.1 + 0.7, vx: (Math.random() - .5) * .4, vy: -Math.random() * .5 - .2, c: cols[i % 4] });
       const draw = now => {
         requestAnimationFrame(draw);
         if (document.hidden || now - last < 33) return;
@@ -213,22 +230,20 @@
     })();
 
     const I18N = {
-      ru: { sub:"Официальный Demon List сервера",light:"☀️ Светлая тема",dark:"🌙 Тёмная тема",submit:"✈ Прислать прогресс",chat:"💬 Чат GDPS",roul:"🎰 Рулетка",hl:"⚔️ Выше / Ниже",rules:"📜 Правила",mods:"🛡 Модераторы",stats:"🏆 Топ игроков",adm:"⚡ Панель администратора",addLvl:"+ Уровень",edRules:"✎ Правила",edMods:"🛡 Модеры",pass:"🔑 Пароль",copy:"📋 Скопировать data.json",logout:"Выйти",login:"войти в адм. аккаунт",rulesT:"📜 Правила листа",modsT:"🛡 Модераторы",statsT:"🏆 Топ игроков (за 100%)",verif:"Верификатор",pts100:"очков за 100%",ptsShort:"очк.",creator:"Создатель",watchVerif:"▶ Смотреть верификацию",progs:"Прогрессы и рекорды:",video:"Видео",noProgs:"Пока нет прогрессов",addProgT:"Добавить прогресс:",edProgT:"Редактировать прогресс:",addProgB:"Добавить",saveCh:"Сохранить",pNick:"Ник игрока",pPct:"Процент (1-100)",pLink:"Ссылка на видео",addLvlT:"Добавить уровень",edLvlT:"Изменить уровень",saveLvl:"Сохранить уровень",iPos:"Место (1, 2...)",iName:"Название уровня",iCre:"Создатель",iVer:"Верификатор",iId:"ID уровня",iVid:"Ссылка на YouTube",iImg:"Превью (файл/ссылка)",rTitle:"🎰 Рулетка демонов",rDesc:"Проходи случайные уровни, повышая процент с 1% до 100%!",rStart:"▶ Начать рулетку",rGoal:"Цель: минимум",rInp:"Ваш % (мин.",rNext:"Дальше ➔",rGive:"Сдаться",rWin:"🏆 Победа! 100%!",rOver:"Игра окончена! Счет:",rShare:"📋 Результат",rAgain:"🔄 Заново",hlTitle:"⚔️ Выше или Ниже?",hlHigh:"⬆️ Сложнее (Выше)",hlLow:"⬇️ Легче (Ниже)",hlStreak:"Серия",hlBest:"Рекорд",hlFail:"Ошибка! Место было",hlAgain:"🔄 Играть снова" },
-      en: { sub:"Official Server Demon List",light:"☀️ Light Theme",dark:"🌙 Dark Theme",submit:"✈ Submit Progress",chat:"💬 GDPS Chat",roul:"🎰 Roulette",hl:"⚔️ Higher / Lower",rules:"📜 Rules",mods:"🛡 Moderators",stats:"🏆 Leaderboard",adm:"⚡ Admin Panel",addLvl:"+ Level",edRules:"✎ Rules",edMods:"🛡 Mods",pass:"🔑 Password",copy:"📋 Copy data.json",logout:"Logout",login:"admin login",rulesT:"📜 List Rules",modsT:"🛡 Moderators",statsT:"🏆 Top Players (100%)",verif:"Verifier",pts100:"pts for 100%",ptsShort:"pts",creator:"Creator",watchVerif:"▶ Watch Verification",progs:"Progress & Records:",video:"Video",noProgs:"No records yet",addProgT:"Add progress:",edProgT:"Edit progress:",addProgB:"Add",saveCh:"Save",pNick:"Player nickname",pPct:"Percent (1-100)",pLink:"Video link",addLvlT:"Add Level",edLvlT:"Edit Level",saveLvl:"Save Level",iPos:"Rank (1, 2...)",iName:"Level name",iCre:"Creator",iVer:"Verifier",iId:"Level ID",iVid:"YouTube link",iImg:"Preview (file/URL)",rTitle:"🎰 Demon Roulette",rDesc:"Play random levels increasing percent from 1% to 100%!",rStart:"▶ Start Roulette",rGoal:"Goal: at least",rInp:"Your % (min",rNext:"Next ➔",rGive:"Give Up",rWin:"🏆 Victory! 100%!",rOver:"Game Over! Score:",rShare:"📋 Copy Result",rAgain:"🔄 Restart",hlTitle:"⚔️ Higher or Lower?",hlHigh:"⬆️ Harder (Higher)",hlLow:"⬇️ Easier (Lower)",hlStreak:"Streak",hlBest:"Best",hlFail:"Wrong! Rank was",hlAgain:"🔄 Play Again" },
-      uk: { sub:"Офіційний Demon List сервера",light:"☀️ Світла тема",dark:"🌙 Темна тема",submit:"✈ Надіслати прогрес",chat:"💬 Чат GDPS",roul:"🎰 Рулетка",hl:"⚔️ Вище / Нижче",rules:"📜 Правила",mods:"🛡 Модератори",stats:"🏆 Топ гравців",adm:"⚡ Панель адміністратора",addLvl:"+ Рівень",edRules:"✎ Правила",edMods:"🛡 Модери",pass:"🔑 Пароль",copy:"📋 Скопіювати data.json",logout:"Вийти",login:"увійти в адм. акаунт",rulesT:"📜 Правила листа",modsT:"🛡 Модератори",statsT:"🏆 Топ гравців (за 100%)",verif:"Верифікатор",pts100:"очок за 100%",ptsShort:"очк.",creator:"Автор",watchVerif:"▶ Дивитись верифікацію",progs:"Прогреси та рекорди:",video:"Відео",noProgs:"Поки немає прогресів",addProgT:"Додати прогрес:",edProgT:"Редагувати прогрес:",addProgB:"Додати",saveCh:"Зберегти",pNick:"Нік гравця",pPct:"Відсоток (1-100)",pLink:"Посилання на відео",addLvlT:"Додати рівень",edLvlT:"Змінити рівень",saveLvl:"Зберегти рівень",iPos:"Місце (1, 2...)",iName:"Назва рівня",iCre:"Автор",iVer:"Верифікатор",iId:"ID рівня",iVid:"Посилання на YouTube",iImg:"Прев'ю (файл/посилання)",rTitle:"🎰 Рулетка демонів",rDesc:"Проходь випадкові рівні, підвищуючи відсоток з 1% до 100%!",rStart:"▶ Почати рулетку",rGoal:"Ціль: мінімум",rInp:"Ваш % (мін.",rNext:"Далі ➔",rGive:"Здатися",rWin:"🏆 Перемога! 100%!",rOver:"Гру закінчено! Рахунок:",rShare:"📋 Результат",rAgain:"🔄 Заново",hlTitle:"⚔️ Вище чи Нижче?",hlHigh:"⬆️ Складніше (Вище)",hlLow:"⬇️ Легше (Нижче)",hlStreak:"Серія",hlBest:"Рекорд",hlFail:"Помилка! Місце було",hlAgain:"🔄 Грати знову" },
-      az: { sub:"Rəsmi Server Demon Listi",light:"☀️ İşıqlı tema",dark:"🌙 Qaranlıq tema",submit:"✈ Proqres göndər",chat:"💬 GDPS Çatı",roul:"🎰 Ruletka",hl:"⚔️ Yuxarı / Aşağı",rules:"📜 Qaydalar",mods:"🛡 Moderatorlar",stats:"🏆 Top Oyunçular",adm:"⚡ Admin Paneli",addLvl:"+ Səviyyə",edRules:"✎ Qaydalar",edMods:"🛡 Modlar",pass:"🔑 Şifrə",copy:"📋 data.json kopyala",logout:"Çıxış",login:"admin girişi",rulesT:"📜 List Qaydaları",modsT:"🛡 Moderatorlar",statsT:"🏆 Top Oyunçular (100%)",verif:"Təsdiqləyən",pts100:"xal (100%)",ptsShort:"xal",creator:"Yaradıcı",watchVerif:"▶ Təsdiq videosuna bax",progs:"Proqreslər və rekordlar:",video:"Video",noProgs:"Hələ proqres yoxdur",addProgT:"Proqres əlavə et:",edProgT:"Proqresi redaktə et:",addProgB:"Əlavə et",saveCh:"Saxla",pNick:"Oyunçu adı",pPct:"Faiz (1-100)",pLink:"Video linki",addLvlT:"Səviyyə əlavə et",edLvlT:"Səviyyəni dəyiş",saveLvl:"Səviyyəni saxla",iPos:"Sıra (1, 2...)",iName:"Səviyyə adı",iCre:"Yaradıcı",iVer:"Təsdiqləyən",iId:"Səviyyə ID",iVid:"YouTube linki",iImg:"Önizləmə (fayl/link)",rTitle:"🎰 Demon Ruletkası",rDesc:"Təsadüfi səviyyələri 1%-dən 100%-ə qədər keç!",rStart:"▶ Ruletkaya başla",rGoal:"Hədəf: minimum",rInp:"Sizin % (min",rNext:"Növbəti ➔",rGive:"Təslim ol",rWin:"🏆 Qələbə! 100%!",rOver:"Oyun bitdi! Xal:",rShare:"📋 Nəticə",rAgain:"🔄 Yenidən",hlTitle:"⚔️ Yuxarı yoxsa Aşağı?",hlHigh:"⬆️ Daha çətin (Yuxarı)",hlLow:"⬇️ Daha asan (Aşağı)",hlStreak:"Seriya",hlBest:"Rekord",hlFail:"Səhv! Sıra idi",hlAgain:"🔄 Yenidən oyna" },
-      zh: { sub:"服务器官方恶魔榜",light:"☀️ 浅色主题",dark:"🌙 深色主题",submit:"✈ 提交进度",chat:"💬 GDPS 聊天群",roul:"🎰 轮盘赌",hl:"⚔️ 高低竞猜",rules:"📜 规则",mods:"🛡 管理员",stats:"🏆 排行榜",adm:"⚡ 管理员面板",addLvl:"+ 添加关卡",edRules:"✎ 编辑规则",edMods:"🛡 编辑管理",pass:"🔑 密码",copy:"📋 复制 data.json",logout:"退出",login:"管理员登录",rulesT:"📜 榜单规则",modsT:"🛡 管理员名单",statsT:"🏆 玩家排行榜 (100%)",verif:"验证者",pts100:"分 (100%)",ptsShort:"分",creator:"作者",watchVerif:"▶ 观看验证视频",progs:"进度与记录:",video:"视频",noProgs:"暂无记录",addProgT:"添加进度:",edProgT:"编辑进度:",addProgB:"添加",saveCh:"保存",pNick:"玩家昵称",pPct:"百分比 (1-100)",pLink:"视频链接",addLvlT:"添加关卡",edLvlT:"编辑关卡",saveLvl:"保存关卡",iPos:"排名 (1, 2...)",iName:"关卡名称",iCre:"作者",iVer:"验证者",iId:"关卡 ID",iVid:"YouTube 链接",iImg:"封面 (文件/链接)",rTitle:"🎰 恶魔轮盘赌",rDesc:"挑战随机关卡，将进度从 1% 推进到 100%！",rStart:"▶ 开始轮盘",rGoal:"目标: 至少",rInp:"你的 % (至少",rNext:"下一关 ➔",rGive:"放弃",rWin:"🏆 胜利！100%！",rOver:"游戏结束！得分:",rShare:"📋 复制结果",rAgain:"🔄 重新开始",hlTitle:"⚔️ 哪个更难？",hlHigh:"⬆️ 更难 (排名更高)",hlLow:"⬇️ 更简单 (排名更低)",hlStreak:"连胜",hlBest:"最高记录",hlFail:"猜错了！实际排名",hlAgain:"🔄 再玩一次" },
-      be: { sub:"Афіцыйны Demon List сервера",light:"☀️ Светлая тэма",dark:"🌙 Цёмная тэма",submit:"✈ Даслаць прагрэс",chat:"💬 Чат GDPS",roul:"🎰 Рулетка",hl:"⚔️ Вышэй / Ніжэй",rules:"📜 Правілы",mods:"🛡 Мадэратары",stats:"🏆 Топ гульцоў",adm:"⚡ Панэль адміністратара",addLvl:"+ Узровень",edRules:"✎ Правілы",edMods:"🛡 Мадэры",pass:"🔑 Пароль",copy:"📋 Скапіяваць data.json",logout:"Выйсці",login:"увайсці ў адм. акаўнт",rulesT:"📜 Правілы ліста",modsT:"🛡 Мадэратары",statsT:"🏆 Топ гульцоў (за 100%)",verif:"Верыфікатар",pts100:"ачкоў за 100%",ptsShort:"ачк.",creator:"Стваральнік",watchVerif:"▶ Глядзець верыфікацыю",progs:"Прагрэсы і рэкорды:",video:"Відэа",noProgs:"Пакуль няма прагрэсаў",addProgT:"Дадаць прагрэс:",edProgT:"Рэдагувати прагрэс:",addProgB:"Дадаць",saveCh:"Захаваць",pNick:"Нік гульца",pPct:"Працэнт (1-100)",pLink:"Спасылка на відэа",addLvlT:"Дадаць узровень",edLvlT:"Змяніць узровень",saveLvl:"Захаваць узровень",iPos:"Месца (1, 2...)",iName:"Назва ўзроўню",iCre:"Стваральнік",iVer:"Верыфікатар",iId:"ID узроўню",iVid:"Спасылка на YouTube",iImg:"Прэв'ю (файл/спасылка)",rTitle:"🎰 Рулетка дэманаў",rDesc:"Праходзь выпадковыя ўзроўні, павышаючы працэнт з 1% да 100%!",rStart:"▶ Пачаць рулетку",rGoal:"Мэта: мінімум",rInp:"Ваш % (мін.",rNext:"Далей ➔",rGive:"Здацца",rWin:"🏆 Перамога! 100%!",rOver:"Гульня скончана! Лік:",rShare:"📋 Вынік",rAgain:"🔄 Спачатку",hlTitle:"⚔️ Вышэй ці Ніжэй?",hlHigh:"⬆️ Складаней (Вышэй)",hlLow:"⬇️ Лягчэй (Ніжэй)",hlStreak:"Серыя",hlBest:"Рэкорд",hlFail:"Памылка! Месца было",hlAgain:"🔄 Гуляць зноў" }
+      ru: { sub:"Официальный Demon List сервера",light:"☀️ Светлая тема",dark:"🌙 Тёмная тема",layoutBtn:"⇄ Пер. интерфейс",submit:"✈ Прислать прогресс",chat:"💬 Чат GDPS",roul:"🎰 Рулетка",hl:"⚔️ Выше / Ниже",rules:"📜 Правила",mods:"🛡 Модераторы",stats:"🏆 Топ игроков",adm:"⚡ Панель админа",addLvl:"+ Уровень",edRules:"✎ Правила",edMods:"🛡 Модеры",pass:"🔑 Пароль",copy:"📋 data.json",logout:"Выйти",login:"войти в адм. аккаунт",rulesT:"📜 Правила листа",modsT:"🛡 Модераторы",statsT:"🏆 Топ игроков (100%)",verif:"Верификатор",pts100:"очков за 100%",ptsShort:"очк.",creator:"Создатель",watchVerif:"▶ Смотреть верификацию",progs:"Прогрессы и рекорды:",video:"Видео",noProgs:"Пока нет прогрессов",addProgT:"Добавить прогресс:",edProgT:"Редактировать:",addProgB:"Добавить",saveCh:"Сохранить",pNick:"Ник игрока",pPct:"Процент (1-100)",pLink:"Ссылка на видео",addLvlT:"Добавить уровень",edLvlT:"Изменить уровень",saveLvl:"Сохранить",iPos:"Место (1, 2...)",iName:"Название уровня",iCre:"Создатель",iVer:"Верификатор",iId:"ID уровня",iVid:"Ссылка на YouTube",iImg:"Превью (файл/ссылка)",rTitle:"🎰 Колесо рулетки",rSpin:"🎡 Крутить колесо",rGoal:"Цель: минимум",rInp:"Ваш % (мин.",rNext:"Дальше ➔",rGive:"Сдаться",rWin:"🏆 Победа! 100%!",rOver:"Игра окончена! Счет:",rShare:"📋 Результат",rAgain:"🔄 Заново",hlTitle:"⚔️ Выше или Ниже?",hlHigh:"⬆️ Сложнее (Выше)",hlLow:"⬇️ Легче (Ниже)",hlStreak:"Серия",hlBest:"Рекорд",hlFail:"Ошибка! Место было",hlAgain:"🔄 Играть снова" },
+      en: { sub:"Official Server Demon List",light:"☀️ Light Theme",dark:"🌙 Dark Theme",layoutBtn:"⇄ Swap UI",submit:"✈ Submit Progress",chat:"💬 GDPS Chat",roul:"🎰 Roulette",hl:"⚔️ Higher / Lower",rules:"📜 Rules",mods:"🛡 Moderators",stats:"🏆 Leaderboard",adm:"⚡ Admin Panel",addLvl:"+ Level",edRules:"✎ Rules",edMods:"🛡 Mods",pass:"🔑 Password",copy:"📋 data.json",logout:"Logout",login:"admin login",rulesT:"📜 List Rules",modsT:"🛡 Moderators",statsT:"🏆 Top Players (100%)",verif:"Verifier",pts100:"pts for 100%",ptsShort:"pts",creator:"Creator",watchVerif:"▶ Watch Verification",progs:"Progress & Records:",video:"Video",noProgs:"No records yet",addProgT:"Add progress:",edProgT:"Edit progress:",addProgB:"Add",saveCh:"Save",pNick:"Player nickname",pPct:"Percent (1-100)",pLink:"Video link",addLvlT:"Add Level",edLvlT:"Edit Level",saveLvl:"Save",iPos:"Rank (1, 2...)",iName:"Level name",iCre:"Creator",iVer:"Verifier",iId:"Level ID",iVid:"YouTube link",iImg:"Preview (file/URL)",rTitle:"🎰 Roulette Wheel",rSpin:"🎡 Spin Wheel",rGoal:"Goal: at least",rInp:"Your % (min",rNext:"Next ➔",rGive:"Give Up",rWin:"🏆 Victory! 100%!",rOver:"Game Over! Score:",rShare:"📋 Copy Result",rAgain:"🔄 Restart",hlTitle:"⚔️ Higher or Lower?",hlHigh:"⬆️ Harder (Higher)",hlLow:"⬇️ Easier (Lower)",hlStreak:"Streak",hlBest:"Best",hlFail:"Wrong! Rank was",hlAgain:"🔄 Play Again" },
+      uk: { sub:"Офіційний Demon List сервера",light:"☀️ Світла тема",dark:"🌙 Темна тема",layoutBtn:"⇄ Пер. інтерфейс",submit:"✈ Надіслати прогрес",chat:"💬 Чат GDPS",roul:"🎰 Рулетка",hl:"⚔️ Вище / Нижче",rules:"📜 Правила",mods:"🛡 Модератори",stats:"🏆 Топ гравців",adm:"⚡ Панель адміна",addLvl:"+ Рівень",edRules:"✎ Правила",edMods:"🛡 Модери",pass:"🔑 Пароль",copy:"📋 data.json",logout:"Вийти",login:"увійти в адм. акаунт",rulesT:"📜 Правила листа",modsT:"🛡 Модератори",statsT:"🏆 Топ гравців (100%)",verif:"Верифікатор",pts100:"очок за 100%",ptsShort:"очк.",creator:"Автор",watchVerif:"▶ Дивитись верифікацію",progs:"Прогреси та рекорди:",video:"Відео",noProgs:"Поки немає прогресів",addProgT:"Додати прогрес:",edProgT:"Редагувати:",addProgB:"Додати",saveCh:"Зберегти",pNick:"Нік гравця",pPct:"Відсоток (1-100)",pLink:"Посилання на відео",addLvlT:"Додати рівень",edLvlT:"Змінити рівень",saveLvl:"Зберегти",iPos:"Місце (1, 2...)",iName:"Назва рівня",iCre:"Автор",iVer:"Верифікатор",iId:"ID рівня",iVid:"Посилання на YouTube",iImg:"Прев'ю (файл/посилання)",rTitle:"🎰 Колесо рулетки",rSpin:"🎡 Крутити колесо",rGoal:"Ціль: мінімум",rInp:"Ваш % (мін.",rNext:"Далі ➔",rGive:"Здатися",rWin:"🏆 Перемога! 100%!",rOver:"Гру закінчено! Рахунок:",rShare:"📋 Результат",rAgain:"🔄 Заново",hlTitle:"⚔️ Вище чи Нижче?",hlHigh:"⬆️ Складніше (Вище)",hlLow:"⬇️ Легше (Нижче)",hlStreak:"Серія",hlBest:"Рекорд",hlFail:"Помилка! Місце було",hlAgain:"🔄 Грати знову" },
+      az: { sub:"Rəsmi Server Demon Listi",light:"☀️ İşıqlı tema",dark:"🌙 Qaranlıq tema",layoutBtn:"⇄ İnterfeysi dəyiş",submit:"✈ Proqres göndər",chat:"💬 GDPS Çatı",roul:"🎰 Ruletka",hl:"⚔️ Yuxarı / Aşağı",rules:"📜 Qaydalar",mods:"🛡 Moderatorlar",stats:"🏆 Top Oyunçular",adm:"⚡ Admin Paneli",addLvl:"+ Səviyyə",edRules:"✎ Qaydalar",edMods:"🛡 Modlar",pass:"🔑 Şifrə",copy:"📋 data.json",logout:"Çıxış",login:"admin girişi",rulesT:"📜 List Qaydaları",modsT:"🛡 Moderatorlar",statsT:"🏆 Top Oyunçular (100%)",verif:"Təsdiqləyən",pts100:"xal (100%)",ptsShort:"xal",creator:"Yaradıcı",watchVerif:"▶ Təsdiq videosuna bax",progs:"Proqreslər və rekordlar:",video:"Video",noProgs:"Hələ proqres yoxdur",addProgT:"Proqres əlavə et:",edProgT:"Redaktə et:",addProgB:"Əlavə et",saveCh:"Saxla",pNick:"Oyunçu adı",pPct:"Faiz (1-100)",pLink:"Video linki",addLvlT:"Səviyyə əlavə et",edLvlT:"Səviyyəni dəyiş",saveLvl:"Saxla",iPos:"Sıra (1, 2...)",iName:"Səviyyə adı",iCre:"Yaradıcı",iVer:"Təsdiqləyən",iId:"Səviyyə ID",iVid:"YouTube linki",iImg:"Önizləmə (fayl/link)",rTitle:"🎰 Ruletka Çarxı",rSpin:"🎡 Çarxı fırlat",rGoal:"Hədəf: minimum",rInp:"Sizin % (min",rNext:"Növbəti ➔",rGive:"Təslim ol",rWin:"🏆 Qələbə! 100%!",rOver:"Oyun bitdi! Xal:",rShare:"📋 Nəticə",rAgain:"🔄 Yenidən",hlTitle:"⚔️ Yuxarı yoxsa Aşağı?",hlHigh:"⬆️ Daha çətin (Yuxarı)",hlLow:"⬇️ Daha asan (Aşağı)",hlStreak:"Seriya",hlBest:"Rekord",hlFail:"Səhv! Sıra idi",hlAgain:"🔄 Yenidən oyna" },
+      zh: { sub:"服务器官方恶魔榜",light:"☀️ 浅色主题",dark:"🌙 深色主题",layoutBtn:"⇄ 切换布局",submit:"✈ 提交进度",chat:"💬 GDPS 聊天群",roul:"🎰 轮盘赌",hl:"⚔️ 高低竞猜",rules:"📜 规则",mods:"🛡 管理员",stats:"🏆 排行榜",adm:"⚡ 管理员面板",addLvl:"+ 添加关卡",edRules:"✎ 编辑规则",edMods:"🛡 编辑管理",pass:"🔑 密码",copy:"📋 data.json",logout:"退出",login:"管理员登录",rulesT:"📜 榜单规则",modsT:"🛡 管理员名单",statsT:"🏆 玩家排行榜 (100%)",verif:"验证者",pts100:"分 (100%)",ptsShort:"分",creator:"作者",watchVerif:"▶ 观看验证视频",progs:"进度与记录:",video:"视频",noProgs:"暂无记录",addProgT:"添加进度:",edProgT:"编辑进度:",addProgB:"添加",saveCh:"保存",pNick:"玩家昵称",pPct:"百分比 (1-100)",pLink:"视频链接",addLvlT:"添加关卡",edLvlT:"编辑关卡",saveLvl:"保存",iPos:"排名 (1, 2...)",iName:"关卡名称",iCre:"作者",iVer:"验证者",iId:"关卡 ID",iVid:"YouTube 链接",iImg:"封面 (文件/链接)",rTitle:"🎰 幸运轮盘",rSpin:"🎡 转动轮盘",rGoal:"目标: 至少",rInp:"你的 % (至少",rNext:"下一关 ➔",rGive:"放弃",rWin:"🏆 胜利！100%！",rOver:"游戏结束！得分:",rShare:"📋 复制结果",rAgain:"🔄 重新开始",hlTitle:"⚔️ 哪个更难？",hlHigh:"⬆️ 更难 (排名更高)",hlLow:"⬇️ 更简单 (排名更低)",hlStreak:"连胜",hlBest:"最高记录",hlFail:"猜错了！实际排名",hlAgain:"🔄 再玩一次" },
+      be: { sub:"Афіцыйны Demon List сервера",light:"☀️ Светлая тэма",dark:"🌙 Цёмная тэма",layoutBtn:"⇄ Пер. інтэрфейс",submit:"✈ Даслаць прагрэс",chat:"💬 Чат GDPS",roul:"🎰 Рулетка",hl:"⚔️ Вышэй / Ніжэй",rules:"📜 Правілы",mods:"🛡 Мадэратары",stats:"🏆 Топ гульцоў",adm:"⚡ Панэль адміна",addLvl:"+ Узровень",edRules:"✎ Правілы",edMods:"🛡 Мадэры",pass:"🔑 Пароль",copy:"📋 data.json",logout:"Выйсці",login:"увайсці ў адм. акаўнт",rulesT:"📜 Правілы ліста",modsT:"🛡 Мадэратары",statsT:"🏆 Топ гульцоў (100%)",verif:"Верыфікатар",pts100:"ачкоў за 100%",ptsShort:"ачк.",creator:"Стваральнік",watchVerif:"▶ Глядзець верыфікацыю",progs:"Прагрэсы і рэкорды:",video:"Відэа",noProgs:"Пакуль няма прагрэсаў",addProgT:"Дадаць прагрэс:",edProgT:"Рэдагувати:",addProgB:"Дадаць",saveCh:"Захаваць",pNick:"Нік гульца",pPct:"Працэнт (1-100)",pLink:"Спасылка на відэа",addLvlT:"Дадаць узровень",edLvlT:"Змяніць узровень",saveLvl:"Захаваць",iPos:"Месца (1, 2...)",iName:"Назва ўзроўню",iCre:"Стваральнік",iVer:"Верыфікатар",iId:"ID узроўню",iVid:"Спасылка на YouTube",iImg:"Прэв'ю (файл/спасылка)",rTitle:"🎰 Кола рулеткі",rSpin:"🎡 Круціць кола",rGoal:"Мэта: мінімум",rInp:"Ваш % (мін.",rNext:"Далей ➔",rGive:"Здацца",rWin:"🏆 Перамога! 100%!",rOver:"Гульня скончана! Лік:",rShare:"📋 Вынік",rAgain:"🔄 Спачатку",hlTitle:"⚔️ Вышэй ці Ніжэй?",hlHigh:"⬆️ Складаней (Вышэй)",hlLow:"⬇️ Лягчэй (Ніжэй)",hlStreak:"Серыя",hlBest:"Рэкорд",hlFail:"Памылка! Месца было",hlAgain:"🔄 Гуляць зноў" }
     };
     const t = k => (I18N[curLang] || I18N.ru)[k];
     const toggleModal = (id, show) => $(id).classList.toggle('hidden', !show);
     const getPoints = r => r > 100 ? 0 : Math.round(100 * Math.pow(.96, r - 1) * 10) / 10;
     const getThumb = l => l.image?.trim() || ((l.video || "").match(/(?:youtu\.be\/|youtube\.com\/(?:.*v=|.*\/))([^&?/\s]{11})/) ? `https://youtube.com{RegExp.$1}/mqdefault.jpg` : "");
 
-    function showSecret() {
-      const el = $('secretMsg'); el.classList.toggle('hidden');
-      if (!el.classList.contains('hidden')) setTimeout(() => el.classList.add('hidden'), 4000);
-    }
+    function showSecret() { const el = $('secretMsg'); el.classList.toggle('hidden'); if (!el.classList.contains('hidden')) setTimeout(() => el.classList.add('hidden'), 4000); }
+    function toggleLayout() { const s = document.body.classList.toggle('side-layout'); localStorage.setItem('bird_side_layout', s ? '1' : '0'); }
 
     function startTop1Gold(canvas) {
       if (goldTimer) cancelAnimationFrame(goldTimer);
@@ -256,7 +271,66 @@
       };
       goldTimer = requestAnimationFrame(loop);
     }
+    const WHEEL_COLS = ['#7c3aed', '#0284c7', '#db2777', '#059669', '#d97706', '#4f46e5'];
+    function drawWheel() {
+      const c = $('wheelCanvas'), ctx = c.getContext('2d'), n = roulPool.length, r = 122;
+      ctx.clearRect(0, 0, 250, 250);
+      if (!n) return;
+      const arc = (Math.PI * 2) / n;
+      roulPool.forEach((lvl, i) => {
+        const ang = wheelAng + i * arc;
+        ctx.beginPath(); ctx.moveTo(125, 125); ctx.arc(125, 125, r, ang, ang + arc); ctx.closePath();
+        ctx.fillStyle = WHEEL_COLS[i % WHEEL_COLS.length]; ctx.fill();
+        ctx.strokeStyle = '#090910'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.save(); ctx.translate(125, 125); ctx.rotate(ang + arc / 2);
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'right';
+        ctx.fillText(`#${lvl.rank} ${lvl.name}`.slice(0, 14), r - 10, 4);
+        ctx.restore();
+      });
+      ctx.beginPath(); ctx.arc(125, 125, 16, 0, 6.28); ctx.fillStyle = '#141422'; ctx.fill(); ctx.strokeStyle = '#00f2fe'; ctx.stroke();
+    }
 
+    function openRoulette() {
+      if (!appData.levels.length) return;
+      roulPool = appData.levels.map((l, i) => ({ ...l, rank: i + 1 }));
+      roulMin = 1; roulHist = []; roulScore = 0; wheelAng = 0; spinning = false;
+      $('roulWheelArea').classList.remove('hidden'); $('roulPlayBox').classList.add('hidden'); $('roulEndBox').classList.add('hidden');
+      $('spinBtn').disabled = false; $('roulHistory').innerHTML = '';
+      drawWheel(); toggleModal('roulModal', 1);
+    }
+
+    function spinWheel() {
+      if (spinning || !roulPool.length) return;
+      spinning = true; $('spinBtn').disabled = true;
+      const startAng = wheelAng, extra = (Math.PI * 2) * (5 + Math.random() * 3), dur = 2600, t0 = performance.now();
+      const anim = now => {
+        const p = Math.min(1, (now - t0) / dur), ease = 1 - Math.pow(1 - p, 3);
+        wheelAng = startAng + extra * ease; drawWheel();
+        if (p < 1) return requestAnimationFrame(anim);
+        spinning = false;
+        const n = roulPool.length, arc = (Math.PI * 2) / n;
+        const norm = ((-Math.PI / 2 - wheelAng) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+        const winIdx = Math.floor(norm / arc) % n;
+        roulCur = roulPool.splice(winIdx, 1)[0];
+        $('roulWheelArea').classList.add('hidden'); $('roulPlayBox').classList.remove('hidden');
+        $('roulCard').innerHTML = `<div style="font-size:1.15rem;font-weight:bold;">#${roulCur.rank} — ${roulCur.name} <span class="id-chip" onclick="copyId(event,'${roulCur.id}',this)">📋 ${roulCur.id}</span></div><div style="font-size:.82rem;opacity:.8;margin-top:4px;">by ${roulCur.creator}</div><div class="roul-goal">${t('rGoal')} ${roulMin}%</div>`;
+        Object.assign($('roulInput'), { value: roulMin, min: roulMin, placeholder: `${t('rInp')} ${roulMin}%)` });
+      };
+      requestAnimationFrame(anim);
+    }
+
+    function submitRoulette() {
+      const v = +$('roulInput').value;
+      if (!v || v < roulMin || v > 100) return alert(`${t('rGoal')} ${roulMin}%`);
+      roulHist.push({ name: roulCur.name, rank: roulCur.rank, pct: v }); roulScore++;
+      $('roulHistory').innerHTML = roulHist.map(h => `<li><span>#${h.rank} ${h.name}</span><span class="pct-badge full">${h.pct}%</span></li>`).join('');
+      if (v === 100 || roulMin >= 100 || !roulPool.length) return endRoulette(1);
+      roulMin = v + 1;
+      $('roulPlayBox').classList.add('hidden'); $('roulWheelArea').classList.remove('hidden'); $('spinBtn').disabled = false;
+      drawWheel();
+    }
+    function endRoulette(w) { $('roulWheelArea').classList.add('hidden'); $('roulPlayBox').classList.add('hidden'); $('roulEndBox').classList.remove('hidden'); $('roulResultTitle').textContent = w ? `${t('rWin')} (${roulScore})` : `${t('rOver')} ${roulScore}`; }
+    function copyRouletteResult() { navigator.clipboard.writeText(`BIRD GOOD Roulette — ${roulScore}:\n` + roulHist.map(h => `• #${h.rank} ${h.name} — ${h.pct}%`).join('\n')); alert("Copied!"); }
     function applyLang() {
       $('langSelect').value = curLang;
       document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
@@ -270,6 +344,7 @@
     function setAdmin(s) { isAdmin = s; s ? localStorage.setItem('bird_gdps_admin', 'true') : localStorage.removeItem('bird_gdps_admin'); $('adminPanel').classList.toggle('hidden', !s); $('loginBtn').classList.toggle('hidden', s); renderAll(); }
 
     async function init() {
+      if (localStorage.getItem('bird_side_layout') === '1') document.body.classList.add('side-layout');
       applyTheme(localStorage.getItem('bird_good_theme') || 'dark'); applyLang();
       if (isAdmin) { $('adminPanel').classList.remove('hidden'); $('loginBtn').classList.add('hidden'); }
       try {
@@ -278,6 +353,7 @@
         renderAll();
       } catch { alert("Ошибка загрузки data.json"); }
     }
+
     function renderAll() {
       const top1 = appData.levels[0] ? getThumb(appData.levels[0]) : "";
       $('headerBg').style.backgroundImage = top1 ? `url('${top1}')` : "none";
@@ -322,24 +398,6 @@
       } else { $('hlPlayArea').classList.add('hidden'); $('hlOverArea').classList.remove('hidden'); $('hlOverMsg').textContent = `${t('hlFail')} #${hlB.rank} (${hlB.name})! ${t('hlStreak')}: ${hlStreak}`; }
     }
 
-    function openRoulette() { $('roulStartBox').classList.remove('hidden'); $('roulPlayBox').classList.add('hidden'); $('roulEndBox').classList.add('hidden'); $('roulHistory').innerHTML = ''; toggleModal('roulModal', 1); }
-    function startRoulette() { if (!appData.levels.length) return; roulPool = appData.levels.map((l, i) => ({ ...l, rank: i + 1 })).sort(() => Math.random() - .5); roulMin = 1; roulHist = []; roulScore = 0; $('roulStartBox').classList.add('hidden'); $('roulEndBox').classList.add('hidden'); $('roulPlayBox').classList.remove('hidden'); nextRoul(); }
-    function nextRoul() {
-      if (roulMin > 100 || !roulPool.length) return endRoulette(1);
-      roulCur = roulPool.pop();
-      $('roulCard').innerHTML = `<div style="font-size:1.2rem;font-weight:bold;">#${roulCur.rank} — ${roulCur.name} <span class="id-chip" onclick="copyId(event,'${roulCur.id}',this)">📋 ${roulCur.id}</span></div><div style="font-size:.85rem;opacity:.8;margin-top:4px;">by ${roulCur.creator}</div><div class="roul-goal">${t('rGoal')} ${roulMin}%</div>`;
-      Object.assign($('roulInput'), { value: roulMin, min: roulMin, placeholder: `${t('rInp')} ${roulMin}%)` });
-      $('roulHistory').innerHTML = roulHist.map(h => `<li><span>#${h.rank} ${h.name}</span><span class="pct-badge full">${h.pct}%</span></li>`).join('');
-    }
-    function submitRoulette() {
-      const v = +$('roulInput').value;
-      if (!v || v < roulMin || v > 100) return alert(`${t('rGoal')} ${roulMin}%`);
-      roulHist.push({ name: roulCur.name, rank: roulCur.rank, pct: v }); roulScore++;
-      v === 100 ? endRoulette(1) : (roulMin = v + 1, nextRoul());
-    }
-    function endRoulette(w) { $('roulPlayBox').classList.add('hidden'); $('roulEndBox').classList.remove('hidden'); $('roulResultTitle').textContent = w ? `${t('rWin')} (${roulScore})` : `${t('rOver')} ${roulScore}`; $('roulHistory').innerHTML = roulHist.map(h => `<li><span>#${h.rank} ${h.name}</span><span class="pct-badge full">${h.pct}%</span></li>`).join(''); }
-    function copyRouletteResult() { navigator.clipboard.writeText(`BIRD GOOD Roulette — ${roulScore}:\n` + roulHist.map(h => `• #${h.rank} ${h.name} — ${h.pct}%`).join('\n')); alert("Copied!"); }
-
     function openLevel(idx) {
       curLvl = idx; editRec = null; $('recFormTitle').textContent = t('addProgT'); $('recSaveBtn').textContent = t('addProgB'); $('recPlayer').value = ''; $('recPercent').value = 100; $('recLink').value = '';
       const l = appData.levels[idx], recs = (l.records || []).sort((a, b) => b.percent - a.percent);
@@ -358,23 +416,10 @@
       openLevel(curLvl); renderAll();
     }
     function delRecord(i) { if (confirm("Delete?")) { appData.levels[curLvl].records.splice(i, 1); openLevel(curLvl); renderAll(); } }
-
     function loginAdmin() { const p = prompt("Password:"); if (p === (appData.adminPass || DEFAULT_PASS)) setAdmin(true); else if (p !== null) alert("Wrong password!"); }
     function changePass() { const p = prompt("New password:", appData.adminPass); if (p?.trim()) { appData.adminPass = p.trim(); alert("OK! Copy data.json -> GitHub."); } }
-    function openLvlForm(idx = null) {
-      editLvl = idx; const l = idx !== null ? appData.levels[idx] : {};
-      $('editModalTitle').textContent = t(idx !== null ? 'edLvlT' : 'addLvlT');
-      $('inPos').value = idx !== null ? idx + 1 : appData.levels.length + 1;
-      ['Name', 'Creator', 'Verifier', 'Id', 'Video', 'Image'].forEach(k => $('in' + k).value = l[k.toLowerCase()] || '');
-      toggleModal('editLevelModal', 1);
-    }
-    function saveLevel() {
-      const pos = Math.max(0, (+$('inPos').value || 1) - 1), recs = editLvl !== null ? (appData.levels[editLvl].records || []) : [];
-      const data = { name: $('inName').value, creator: $('inCreator').value, verifier: $('inVerifier').value, id: $('inId').value, video: $('inVideo').value, image: $('inImage').value, records: recs };
-      if (!data.name) return alert(t('iName'));
-      if (editLvl !== null) appData.levels.splice(editLvl, 1);
-      appData.levels.splice(pos, 0, data); toggleModal('editLevelModal', 0); renderAll();
-    }
+    function openLvlForm(idx = null) { editLvl = idx; const l = idx !== null ? appData.levels[idx] : {}; $('editModalTitle').textContent = t(idx !== null ? 'edLvlT' : 'addLvlT'); $('inPos').value = idx !== null ? idx + 1 : appData.levels.length + 1; ['Name', 'Creator', 'Verifier', 'Id', 'Video', 'Image'].forEach(k => $('in' + k).value = l[k.toLowerCase()] || ''); toggleModal('editLevelModal', 1); }
+    function saveLevel() { const pos = Math.max(0, (+$('inPos').value || 1) - 1), recs = editLvl !== null ? (appData.levels[editLvl].records || []) : []; const data = { name: $('inName').value, creator: $('inCreator').value, verifier: $('inVerifier').value, id: $('inId').value, video: $('inVideo').value, image: $('inImage').value, records: recs }; if (!data.name) return alert(t('iName')); if (editLvl !== null) appData.levels.splice(editLvl, 1); appData.levels.splice(pos, 0, data); toggleModal('editLevelModal', 0); renderAll(); }
     function moveLevel(i, d) { const n = i + d; if (n >= 0 && n < appData.levels.length) { [appData.levels[i], appData.levels[n]] = [appData.levels[n], appData.levels[i]]; renderAll(); } }
     function deleteLevel(i) { if (confirm("Delete?")) { appData.levels.splice(i, 1); renderAll(); } }
     function editRules() { const r = prompt("Rules:", appData.rules); if (r !== null) { appData.rules = r; renderAll(); } }
